@@ -907,3 +907,20 @@ input:focus, select:focus, textarea:focus { border-color: var(--rust); outline: 
 
 /* logo dikecilkan supaya kemas dalam header */
 @media (max-width: 560px) { .brand h1 { font-size: 1.35rem; } }
+
+/* =====================================================================
+   PEMBETULAN KONTRAS: teks pada latar krim mesti gelap (coklat/rust)
+   ===================================================================== */
+.hero .count, .hero .next .t, .ht, .hpill { color: var(--rust); }
+.hero .next .t, .ht { color: var(--brown); }
+.hero .next .k { color: var(--rust); opacity: 1; }
+.hero .next .a, .hthen-t, .hero .count-label { color: var(--mute); opacity: 1; }
+.hero .count-label { color: var(--brown); }
+.hero .next .k, .hero .next .t, .hero .count, .hero .count-label, .hero .next .a { text-shadow: none; }
+.hero .btn, .hero .btn.sign { color: #fff6e3; }
+.bnav button:hover, .bnav button:focus-visible { color: var(--brown); background: var(--card-2); }
+.bnav button[aria-current="page"], .bnav button[aria-selected="true"] { color: var(--rust); }
+.mi, .mi.primary { color: var(--brown); }
+.mi.primary { color: var(--rust); font-weight: 700; }
+.rstat.rec, .rstat.err { color: #b3261e; }
+main, main .panel { color: var(--ink); }
