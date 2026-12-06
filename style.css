@@ -768,176 +768,159 @@
     .maptools .btn { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 4px 10px rgba(0,0,0,.2); font-weight: 700; font-size: .82rem; padding: 7px 12px; }
     .maptools .btn.on { background: var(--sign); border-color: var(--sign); color: #fff; }
 
+
 /* =====================================================================
-   REKA BENTUK BARU: "Brotherhood on Wheels" (kertas krim, bingkai coklat,
-   tajuk rust, kad bersudut bulat, navigasi bawah berkotak)
+   TEMA BARU: WILD WEST WANTED POSTER
+   Kertas lusuh, tulisan Rye (cowboy), badan Courier Prime, sempadan tebal
    ===================================================================== */
 :root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
   color-scheme: light;
-  --paper:#f2e8d2; --paper-2:#e6d6b5; --card:#fbf4e3; --card-2:#f4e8cf;
-  --brown:#4a2410; --brown-2:#7a3d1c; --line:#c2a57a; --line-strong:#6e4424;
-  --rust:#a9461a; --rust-2:#c86a2c; --orange:#e07b35; --gold:#d7a548;
-  --bg:var(--paper); --surface:var(--card); --ink:#3a2012; --mute:#7f6447;
-  --bar:var(--rust); --bar-2:#bd5a24; --on-bar:#fff4df; --sign:var(--orange);
-  --accent:var(--rust); --accent-soft:#f3d8bb; --amber:#8a5a12; --amber-soft:#f5e0b0;
-  --red:#a32a1c; --red-soft:#f2d1c8; --ok:#4d6b2c; --ok-soft:#dde6c3;
-  --blue:#2f5f7a; --blue-soft:#d6e4ea; --track:#dccaa6; --tick-ink:#2a1708; --grain:rgba(90,50,20,.06);
-  --display:"Fraunces", Georgia, "Times New Roman", serif;
-  --body:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --parch:#ead6a6; --parch-2:#d9bd84; --card:#f4e6c2; --card-2:#e9d4a2;
+  --wood:#3a2412; --wood-2:#5a3819; --ink:#2a170b; --ink-2:#4a2e17; --mute:#6e4f2e;
+  --rust:#8c2a16; --rust-2:#b4421f; --gold:#c9963a; --gold-2:#e8c26a;
+  --cream:#fbefcf; --line:#a88354; --line-strong:#2a170b;
+  --bg:var(--parch); --surface:var(--card); --bar:var(--wood); --bar-2:var(--wood-2); --on-bar:var(--cream);
+  --sign:var(--rust-2); --accent:var(--rust); --accent-soft:#efd2a4; --amber:#7a4a0c; --amber-soft:#f1d89a;
+  --red:#8c2a16; --red-soft:#efc9b4; --ok:#3f5e22; --ok-soft:#d9e0b4; --blue:#2c5566; --blue-soft:#cfe0e4;
+  --track:#d2b47c; --tick-ink:#2a170b; --grain:rgba(60,30,10,.05);
+  --display:"Rye", "Georgia", serif;
+  --body:"Courier Prime", "Courier New", monospace;
 }
-body {
-  background-color: var(--paper);
-  background-image:
-    radial-gradient(circle at 12% 18%, rgba(120,80,40,.09) 0 1.5px, transparent 2.5px),
-    radial-gradient(circle at 80% 64%, rgba(120,80,40,.07) 0 1.5px, transparent 2.5px),
-    radial-gradient(ellipse at center, transparent 60%, rgba(100,60,25,.16) 100%);
-  background-size: 19px 19px, 27px 27px, 100% 100%;
-  background-attachment: fixed;
-  color: var(--ink);
+html, body {
+  background: radial-gradient(ellipse at center, #f1e0b4 0%, var(--parch) 60%, var(--parch-2) 100%) fixed !important;
+  background-image: none;
 }
-h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 800; letter-spacing: -.005em; }
+body { color: var(--ink); font-family: var(--body); font-size: 16px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; color: var(--ink); letter-spacing: .01em; }
+a { color: var(--rust); }
+::selection { background: var(--gold-2); color: var(--ink); }
 
-/* header: band rust + bingkai emas */
+/* ---------- header: kayu gelap + bintang emas ---------- */
 .bar {
-  background: linear-gradient(180deg, var(--bar-2), var(--bar));
-  color: var(--on-bar);
-  border-bottom: 3px solid var(--brown);
-  box-shadow: inset 0 -4px 0 var(--gold), 0 6px 14px rgba(74,36,16,.25);
+  background: linear-gradient(180deg, var(--wood-2), var(--wood));
+  color: var(--cream);
+  border-bottom: 4px solid var(--gold);
+  box-shadow: 0 2px 0 var(--ink), 0 8px 18px rgba(42,23,11,.35);
 }
-.brand h1 { color: var(--on-bar); font-weight: 800; text-shadow: 0 2px 0 rgba(60,25,8,.55); }
-.brand small { color: #ffe9c7; opacity: .95; }
-.shield { border: 2px solid var(--gold); background: #0e0b09; box-shadow: 0 0 0 2px var(--brown); }
-.ib { background: rgba(255,244,223,.14); border: 1.5px solid rgba(255,244,223,.55); color: var(--on-bar); border-radius: 10px; }
-.trip-select { background: var(--card); color: var(--brown); border: 2px solid var(--brown); border-radius: 12px; font-weight: 600; }
-.trip-select option { color: var(--brown); background: var(--card); }
+.bar::after { display: none; }
+.brand h1 { font-family: var(--display); color: var(--gold-2); font-size: 1.6rem; text-shadow: 0 2px 0 var(--ink); letter-spacing: .02em; }
+.brand small { color: #f3dfb0; font-family: var(--body); }
+.shield { border: 2px solid var(--gold); background: var(--ink); border-radius: 50%; box-shadow: 0 0 0 2px var(--wood), 0 0 0 4px var(--gold); }
+.sync-badge { font-family: var(--body); font-weight: 700; border-radius: 3px; }
+.sync-badge:not(.local) { background: rgba(63,94,34,.55); color: #e9f3c9; border-color: #c7d98e; }
+.sync-badge.local { background: rgba(232,194,106,.2); color: var(--gold-2); border-color: var(--gold); }
+.ib { background: rgba(251,239,207,.12); border: 1.5px solid var(--gold); color: var(--cream); border-radius: 4px; }
+.trip-select { background: var(--cream); color: var(--ink); border: 2px solid var(--gold); border-radius: 3px; font-family: var(--body); font-weight: 700; }
+.trip-select option { color: var(--ink); background: var(--cream); }
 
-/* butang */
+/* ---------- butang: poster cetak, bingkai tebal ---------- */
 .btn {
   background: linear-gradient(180deg, var(--card), var(--card-2));
-  color: var(--brown);
-  border: 2px solid var(--line-strong);
-  border-radius: 14px;
-  box-shadow: 0 3px 0 var(--line-strong);
-  font-weight: 700;
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: .02em;
 }
-.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-strong); }
+.btn:active { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--ink); }
 .btn.sign, .btn[aria-pressed="true"], .bar .btn.sign {
-  background: linear-gradient(180deg, #ec8a45, var(--rust-2));
-  border-color: var(--brown); color: #fff6e3; box-shadow: 0 3px 0 #5b2609;
+  background: linear-gradient(180deg, var(--rust-2), var(--rust));
+  color: var(--cream);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 .btn.danger { color: var(--red); }
-.bar .btn:not(.sign) { background: rgba(255,244,223,.14); color: var(--on-bar); border-color: rgba(255,244,223,.6); }
-.ridehero .btn { font-family: var(--display); font-weight: 800; border-radius: 16px; letter-spacing: 0; }
-.ridehero .sosbtn { background: linear-gradient(180deg, #c8402e, #922215); border-color: var(--brown); color: #fff6e3; }
+.bar .btn:not(.sign) { background: rgba(251,239,207,.1); color: var(--cream); border-color: var(--gold); box-shadow: none; }
+.ridehero .btn { font-family: var(--display); font-size: .95rem; border-radius: 3px; }
+.ridehero .sosbtn { background: var(--rust); color: var(--cream); border-color: var(--ink); }
 
-/* kad / panel: bingkai berganda seperti lencana */
+/* ---------- panel: poster dengan bingkai berganda ---------- */
 .panel {
   background: var(--surface);
-  border: 2px solid var(--line-strong);
-  border-radius: 18px;
-  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line), 0 8px 0 -4px rgba(74,36,16,.22);
+  border: 3px solid var(--ink);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line), 5px 5px 0 var(--ink);
+  color: var(--ink);
 }
 .panel > h2 {
-  display: flex; align-items: center; gap: 10px; font-size: 1.45rem; text-transform: uppercase;
-  letter-spacing: .06em; color: var(--brown); justify-content: center; margin-bottom: 12px;
+  font-family: var(--display); font-size: 1.5rem; text-transform: uppercase; letter-spacing: .06em;
+  color: var(--rust); text-align: center; margin-bottom: 12px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
 }
-.panel > h2::before, .panel > h2::after {
-  content: ""; flex: 1; height: 2px; max-width: 70px;
-  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
-}
+.panel > h2::before, .panel > h2::after { content: "★"; color: var(--gold); font-size: .9rem; }
 
-/* kad utama (hero) */
+/* ---------- kad utama: "WANTED" ---------- */
 .hero {
   background: var(--surface); color: var(--ink);
-  border: 3px solid var(--line-strong); border-radius: 22px;
-  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line), 0 10px 0 -6px rgba(74,36,16,.25);
+  border: 3px solid var(--ink); border-radius: 3px;
+  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line), 6px 6px 0 var(--ink);
   padding: 22px;
 }
 .hero::after { display: none; }
-.hero .count { color: var(--rust); font-style: normal; font-weight: 800; }
-.hero .count-label { color: var(--mute); }
-.hero .next { border-left: 3px solid var(--orange); }
-.hero .next .t { color: var(--brown); }
+.hero .count { font-family: var(--display); font-style: normal; color: var(--rust); font-weight: 400; }
+.hero .count-label { color: var(--ink); font-family: var(--body); font-weight: 700; }
+.hero .next { border-left: 4px solid var(--gold); }
+.hero .next .k { color: var(--rust); font-family: var(--body); font-weight: 700; opacity: 1; }
+.hero .next .t, .ht { font-family: var(--display); color: var(--ink); }
+.hero .next .a, .hthen-t { color: var(--ink-2); opacity: 1; }
+.hpill, .hero .btn { color: var(--ink); }
 
-/* lencana / pill / chip */
+/* ---------- lencana / tag ---------- */
 .pill {
-  background: var(--accent-soft); color: var(--rust); border: 1.5px solid var(--rust);
-  border-radius: 999px; font-weight: 700; letter-spacing: .03em; text-transform: none;
+  background: var(--card); color: var(--rust); border: 2px solid var(--rust);
+  border-radius: 2px; font-family: var(--body); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
 }
-.pill.sign { background: var(--orange); color: #fff6e3; border-color: var(--brown); }
+.pill.sign { background: var(--rust); color: var(--cream); border-color: var(--ink); }
 .pill.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
 .pill.red { background: var(--red-soft); color: var(--red); border-color: var(--red); }
 .pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
 
-/* senarai / baris dalam panel */
+/* ---------- baris & kad dalam panel ---------- */
 .erow, .drop, .rowlink, .rcard, .member, .stat, .fin-block, .fin-row {
-  background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 14px;
+  background: var(--card); border: 2px solid var(--ink); border-radius: 2px; color: var(--ink);
 }
-.stat b, .fin-total b, .fin-row .amt { color: var(--brown); }
-.chip { border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--card); color: var(--brown); }
-.chip[aria-pressed="true"], .chip.on { background: var(--rust); color: #fff6e3; border-color: var(--brown); }
-
-/* input */
-input, select, textarea {
-  background: var(--card); color: var(--ink); border: 2px solid var(--line-strong);
-  border-radius: 12px; font: inherit;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--rust); outline: none; box-shadow: 0 0 0 3px rgba(200,106,44,.25); }
+.stat b, .fin-total b, .fin-row .amt { color: var(--rust); font-family: var(--display); }
+.chip { border-radius: 2px; border: 2px solid var(--ink); background: var(--card); color: var(--ink); font-family: var(--body); font-weight: 700; }
+.chip[aria-pressed="true"], .chip.on { background: var(--rust); color: var(--cream); }
 .muted, .small.muted { color: var(--mute); }
 
-/* navigasi bawah: 4 kotak bersempadan */
+/* ---------- input ---------- */
+input, select, textarea {
+  background: var(--cream); color: var(--ink); border: 2px solid var(--ink);
+  border-radius: 2px; font-family: var(--body);
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--rust); box-shadow: 0 0 0 3px rgba(180,66,31,.25); }
+
+/* ---------- navigasi bawah: papan kayu ---------- */
 .bnav {
-  background: var(--paper-2);
-  border-top: 3px solid var(--brown);
-  box-shadow: 0 -4px 12px rgba(74,36,16,.15);
+  background: linear-gradient(180deg, var(--wood-2), var(--wood));
+  border-top: 4px solid var(--gold);
+  box-shadow: 0 -4px 14px rgba(42,23,11,.3);
 }
 .bnav button {
-  background: var(--card); color: var(--brown); border: 2px solid var(--line-strong);
-  border-radius: 14px; box-shadow: 0 2px 0 var(--line-strong); font-weight: 700;
+  background: rgba(251,239,207,.08); color: var(--cream); border: 2px solid var(--gold);
+  border-radius: 3px; font-family: var(--display); font-size: .85rem;
 }
-.bnav button[aria-selected="true"], .bnav button.on, .bnav button[aria-current="page"] {
-  background: var(--accent-soft); color: var(--rust); border-color: var(--rust);
+.bnav button:hover { background: rgba(251,239,207,.18); color: var(--gold-2); }
+.bnav button[aria-current="page"], .bnav button[aria-selected="true"] {
+  background: var(--rust); color: var(--cream); border-color: var(--cream); box-shadow: 3px 3px 0 var(--ink);
 }
 
-/* toast & modal */
-.toast { background: var(--brown); color: #fff6e3; border: 2px solid var(--gold); border-radius: 14px; }
-.who-card, .menu { background: var(--card); border: 2px solid var(--line-strong); border-radius: 16px; color: var(--ink); }
-.mi { color: var(--brown); }
+/* ---------- toast, menu, modal ---------- */
+.toast { background: var(--ink); color: var(--gold-2); border: 2px solid var(--gold); border-radius: 2px; font-family: var(--body); }
+.who-card, .menu { background: var(--parch); border: 3px solid var(--ink); border-radius: 3px; color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
+.mi { color: var(--ink); font-family: var(--body); font-weight: 700; }
 .mi:hover, .mi:focus-visible { background: var(--card-2); }
+.mi.primary { color: var(--rust); }
 
-/* logo dikecilkan supaya kemas dalam header */
-@media (max-width: 560px) { .brand h1 { font-size: 1.35rem; } }
+/* ---------- kontras: pastikan teks dalam kandungan sentiasa gelap ---------- */
+main, main .panel, main .hero, main .erow, main .drop, main .rcard, main .member, main .stat { color: var(--ink); }
+.hthen-t, .hpill { color: var(--ink-2); }
+.hpill { color: var(--rust); }
+.rstat.rec, .rstat.err { color: var(--red); }
+.mav, .member .av { font-family: var(--display); }
 
-/* =====================================================================
-   PEMBETULAN KONTRAS: teks pada latar krim mesti gelap (coklat/rust)
-   ===================================================================== */
-.hero .count, .hero .next .t, .ht, .hpill { color: var(--rust); }
-.hero .next .t, .ht { color: var(--brown); }
-.hero .next .k { color: var(--rust); opacity: 1; }
-.hero .next .a, .hthen-t, .hero .count-label { color: var(--mute); opacity: 1; }
-.hero .count-label { color: var(--brown); }
-.hero .next .k, .hero .next .t, .hero .count, .hero .count-label, .hero .next .a { text-shadow: none; }
-.hero .btn, .hero .btn.sign { color: #fff6e3; }
-.bnav button:hover, .bnav button:focus-visible { color: var(--brown); background: var(--card-2); }
-.bnav button[aria-current="page"], .bnav button[aria-selected="true"] { color: var(--rust); }
-.mi, .mi.primary { color: var(--brown); }
-.mi.primary { color: var(--rust); font-weight: 700; }
-.rstat.rec, .rstat.err { color: #b3261e; }
-main, main .panel { color: var(--ink); }
-
-/* =====================================================================
-   LATAR PEPEJAL: buang corak titik supaya tidak mengganggu teks
-   ===================================================================== */
-html, body {
-  background-color: var(--paper) !important;
-  background-image: none !important;
-}
-body::after { content: none; }
-main, main .panel, main .hero, main .erow, main .drop, main .rcard, main .member, main .stat {
-  color: var(--ink);
-}
-main .panel, main .erow, main .drop, main .rcard, main .member, main .stat, main .fin-block {
-  background-image: none;
-}
-.toast, .who-card, .menu { color: var(--ink); }
-.toast { color: #fff6e3; }
+/* ---------- kecil: skala mobile ---------- */
+@media (max-width: 560px) { .brand h1 { font-size: 1.3rem; } .panel > h2 { font-size: 1.25rem; } }
