@@ -924,3 +924,20 @@ input:focus, select:focus, textarea:focus { border-color: var(--rust); outline: 
 .mi.primary { color: var(--rust); font-weight: 700; }
 .rstat.rec, .rstat.err { color: #b3261e; }
 main, main .panel { color: var(--ink); }
+
+/* =====================================================================
+   LATAR PEPEJAL: buang corak titik supaya tidak mengganggu teks
+   ===================================================================== */
+html, body {
+  background-color: var(--paper) !important;
+  background-image: none !important;
+}
+body::after { content: none; }
+main, main .panel, main .hero, main .erow, main .drop, main .rcard, main .member, main .stat {
+  color: var(--ink);
+}
+main .panel, main .erow, main .drop, main .rcard, main .member, main .stat, main .fin-block {
+  background-image: none;
+}
+.toast, .who-card, .menu { color: var(--ink); }
+.toast { color: #fff6e3; }
