@@ -768,67 +768,142 @@
     .maptools .btn { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 4px 10px rgba(0,0,0,.2); font-weight: 700; font-size: .82rem; padding: 7px 12px; }
     .maptools .btn.on { background: var(--sign); border-color: var(--sign); color: #fff; }
 
-/* ===== TEMA VINTAN (kertas lusuh, bingkai coklat, oren karat) ===== */
-:root {
-  --bg:#e9dfc9; --surface:#f6efdc; --ink:#3a2412; --mute:#7a5f44; --line:#b9a07a; --line-strong:#6b4526;
-  --bar:#a4431a; --bar-2:#b8552a; --on-bar:#fbf3df; --sign:#d9651d; --accent:#a4431a; --accent-soft:#f2d9b8;
-  --amber:#8a5a12; --amber-soft:#f5e0b0; --red:#a52a1e; --red-soft:#f3d2c9; --ok:#4f6b2e; --ok-soft:#dfe6c4;
-  --blue:#2f5f7a; --blue-soft:#d6e4ea; --track:#d8c7a6;
-  --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+/* =====================================================================
+   REKA BENTUK BARU: "Brotherhood on Wheels" (kertas krim, bingkai coklat,
+   tajuk rust, kad bersudut bulat, navigasi bawah berkotak)
+   ===================================================================== */
+:root, :root:not([data-theme="light"]), :root[data-theme="dark"] {
+  color-scheme: light;
+  --paper:#f2e8d2; --paper-2:#e6d6b5; --card:#fbf4e3; --card-2:#f4e8cf;
+  --brown:#4a2410; --brown-2:#7a3d1c; --line:#c2a57a; --line-strong:#6e4424;
+  --rust:#a9461a; --rust-2:#c86a2c; --orange:#e07b35; --gold:#d7a548;
+  --bg:var(--paper); --surface:var(--card); --ink:#3a2012; --mute:#7f6447;
+  --bar:var(--rust); --bar-2:#bd5a24; --on-bar:#fff4df; --sign:var(--orange);
+  --accent:var(--rust); --accent-soft:#f3d8bb; --amber:#8a5a12; --amber-soft:#f5e0b0;
+  --red:#a32a1c; --red-soft:#f2d1c8; --ok:#4d6b2c; --ok-soft:#dde6c3;
+  --blue:#2f5f7a; --blue-soft:#d6e4ea; --track:#dccaa6; --tick-ink:#2a1708; --grain:rgba(90,50,20,.06);
+  --display:"Fraunces", Georgia, "Times New Roman", serif;
+  --body:"Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 body {
-  background-color: var(--bg);
+  background-color: var(--paper);
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(120,80,40,.10) 0 2px, transparent 3px),
-    radial-gradient(circle at 74% 61%, rgba(120,80,40,.08) 0 1.5px, transparent 2.5px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(110,70,30,.18) 100%);
-  background-size: 23px 23px, 31px 31px, 100% 100%;
+    radial-gradient(circle at 12% 18%, rgba(120,80,40,.09) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 80% 64%, rgba(120,80,40,.07) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at center, transparent 60%, rgba(100,60,25,.16) 100%);
+  background-size: 19px 19px, 27px 27px, 100% 100%;
+  background-attachment: fixed;
+  color: var(--ink);
 }
+h1, h2, h3 { font-family: var(--display); color: var(--ink); font-weight: 800; letter-spacing: -.005em; }
+
+/* header: band rust + bingkai emas */
 .bar {
   background: linear-gradient(180deg, var(--bar-2), var(--bar));
-  border-bottom: 4px double var(--line-strong);
-  box-shadow: 0 4px 0 rgba(58,36,18,.25);
+  color: var(--on-bar);
+  border-bottom: 3px solid var(--brown);
+  box-shadow: inset 0 -4px 0 var(--gold), 0 6px 14px rgba(74,36,16,.25);
 }
-.bar::after { display: none; }
-.brand h1 { font-family: var(--display); font-weight: 800; text-shadow: 0 2px 0 rgba(58,20,4,.55); letter-spacing: .01em; }
-.panel {
-  background: linear-gradient(180deg, #fbf5e4, var(--surface));
-  border: 2.5px solid var(--line-strong);
-  border-radius: 14px;
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--line), 0 6px 0 rgba(58,36,18,.12);
-}
-.panel > h2 { color: var(--line-strong); text-align: center; text-transform: uppercase; letter-spacing: .04em; }
-.hero {
-  background: linear-gradient(180deg, #fbf5e4, var(--surface));
-  color: var(--ink);
-  border: 3px solid var(--line-strong);
-  border-radius: 18px;
-  box-shadow: 0 0 0 3px var(--surface), 0 0 0 5px var(--line), 0 8px 0 rgba(58,36,18,.14);
-}
-.hero::after { border: 1.5px dashed var(--line-strong); border-radius: 12px; }
-.hero .count { color: var(--accent); }
-.hero .next { border-left-color: var(--sign); }
+.brand h1 { color: var(--on-bar); font-weight: 800; text-shadow: 0 2px 0 rgba(60,25,8,.55); }
+.brand small { color: #ffe9c7; opacity: .95; }
+.shield { border: 2px solid var(--gold); background: #0e0b09; box-shadow: 0 0 0 2px var(--brown); }
+.ib { background: rgba(255,244,223,.14); border: 1.5px solid rgba(255,244,223,.55); color: var(--on-bar); border-radius: 10px; }
+.trip-select { background: var(--card); color: var(--brown); border: 2px solid var(--brown); border-radius: 12px; font-weight: 600; }
+.trip-select option { color: var(--brown); background: var(--card); }
+
+/* butang */
 .btn {
-  background: linear-gradient(180deg, #fbf5e4, #ecdfc4);
+  background: linear-gradient(180deg, var(--card), var(--card-2));
+  color: var(--brown);
   border: 2px solid var(--line-strong);
   border-radius: 14px;
-  color: var(--ink);
   box-shadow: 0 3px 0 var(--line-strong);
+  font-weight: 700;
 }
-.btn.sign, .btn[aria-pressed="true"] {
-  background: linear-gradient(180deg, #e27a3a, #b8491a);
-  border-color: var(--line-strong);
-  color: #fff6e3;
-  box-shadow: 0 3px 0 #6b2a0c;
+.btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--line-strong); }
+.btn.sign, .btn[aria-pressed="true"], .bar .btn.sign {
+  background: linear-gradient(180deg, #ec8a45, var(--rust-2));
+  border-color: var(--brown); color: #fff6e3; box-shadow: 0 3px 0 #5b2609;
 }
-.bar .btn:not(.sign) { background: rgba(251,243,223,.14); border-color: rgba(251,243,223,.6); color: var(--on-bar); border-radius: 12px; }
-.ridehero .btn { font-family: var(--display); font-weight: 800; border-radius: 16px; }
-.ridehero .sosbtn { background: var(--red); border-color: var(--line-strong); color: #fff6e3; }
-.pill { border: 1.5px solid var(--line-strong); border-radius: 4px; }
-.bnav { background: linear-gradient(180deg, #fbf5e4, var(--surface)) !important; border-top: 3px solid var(--line-strong) !important; }
-.bnav button { border: 2px solid var(--line-strong) !important; border-radius: 14px !important; background: #fbf5e4 !important; color: var(--ink) !important; box-shadow: 0 2px 0 var(--line-strong); }
-.bnav button[aria-selected="true"], .bnav button.on, .bnav button[aria-current="page"] { background: var(--accent-soft) !important; color: var(--accent) !important; }
-h1, h2, h3 { color: inherit; }
+.btn.danger { color: var(--red); }
+.bar .btn:not(.sign) { background: rgba(255,244,223,.14); color: var(--on-bar); border-color: rgba(255,244,223,.6); }
+.ridehero .btn { font-family: var(--display); font-weight: 800; border-radius: 16px; letter-spacing: 0; }
+.ridehero .sosbtn { background: linear-gradient(180deg, #c8402e, #922215); border-color: var(--brown); color: #fff6e3; }
 
-/* logo rasmi */
-.shield { border-radius: 50%; object-fit: cover; border: 2px solid var(--sign); background: #0e0b09; }
+/* kad / panel: bingkai berganda seperti lencana */
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--line-strong);
+  border-radius: 18px;
+  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line), 0 8px 0 -4px rgba(74,36,16,.22);
+}
+.panel > h2 {
+  display: flex; align-items: center; gap: 10px; font-size: 1.45rem; text-transform: uppercase;
+  letter-spacing: .06em; color: var(--brown); justify-content: center; margin-bottom: 12px;
+}
+.panel > h2::before, .panel > h2::after {
+  content: ""; flex: 1; height: 2px; max-width: 70px;
+  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+}
+
+/* kad utama (hero) */
+.hero {
+  background: var(--surface); color: var(--ink);
+  border: 3px solid var(--line-strong); border-radius: 22px;
+  box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--line), 0 10px 0 -6px rgba(74,36,16,.25);
+  padding: 22px;
+}
+.hero::after { display: none; }
+.hero .count { color: var(--rust); font-style: normal; font-weight: 800; }
+.hero .count-label { color: var(--mute); }
+.hero .next { border-left: 3px solid var(--orange); }
+.hero .next .t { color: var(--brown); }
+
+/* lencana / pill / chip */
+.pill {
+  background: var(--accent-soft); color: var(--rust); border: 1.5px solid var(--rust);
+  border-radius: 999px; font-weight: 700; letter-spacing: .03em; text-transform: none;
+}
+.pill.sign { background: var(--orange); color: #fff6e3; border-color: var(--brown); }
+.pill.amber { background: var(--amber-soft); color: var(--amber); border-color: var(--amber); }
+.pill.red { background: var(--red-soft); color: var(--red); border-color: var(--red); }
+.pill.ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+
+/* senarai / baris dalam panel */
+.erow, .drop, .rowlink, .rcard, .member, .stat, .fin-block, .fin-row {
+  background: var(--card); border: 1.5px solid var(--line-strong); border-radius: 14px;
+}
+.stat b, .fin-total b, .fin-row .amt { color: var(--brown); }
+.chip { border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--card); color: var(--brown); }
+.chip[aria-pressed="true"], .chip.on { background: var(--rust); color: #fff6e3; border-color: var(--brown); }
+
+/* input */
+input, select, textarea {
+  background: var(--card); color: var(--ink); border: 2px solid var(--line-strong);
+  border-radius: 12px; font: inherit;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--rust); outline: none; box-shadow: 0 0 0 3px rgba(200,106,44,.25); }
+.muted, .small.muted { color: var(--mute); }
+
+/* navigasi bawah: 4 kotak bersempadan */
+.bnav {
+  background: var(--paper-2);
+  border-top: 3px solid var(--brown);
+  box-shadow: 0 -4px 12px rgba(74,36,16,.15);
+}
+.bnav button {
+  background: var(--card); color: var(--brown); border: 2px solid var(--line-strong);
+  border-radius: 14px; box-shadow: 0 2px 0 var(--line-strong); font-weight: 700;
+}
+.bnav button[aria-selected="true"], .bnav button.on, .bnav button[aria-current="page"] {
+  background: var(--accent-soft); color: var(--rust); border-color: var(--rust);
+}
+
+/* toast & modal */
+.toast { background: var(--brown); color: #fff6e3; border: 2px solid var(--gold); border-radius: 14px; }
+.who-card, .menu { background: var(--card); border: 2px solid var(--line-strong); border-radius: 16px; color: var(--ink); }
+.mi { color: var(--brown); }
+.mi:hover, .mi:focus-visible { background: var(--card-2); }
+
+/* logo dikecilkan supaya kemas dalam header */
+@media (max-width: 560px) { .brand h1 { font-size: 1.35rem; } }
