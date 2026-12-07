@@ -1727,7 +1727,8 @@
             '<div class="links" style="margin-top:10px"><button class="btn sm sign" type="button" data-tab="schedule">Open schedule</button>' + (tdLink ? '<a class="btn sm" href="' + esc(tdLink) + '" target="_blank" rel="noopener">📍 Stay on map</a>' : '') + '</div></section>';
         }
         var quickShare = '<div class="links quick-actions" style="justify-content:flex-end"><button class="btn sm sign" type="button" data-recap="1">📸 Trip Recap</button><button class="btn sm" type="button" data-syncnow="1">🔄 Sync Now</button></div>';
-        return (S.edit ? '<section class="panel"><h2>Trip name</h2>' + inp('trip', 'x', 'name', t.name, 'Trip name') + '</section>' : '') +
+        return (!days.length ? '<section class="panel"><h2>Trip baru</h2><p class="muted">Trip ni kosong lagi. Tambah hari dulu, kemudian isi ahli, jadual dan barang.</p><div class="links"><button class="btn sign" type="button" data-add="day">+ Tambah Hari 1</button>' + (S.edit ? '' : '<button class="btn" type="button" data-editon="1">✎ Edit trip</button>') + '</div></section>' : '') +
+          (S.edit ? '<section class="panel"><h2>Trip name</h2>' + inp('trip', 'x', 'name', t.name, 'Trip name') + '</section>' : '') +
           '<section class="hero">' + hero + '</section>' +
           quickShare +
           todayHtml +
@@ -2260,7 +2261,7 @@
           S.openCarrierMenu = null;
           document.querySelectorAll('.c-menu.open').forEach(function (m) { m.classList.remove('open'); });
         }
-        var b = e.target.closest('[data-tab],[data-day],[data-filter],[data-pick],[data-open],[data-del],[data-delyes],[data-delno],[data-add],[data-pay],[data-paycustom],[data-addpay],[data-preset],[data-addexp],[data-rm],[data-resetedit],[data-new],[data-loadsample],[data-picklim],[data-iam],[data-switchme],[data-setfilter],[data-export],[data-copylink],[data-syncnow],[data-cmenu],[data-cclose],[data-recap],[data-recapclose],[data-recapdl],[data-recapshare],[data-shiftyes],[data-shiftno],[data-wxview],[data-fmplay],[data-fmdel],[data-fmstop],[data-fmbartoggle],[data-fmadd],[data-radio],[data-radioclose],[data-radioauto],[data-fitall],[data-livetrack],[data-zoom],[data-closezoom],[data-react],[data-replymsg],[data-replycancel],[data-pin],[data-unpin],[data-chatbell],[data-chatloc],[data-chatimg],[data-rainmust],[data-attview],[data-attall],[data-quickpack],[data-clearchat],[data-emojitoggle],[data-emoji],[data-editmsg],[data-editcancel],[data-quick],[data-modalname],[data-locstart],[data-locstop],[data-sos],[data-addfuel],[data-msg],[data-delmsg],[data-chatname],[data-edopen],[data-edclose],#btnEdit,#btnImport,#btnShareLink,#btnSyncNow');
+        var b = e.target.closest('[data-tab],[data-editon],[data-day],[data-filter],[data-pick],[data-open],[data-del],[data-delyes],[data-delno],[data-add],[data-pay],[data-paycustom],[data-addpay],[data-preset],[data-addexp],[data-rm],[data-resetedit],[data-new],[data-loadsample],[data-picklim],[data-iam],[data-switchme],[data-setfilter],[data-export],[data-copylink],[data-syncnow],[data-cmenu],[data-cclose],[data-recap],[data-recapclose],[data-recapdl],[data-recapshare],[data-shiftyes],[data-shiftno],[data-wxview],[data-fmplay],[data-fmdel],[data-fmstop],[data-fmbartoggle],[data-fmadd],[data-radio],[data-radioclose],[data-radioauto],[data-fitall],[data-livetrack],[data-zoom],[data-closezoom],[data-react],[data-replymsg],[data-replycancel],[data-pin],[data-unpin],[data-chatbell],[data-chatloc],[data-chatimg],[data-rainmust],[data-attview],[data-attall],[data-quickpack],[data-clearchat],[data-emojitoggle],[data-emoji],[data-editmsg],[data-editcancel],[data-quick],[data-modalname],[data-locstart],[data-locstop],[data-sos],[data-addfuel],[data-msg],[data-delmsg],[data-chatname],[data-edopen],[data-edclose],#btnEdit,#btnImport,#btnShareLink,#btnSyncNow');
         if (!b) return;
         var d = b.dataset;
         if (d.cmenu != null) {
@@ -2398,6 +2399,7 @@
           toast('Fuel Range Reference updated.');
           return;
         }
+        if (d.editon) { S.edit = true; render(); return; }
         if (d.new) {
           var nb = blankTrip(), nid = 't' + Date.now().toString(36); ensureIds(nb);
           S.imported.push({ id: nid, name: nb.name, data: nb }); saveTrips();
