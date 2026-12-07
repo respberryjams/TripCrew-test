@@ -1413,6 +1413,33 @@
         }
       }
 
+      /* ---------- Web Push: daftar service worker + langgan notifikasi ---------- */
+      var VAPID_PUBLIC_KEY = 'PASTE_YOUR_VAPID_PUBLIC_KEY_HERE';
+      function urlB64ToUint8Array(b64) {
+        var pad = '='.repeat((4 - b64.length % 4) % 4);
+        var base = (b64 + pad).replace(/-/g, '+').replace(/_/g, '/');
+        var raw = atob(base), out = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i++) out[i] = raw.charCodeAt(i);
+        return out;
+      }
+      function pushKeyFor(endpoint) {
+        var h = 0; for (var i = 0; i < endpoint.length; i++) h = (h * 31 + endpoint.charCodeAt(i)) >>> 0;
+        return 's' + h.toString(36);
+      }
+      async function enablePush() {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+        if (!VAPID_PUBLIC_KEY || VAPID_PUBLIC_KEY.indexOf('PASTE_') === 0) return;
+        try {
+          var reg = await navigator.serviceWorker.register('sw.js');
+          await navigator.serviceWorker.ready;
+          var sub = await reg.pushManager.getSubscription();
+          if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToUint8Array(VAPID_PUBLIC_KEY) });
+          var j = sub.toJSON();
+          queueWrite('push/' + pushKeyFor(j.endpoint), { n: S.who || '', sub: j, ts: Date.now() });
+        } catch (e) { console.warn('Web Push tak berjaya:', e); }
+      }
+      if (store.get('konvoi.notif') === '1' && window.Notification && Notification.permission === 'granted') setTimeout(enablePush, 2000);
+
       /* ---------- inline (per-item) edit ---------- */
       function rowEditModalHtml(r, d) {
         var did = ' data-did="' + d.id + '"';
@@ -2302,7 +2329,7 @@
         if (d.unpin) { if (isAdmin()) { queueWrite('pin', null); updateChat(); } return; }
         if (d.chatbell) {
           if (store.get('konvoi.notif') === '1') { store.set('konvoi.notif', '0'); toast('System alerts off.'); render(); return; }
-          var done = function () { store.set('konvoi.notif', '1'); toast('Alerts on. In-app popups always work; system alerts need the app open or installed.'); render(); };
+          var done = function () { store.set('konvoi.notif', '1'); enablePush(); toast('Alerts on. In-app popups always work; system alerts need the app open or installed.'); render(); };
           if (window.Notification && Notification.permission === 'default') Notification.requestPermission().then(done, done); else done();
           return;
         }
