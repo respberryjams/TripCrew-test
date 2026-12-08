@@ -768,368 +768,258 @@
     .maptools .btn { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 4px 10px rgba(0,0,0,.2); font-weight: 700; font-size: .82rem; padding: 7px 12px; }
     .maptools .btn.on { background: var(--sign); border-color: var(--sign); color: #fff; }
 
-/* ==========================================================
-   CHAT POLISH: kemas & cantik (override lapisan lama)
-   ========================================================== */
 
-/* header chat */
-.chatp .chat-top {
-  padding: 2px 4px 10px;
-  border-bottom: 1px solid var(--line);
-  margin-bottom: 10px;
-}
-.chatp .chat-top .ct { font-size: 1.1rem; letter-spacing: .04em; }
-.chatp .chat-top .muted.small { font-size: .78rem; line-height: 1.35; margin-top: 1px; }
-.chatp .avs .mav { width: 26px; height: 26px; box-shadow: 0 0 0 2px var(--surface); }
-.chatp .bellbtn {
-  width: 34px; height: 34px; border-radius: 10px;
-  background: var(--surface); border: 1px solid var(--line);
-  display: grid; place-items: center;
-}
-.chatp .bellbtn:active { transform: scale(.92); }
-
-/* ruang mesej */
-.chatp .chat-log {
-  background: var(--bg);
-  background-image: none;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  padding: 14px 12px;
-  gap: 2px;
-  scroll-behavior: smooth;
-}
-
-/* gelembung mesej */
-.msg {
-  max-width: 78%;
-  padding: 7px 12px 5px;
-  border-radius: 18px;
-  box-shadow: 0 1px 2px rgba(0,0,0,.08);
-  animation: none;
-  line-height: 1.38;
-}
-.msg .mn {
-  font-size: .76rem;
-  font-weight: 700;
-  letter-spacing: .01em;
-  margin-bottom: 2px;
-  opacity: .85;
-}
-.msg .mt { font-size: .95rem; }
-.msg .mm { font-size: .64rem; opacity: .6; margin-top: 2px; }
-.msg.me {
-  background: linear-gradient(180deg, #ff8a3d, #ff6a13);
-  border-bottom-right-radius: 6px;
-  border: 0;
-}
-.msg.them {
+/* ---------- Convoy Comms Chat Redesign ---------- */
+.chatp {
+  padding: 10px 12px;
+  border-top: 3px solid var(--sign);
   background: var(--surface);
-  border: 1px solid var(--line);
-  border-bottom-left-radius: 6px;
-  color: var(--ink);
 }
-.msg.big .mt { font-size: 2rem; }
-
-/* kelompok mesej berturut-turut */
-.mrow { gap: 8px; max-width: 86%; }
-.mrow:not(.cont) { margin-top: 10px; }
-.mrow.cont { margin-top: 0; }
-.mrow.cont .msg.them { border-top-left-radius: 6px; }
-.mrow.cont .msg.me { border-top-right-radius: 6px; }
-
-/* pemisah tarikh */
-.dsep {
-  margin: 12px 0 6px;
-  font-size: .7rem;
-  font-weight: 600;
-  letter-spacing: .04em;
-  text-transform: uppercase;
-  color: var(--mute);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  padding: 3px 12px;
-  border-radius: 99px;
-}
-
-/* balasan & sunting */
-.mq {
-  border-left: 3px solid var(--sign);
-  background: rgba(0,0,0,.06);
-  border-radius: 10px;
-  padding: 5px 9px;
-  margin-bottom: 5px;
-}
-.msg.me .mq { background: rgba(0,0,0,.12); }
-.editbar, .pinbar {
-  border-radius: 12px;
-  padding: 7px 12px;
-  margin-top: 8px;
-  font-size: .84rem;
-}
-.pinbar { margin-bottom: 8px; }
-
-/* butang padam/balas */
-.mdel {
-  margin-top: 6px;
-  padding: 3px 11px;
-  border-radius: 99px;
-  font-size: .72rem;
-  background: rgba(255,255,255,.4);
-  border: 1px solid rgba(26,15,6,.35);
-}
-.msg.them .mdel { background: var(--bg); color: var(--ink); border-color: var(--line-strong); }
-
-/* gambar & lokasi */
-.mimg { border-radius: 14px; width: 200px; max-height: 240px; }
-.msg.me .mimg { border: 0; }
-.msg.them .mimg { border: 0; }
-.mloc { border-radius: 12px; background: rgba(0,0,0,.1); }
-
-/* penunjuk menaip */
-.typing { font-size: .76rem; padding: 4px 6px 0; min-height: 1.3em; }
-
-/* composer: pil kemas */
-.chatp .chat-form {
+.chat-top {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 10px;
-  padding: 4px 6px 4px 4px;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 28px;
-  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  gap: 10px;
+  padding-bottom: 10px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--line-strong);
 }
-.chatp .chat-form:focus-within {
-  border-color: var(--sign);
-  box-shadow: 0 0 0 3px rgba(255,106,19,.18);
+.chat-title-wrap {
+  flex: 1;
+  min-width: 0;
 }
-.chatp .composer-icon { width: 36px; height: 40px; font-size: 1.15rem; }
-.chatp .chat-form textarea {
-  height: 40px;
-  max-height: 120px;
-  padding: 10px 10px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  line-height: 1.3;
-  font-size: 16px;
-}
-.chatp .chat-form textarea:focus { outline: none; }
-.chatp .chat-send {
-  width: 40px; height: 40px;
-  box-shadow: 0 2px 6px rgba(255,106,19,.35);
-}
-.chatp .chat-send svg { width: 19px; height: 19px; }
-
-/* chip cepat */
-.chatp .quick { gap: 6px; padding: 8px 0 0; }
-.qchip { font-size: .82rem; padding: 6px 12px; border-radius: 99px; }
-
-/* keadaan kosong */
-.chat-empty { gap: 6px; padding: 24px 12px; }
-.chat-empty .big { font-size: 2.8rem; }
-.chat-empty b { font-size: 1rem; }
-
-/* emoji picker */
-.emo { border-radius: 14px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
-.emo button { border-radius: 10px; }
-
-/* penyesuaian mudah alih */
-@media (max-width: 480px) {
-  .msg { max-width: 84%; }
-  .mrow { max-width: 92%; }
-  .chatp { padding: 6px 8px; }
-}
-
-/* ==========================================================
-   LAYOUT GAYA WHATSAPP / TELEGRAM
-   ========================================================== */
-
-/* latar ruang chat: corak halus seperti Telegram */
-.chatp .chat-log {
-  background-color: #e4ddcc;
-  background-image:
-    radial-gradient(rgba(0,0,0,.035) 1px, transparent 1.4px),
-    radial-gradient(rgba(0,0,0,.025) 1px, transparent 1.4px);
-  background-size: 18px 18px, 27px 27px;
-  background-position: 0 0, 9px 13px;
-  border: 0;
-  border-radius: 0;
-  padding: 10px 10px 6px;
-  gap: 0;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .chatp .chat-log {
-    background-color: #0f1a14;
-    background-image:
-      radial-gradient(rgba(255,255,255,.04) 1px, transparent 1.4px),
-      radial-gradient(rgba(255,255,255,.03) 1px, transparent 1.4px);
-  }
-}
-:root[data-theme="dark"] .chatp .chat-log {
-  background-color: #0f1a14;
-  background-image:
-    radial-gradient(rgba(255,255,255,.04) 1px, transparent 1.4px),
-    radial-gradient(rgba(255,255,255,.03) 1px, transparent 1.4px);
-}
-
-/* baris mesej: kiri (orang lain) dan kanan (saya) */
-.mrow { max-width: 84%; gap: 6px; margin-top: 2px; }
-.mrow:not(.cont) { margin-top: 8px; }
-.mrow.cont { margin-top: 1px; }
-
-/* gelembung dengan tail seperti WhatsApp */
-.msg {
-  position: relative;
-  max-width: 100%;
-  padding: 6px 9px 5px 10px;
-  border-radius: 8px;
-  box-shadow: 0 1px 1px rgba(0,0,0,.14);
-  font-size: .94rem;
-  line-height: 1.32;
-  min-width: 72px;
-}
-.mrow.cont .msg { border-radius: 8px; }
-.mrow:not(.cont) .msg.me { border-top-right-radius: 2px; }
-.mrow:not(.cont) .msg.them { border-top-left-radius: 2px; }
-
-.msg.me {
-  background: #ffe2c4;
-  color: #1a0f06;
-  border: 0;
-  border-bottom-right-radius: 8px;
-}
-.msg.them {
-  background: var(--surface);
+.chat-top .ct {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 900 1.15rem var(--display);
+  letter-spacing: .04em;
   color: var(--ink);
+}
+.live-ind {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2fbf71;
+  box-shadow: 0 0 0 3px rgba(47, 191, 113, .22);
+}
+.chat-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.tool-pill {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font: 700 .78rem var(--body);
+  cursor: pointer;
+}
+.tool-pill.ptt-pill {
+  background: var(--accent-soft);
+  border-color: var(--sign);
+  color: var(--accent);
+}
+.chat-log {
+  gap: 4px;
+  padding: 12px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--line-strong);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to bottom, transparent 95%, var(--grain) 100%),
+    radial-gradient(var(--grain) 1px, transparent 1px);
+  background-size: 100% 28px, 8px 8px;
+}
+.dsep {
+  position: relative;
+  align-self: stretch;
+  text-align: center;
+  margin: 12px 0 6px;
+  background: none;
   border: 0;
-  border-bottom-left-radius: 8px;
+  padding: 0;
 }
-:root[data-theme="dark"] .msg.me,
-:root:not([data-theme="light"]) .msg.me { background: #2b4a2f; color: #eaf6e4; }
-:root[data-theme="dark"] .msg.them { background: #1f2b24; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .msg.me { background: #2b4a2f; color: #eaf6e4; }
-  :root:not([data-theme="light"]) .msg.them { background: #1f2b24; }
-}
-
-/* tail (ekor) gelembung */
-.mrow:not(.cont) .msg::before {
+.dsep::before {
   content: "";
   position: absolute;
-  bottom: 0;
-  width: 9px;
-  height: 13px;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--line-strong);
 }
-.mrow:not(.cont) .msg.me::before {
-  right: -7px;
-  background: #ffe2c4;
-  clip-path: polygon(0 0, 0 100%, 100% 100%);
-}
-.mrow:not(.cont) .msg.them::before {
-  left: -7px;
-  background: var(--surface);
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-}
-:root[data-theme="dark"] .mrow:not(.cont) .msg.me::before,
-:root:not([data-theme="light"]) .mrow:not(.cont) .msg.me::before { background: #2b4a2f; }
-:root[data-theme="dark"] .mrow:not(.cont) .msg.them::before,
-:root:not([data-theme="light"]) .mrow:not(.cont) .msg.them::before { background: #1f2b24; }
-
-/* nama pengirim dalam gelembung (warna seperti Telegram) */
-.msg .mn { font-size: .8rem; font-weight: 700; margin-bottom: 1px; color: var(--accent); }
-.msg.me .mn { color: #b8420a; }
-:root[data-theme="dark"] .msg.me .mn,
-:root:not([data-theme="light"]) .msg.me .mn { color: #9fe38f; }
-
-/* masa di hujung gelembung, sebaris dengan teks */
-.msg .mm {
-  float: right;
-  margin: 5px 0 0 10px;
-  font-size: .66rem;
-  opacity: .6;
-  white-space: nowrap;
-}
-.msg .mt::after { content: ""; display: table; clear: both; }
-.msg.imgonly .mm { float: none; margin: 0; padding: 0 6px 2px; }
-
-/* gambar dalam gelembung */
-.mimg { width: 240px; border-radius: 6px; }
-
-/* butang bawah gelembung */
-.mdel { margin: 4px 0 0; }
-
-/* pemisah tarikh seperti pil Telegram */
-.dsep {
-  margin: 10px auto 8px;
-  background: rgba(40,30,20,.35);
-  color: #fff;
-  border: 0;
-  font-size: .68rem;
-  letter-spacing: .02em;
-  text-transform: none;
-  font-weight: 600;
-  padding: 3px 10px;
-}
-:root[data-theme="dark"] .dsep,
-:root:not([data-theme="light"]) .dsep { background: rgba(0,0,0,.4); }
-
-/* header chat seperti aplikasi chat */
-.chatp .chat-top {
-  padding: 6px 4px;
-  margin: -8px -12px 0;
-  padding-left: 12px;
-  padding-right: 12px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-}
-
-/* bar input di bawah, lebar penuh */
-.chatp .chat-form {
-  margin: 0 -12px -8px;
-  padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));
-  background: var(--surface);
-  border: 0;
-  border-top: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  gap: 6px;
-}
-.chatp .chat-form:focus-within { box-shadow: none; border-color: var(--line); }
-.chatp .chat-form textarea {
-  flex: 1;
+.dsep span {
+  position: relative;
   background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  padding: 9px 14px;
-  height: 40px;
-  max-height: 120px;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  font: 700 .72rem var(--display);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--mute);
 }
-.chatp .chat-form textarea:focus { border-color: var(--line-strong); }
-.chatp .composer-icon { color: var(--mute); width: 34px; height: 40px; }
-.chatp .chat-send {
-  width: 40px; height: 40px;
-  background: var(--sign);
-  box-shadow: none;
-  color: #fff;
-}
-.chatp .chat-send svg { stroke: #fff; }
-
-/* bar balasan dan sunting seperti WhatsApp */
-.editbar, .pinbar {
-  border-left: 3px solid var(--sign);
-  border-radius: 6px;
+.dsep.sys {
+  align-self: center;
   background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  padding: 4px 12px;
+  border-radius: 4px;
+  font: 600 .75rem var(--body);
+  color: var(--mute);
 }
-.mq {
-  border-left: 3px solid #1d9bd0;
-  background: rgba(0,0,0,.06);
+.dsep.sys::before { display: none; }
+.mrow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  max-width: 90%;
+}
+.mrow:not(.cont) { margin-top: 10px; }
+.mrow.cont { margin-top: 2px; }
+.mrow.me { align-self: flex-end; }
+.mrow.them { align-self: flex-start; }
+.mav {
+  width: 28px;
+  height: 28px;
+  border-radius: 5px;
+  font-size: .82rem;
+  margin-top: 2px;
+  box-shadow: 0 2px 5px rgba(0,0,0,.25);
+}
+.msg {
+  padding: 8px 12px 6px;
   border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
 }
-.msg.me .mq { border-left-color: #b8420a; background: rgba(0,0,0,.08); }
-
-@media (max-width: 480px) {
-  .mrow { max-width: 90%; }
-  .msg { font-size: .92rem; }
+.msg.them {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-left-width: 4px;
+  border-top-left-radius: 2px;
+}
+.msg.me {
+  background: linear-gradient(135deg, #2a1e15, #1b130d);
+  color: #f3ead9;
+  border: 1px solid rgba(255, 106, 19, .45);
+  border-right: 4px solid var(--sign);
+  border-top-right-radius: 2px;
+  cursor: pointer;
+}
+:root:not([data-theme="dark"]) .msg.me {
+  background: linear-gradient(135deg, #fff4eb, #fbe3cf);
+  color: #1c1611;
+  border-color: rgba(184, 66, 10, .35);
+  border-right: 4px solid var(--sign);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .msg.me {
+    background: linear-gradient(135deg, #2a1e15, #1b130d);
+    color: #f3ead9;
+    border-color: rgba(255, 106, 19, .45);
+  }
+}
+.msg.me a { color: var(--sign); font-weight: 700; }
+.mhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 3px;
+  padding-bottom: 3px;
+  border-bottom: 1px dashed var(--line);
+}
+.msg .mn {
+  font: 800 .78rem var(--body);
+  letter-spacing: .02em;
+  margin: 0;
+}
+.mnrole {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-left: 4px;
+  border-radius: 3px;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  color: var(--mute);
+  font-size: .66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.msg .mt {
+  font-size: .95rem;
+  line-height: 1.4;
+}
+.msg .mm {
+  font-size: .68rem;
+  opacity: .68;
+  text-align: right;
+  margin-top: 3px;
+}
+.mhead .mm { margin-top: 0; }
+.mq {
+  border-left: 3px solid var(--sign);
+  background: rgba(128, 128, 128, .12);
+  border-radius: 3px;
+  padding: 4px 8px;
+  margin-bottom: 5px;
+}
+.rx {
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  padding: 2px 7px;
+}
+.rxpick {
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+.chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.composer-box {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 2px 6px;
+  transition: border-color .15s, box-shadow .15s;
+}
+.composer-box:focus-within {
+  border-color: var(--sign);
+  box-shadow: 0 0 0 2px rgba(255, 106, 19, .2);
+}
+.composer-icon {
+  width: 34px;
+  height: 40px;
+  font-size: 1.15rem;
+}
+.composer-box textarea {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  padding: 10px 6px;
+  height: 40px;
+  outline: none;
+}
+.chat-send {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(255, 106, 19, .35);
 }
