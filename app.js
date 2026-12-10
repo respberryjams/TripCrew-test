@@ -1,3 +1,19 @@
+/* === Auto logo ikut nama tempat === */
+function brandLogo(name = '', small = false) {
+  const n = name.toLowerCase();
+  let src = '', alt = '';
+
+  if (n.includes('petronas'))      { src = 'images/petronas.png'; alt = 'Petronas'; }
+  else if (n.includes('rnr') || n.includes('r&r') || n.includes('plus')) 
+                                    { src = 'images/plus.png'; alt = 'PLUS'; }
+  else if (n.includes('shell'))    { src = 'images/shell.png'; alt = 'Shell'; }
+  else if (n.includes('caltex'))   { src = 'images/caltex.png'; alt = 'Caltex'; }
+  else if (n.includes('bhp'))      { src = 'images/bhp.png'; alt = 'BHP'; }
+  else if (n.includes('petron'))   { src = 'images/petron.png'; alt = 'Petron'; }
+  else return `<span class="icon">📍</span>`; // tempat lain kekal pin
+
+  return `<img class="brand-logo${small ? ' small-logo' : ''}" src="${src}" alt="${alt}" loading="lazy" onerror="this.outerHTML='<span class=\\'icon\\'>📍</span>'">`;
+}
 let joined=false,fuel=78,riding=false,synced=true,mapMini=null,mapFull=null;
 
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,2200)}
