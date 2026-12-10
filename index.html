@@ -17,12 +17,13 @@
   <div class="page active" id="page-rides">
     <div class="top">
       <span class="badge" id="syncBadge">● SYNCED</span>
-      <select onchange="changeTrip(this.value)"><option>Canyon Loop</option><option>Johor → Melaka</option><option>KL → Cameron</option></select>
+      <select onchange="changeTrip(this.value)"><option>Shah Alam → Melaka</option><option>Johor → Melaka</option><option>KL → Cameron</option></select>
       <button class="btn" onclick="toggleSync()">🔄 Sync</button>
     </div>
+
     <section class="card">
-      <h2 id="tripTitle">Next Ride — Sat, Oct 26</h2>
-      <p id="tripMeta">Canyon Loop • 120mi • 5 Stops • ~6h 20m</p>
+      <h2 id="tripTitle">Next Ride — Shah Alam → Melaka</h2>
+      <p id="tripMeta">Shah Alam → Melaka • 145km • 4 Stops • ~2h 30m</p>
       <div class="div"><button class="btn-join" id="joinBtn" onclick="joinRide()">Join Ride</button></div>
       <p class="small" id="joinCount">12 riders joined • 8 spots left</p>
       <div class="row center">
@@ -32,31 +33,64 @@
       </div>
       <p class="small" id="rideStatus">Status: Not Started</p>
     </section>
+
     <div class="stats">
-      <div class="stat"><b id="statDist">212 km</b><span>TOTAL DISTANCE</span></div>
-      <div class="stat"><b>3h 45m</b><span>EST. DURATION</span></div>
+      <div class="stat"><b id="statDist">145 km</b><span>TOTAL DISTANCE</span></div>
+      <div class="stat"><b>2h 30m</b><span>EST. DURATION</span></div>
       <div class="stat"><b id="statFuel">RM 38</b><span>FUEL EST.</span></div>
-      <div class="stat"><b>5 Stops</b><span>COFFEE • FUEL • VIEW</span></div>
+      <div class="stat"><b>4 Stops</b><span>PETRONAS • RnR PLUS</span></div>
     </div>
+
     <section class="tools">
-      <div class="paper" onclick="showPage('map')"><small>ROUTE MAP - TAP</small><svg viewBox="0 0 120 110" class="paper-svg"><path d="M10,90 Q30,60 55,70 T110,30" fill="none" stroke="#6b3a1a" stroke-width="1.5" stroke-dasharray="3,2"/><text x="52" y="82" font-size="7" fill="#6b3a1a">CANYON</text></svg><span class="pin" style="left:16px;top:36px"></span><span class="pin" style="left:20px;top:76px"></span><div class="right">🧭</div></div>
+      <div class="paper" onclick="showPage('map')"><small>ROUTE MAP - TAP</small><svg viewBox="0 0 120 110" class="paper-svg"><path d="M10,90 Q30,60 55,70 T110,30" fill="none" stroke="#6b3a1a" stroke-width="1.5" stroke-dasharray="3,2"/><text x="35" y="82" font-size="7" fill="#6b3a1a">SHAH ALAM → MELAKA</text></svg><span class="pin" style="left:16px;top:36px"></span><span class="pin" style="left:20px;top:76px"></span><div class="right">🧭</div></div>
       <div class="center"><div class="gauge" onclick="showPage('fuel')"><b>FUEL</b><div class="needle" id="needle"></div><small id="fuelText">FULL</small></div><div class="small">Tap • <b id="fuelPct">78%</b></div></div>
     </section>
+
     <section class="panel"><h2>Vintage Paper Map (Mini)</h2><div id="mapMini"></div><div class="row mt"><button class="btn" onclick="centerMap('mini')">📍 Center</button><button class="btn rust" onclick="openMaps()">🧭 Google Maps</button></div></section>
+
+    <!-- ROUTE STOPS DENGAN LOGO ORIGINAL -->
     <section class="panel"><h2>ROUTE STOPS</h2>
-      <div class="stop" onclick="focusStop('Camp & Coffee')"><span class="icon">📍</span><div class="flex1"><b>Camp & Coffee</b><span>Stop 1 • Vista Lookout — 22mi</span></div><div class="t">8:30 AM</div></div>
-      <div class="stop" onclick="focusStop('Old Diner')"><span class="icon">📍</span><div class="flex1"><b>Old Diner</b><span>Stop 2 • Classic Diner • Fuel & Food — 48mi</span></div><div class="t">11:15 AM</div></div>
+      <div class="stop" onclick="focusStop('Petronas Shah Alam')">
+        <img class="brand-logo" src="images/petronas.png" alt="Petronas">
+        <div class="flex1"><b>Petronas Shah Alam</b><span>Start • Meet Up • Full Tank — 0km</span></div>
+        <div class="t">8:00 AM</div>
+      </div>
+      <div class="stop" onclick="focusStop('RnR PLUS Seremban')">
+        <img class="brand-logo" src="images/plus.png" alt="PLUS">
+        <div class="flex1"><b>RnR PLUS Seremban</b><span>Stop 1 • RnR PLUS • Rehat & Makan — 65km</span></div>
+        <div class="t">9:15 AM</div>
+      </div>
+      <div class="stop" onclick="focusStop('Petronas Ayer Keroh')">
+        <img class="brand-logo" src="images/petronas.png" alt="Petronas">
+        <div class="flex1"><b>Petronas Ayer Keroh</b><span>Stop 2 • Top Up Minyak — 125km</span></div>
+        <div class="t">10:30 AM</div>
+      </div>
+      <div class="stop" onclick="focusStop('RnR PLUS Ayer Keroh')">
+        <img class="brand-logo" src="images/plus.png" alt="PLUS">
+        <div class="flex1"><b>RnR PLUS Ayer Keroh</b><span>Stop 3 • RnR PLUS • Regroup — 130km</span></div>
+        <div class="t">10:45 AM</div>
+      </div>
+      <div class="stop" onclick="focusStop('Melaka Town')">
+        <span class="icon">🏁</span>
+        <div class="flex1"><b>Melaka Town</b><span>Finish • Jonker Walk — 145km</span></div>
+        <div class="t">11:30 AM</div>
+      </div>
     </section>
+
+    <!-- TIMELINE DENGAN LOGO -->
     <section class="panel"><h2>Today's Route</h2><ul class="tl">
-      <li><span class="time">08:00</span><input type="checkbox" onchange="tick(this)"><div><b>Meet at Petronas Shah Alam</b><div class="n">Full tank, check tyre</div></div></li>
-      <li><span class="time">09:30</span><input type="checkbox" onchange="tick(this)"><div><b>☕ Old Diner — Breakfast</b><div class="n">Roti canai + kopi O</div></div></li>
-      <li><span class="time">11:00</span><input type="checkbox" onchange="tick(this)"><div><b>⛽ Fuel Stop — Ayer Keroh</b><div class="n">Top up, regroup</div></div></li>
+      <li><span class="time">08:00</span><img class="brand-logo small-logo" src="images/petronas.png" alt="Petronas"><div><b>Meet at Petronas Shah Alam</b><div class="n">Full tank, check tyre</div></div></li>
+      <li><span class="time">09:15</span><img class="brand-logo small-logo" src="images/plus.png" alt="PLUS"><div><b>RnR PLUS Seremban — Breakfast</b><div class="n">Roti canai + kopi O</div></div></li>
+      <li><span class="time">10:30</span><img class="brand-logo small-logo" src="images/petronas.png" alt="Petronas"><div><b>Petronas Ayer Keroh — Fuel</b><div class="n">Top up, regroup</div></div></li>
+      <li><span class="time">11:30</span><input type="checkbox" onchange="tick(this)"><div><b>🏁 Sampai Melaka Town</b><div class="n">Jonker Walk, parking</div></div></li>
     </ul></section>
+
     <section class="panel"><h2>Packing List</h2><ul class="pack" id="packList">
       <li><input type="checkbox" onchange="tickPack(this)"><span>Helmet + Visor spare</span><b>All</b></li>
       <li><input type="checkbox" onchange="tickPack(this)"><span>Raincoat</span><b>All</b></li>
       <li><input type="checkbox" onchange="tickPack(this)"><span>Powerbank + Cable</span><b>Ali</b></li>
-    </ul><div class="row mt"><input type="text" id="newItem" placeholder="Tambah barang..."><button class="btn rust" onclick="addItem()">+ Add</button></div><p class="small" id="packCount">0 / 3 packed</p></section>
+      <li><input type="checkbox" onchange="tickPack(this)"><span>Touch n Go / RFID</span><b>All</b></li>
+    </ul><div class="row mt"><input type="text" id="newItem" placeholder="Tambah barang..."><button class="btn rust" onclick="addItem()">+ Add</button></div><p class="small" id="packCount">0 / 4 packed</p></section>
   </div>
 
   <!-- CREW -->
@@ -67,21 +101,26 @@
       <div class="crew"><div class="avatar green">M</div><div class="flex1"><b class="serif">Aiman</b><div class="small">Royal Enfield 350</div></div><button class="btn" onclick="toast('Calling Aiman...')">📞 Call</button></div>
       <button class="btn rust" onclick="toast('Invite link copied!')">+ Invite Crew</button>
     </section>
-    <section class="panel"><h2>Crew Chat</h2><div class="chatbox" id="chatBox"><div class="msg"><b>Ali:</b> Jumpa 8am Petronas</div><div class="msg"><b>Abu:</b> Aku dah full tank</div></div><div class="row mt"><input type="text" id="chatInput" placeholder="Type message..."><button class="btn rust" onclick="sendChat()">Send</button></div></section>
+    <section class="panel"><h2>Crew Chat</h2><div class="chatbox" id="chatBox"><div class="msg"><b>Ali:</b> Jumpa 8am Petronas Shah Alam</div><div class="msg"><b>Abu:</b> Aku dah full tank, jumpa RnR PLUS Seremban</div></div><div class="row mt"><input type="text" id="chatInput" placeholder="Type message..."><button class="btn rust" onclick="sendChat()">Send</button></div></section>
   </div>
 
   <!-- MAP -->
   <div class="page" id="page-map">
     <section class="panel"><h2>Route Map — Fullscreen</h2><div id="mapFull"></div><div class="row mt"><button class="btn" onclick="centerMap('full')">📍 Center</button><button class="btn" onclick="toast('Map downloaded')">⬇ Offline</button><button class="btn rust" onclick="openMaps()">🧭 Google Maps</button></div></section>
-    <section class="panel"><h2>Next Stop</h2><div class="stop"><span class="icon">📍</span><div class="flex1"><b>Old Diner</b><span>42km away • Fuel & Food</span></div><div class="t">45 min</div></div><button class="btn rust" onclick="toast('Navigating to Old Diner...')">🧭 Navigate</button></section>
+    <section class="panel"><h2>Next Stop</h2>
+      <div class="stop"><img class="brand-logo" src="images/plus.png" alt="PLUS"><div class="flex1"><b>RnR PLUS Seremban</b><span>65km away • Rehat & Makan</span></div><div class="t">45 min</div></div>
+      <button class="btn rust" onclick="toast('Navigating to RnR PLUS Seremban...')">🧭 Navigate</button>
+    </section>
   </div>
 
   <!-- FUEL -->
   <div class="page" id="page-fuel">
     <section class="panel"><h2>Fuel Gauge — Vintage</h2><div class="center"><div class="gauge" onclick="cycleFuel()"><b>FUEL</b><div class="needle" id="needle2"></div><small id="fuelText2">FULL</small></div></div>
-    <div class="row between mt"><b id="fuelLabel">78% — Full Tank</b><span class="badge">⛽ Next: 42 km</span></div><div class="meter"><i id="fuelBar"></i></div>
+    <div class="row between mt"><b id="fuelLabel">78% — Full Tank</b><span class="badge">⛽ Next: Petronas 42 km</span></div><div class="meter"><i id="fuelBar"></i></div>
     <div class="row"><button class="btn" onclick="setFuel(100)">Full</button><button class="btn" onclick="setFuel(50)">Half</button><button class="btn" onclick="setFuel(20)">Low ⚠️</button><button class="btn rust" onclick="rideConsume()">Ride -10%</button></div></section>
-    <section class="panel"><h2>Fuel Log</h2><div id="fuelLog"><div class="row between"><span>Petronas Shah Alam</span><b>RM 18 • Full</b></div></div><div class="row mt"><input type="number" id="fuelAmt" placeholder="RM amount..."><button class="btn rust" onclick="addFuelLog()">+ Add Log</button></div></section>
+    <section class="panel"><h2>Fuel Log</h2><div id="fuelLog">
+      <div class="row between"><span><img class="brand-logo small-logo" src="images/petronas.png" alt="Petronas"> Petronas Shah Alam</span><b>RM 18 • Full</b></div>
+    </div><div class="row mt"><input type="number" id="fuelAmt" placeholder="RM amount..."><button class="btn rust" onclick="addFuelLog()">+ Add Log</button></div></section>
   </div>
 
   <!-- PROFILE -->
