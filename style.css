@@ -767,8 +767,3 @@
     .maptools { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 8px; z-index: 450; }
     .maptools .btn { background: var(--surface); border-color: var(--line-strong); box-shadow: 0 4px 10px rgba(0,0,0,.2); font-weight: 700; font-size: .82rem; padding: 7px 12px; }
     .maptools .btn.on { background: var(--sign); border-color: var(--sign); color: #fff; }
-
-    /* brand badges on schedule stops */
-    .brands { display: inline-flex; gap: 6px; vertical-align: middle; margin-right: 8px; }
-    .brandlogo { height: 26px; width: auto; max-width: 84px; object-fit: contain; border-radius: 4px; background: #fff; padding: 2px 4px; border: 1px solid var(--line-strong); vertical-align: middle; }
-    .brandchip { display: inline-block; padding: 2px 8px; border-radius: 2px; background: var(--bc, var(--accent)); color: #fff; font: 800 .72rem var(--display); letter-spacing: .06em; text-transform: uppercase; vertical-align: middle; margin-right: 6px; }
