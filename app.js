@@ -780,6 +780,35 @@
         var m = String(act || '').replace(/\s*\([^)]*\)/g, ' ').match(/\s(?:di|at)\s(.+)$/i);
         return m ? m[1].trim() : '';
       }
+      /* ---------- brand badges: logo file from logos/<key>.png (you supply it), falls back to a name chip ---------- */
+      var BRANDS = [
+        { k: 'petronas', n: 'Petronas', re: /petronas/i, c: '#00a19c' },
+        { k: 'shell', n: 'Shell', re: /\bshell\b/i, c: '#c98a00' },
+        { k: 'petron', n: 'Petron', re: /\bpetron\b/i, c: '#1d4f9c' },
+        { k: 'caltex', n: 'Caltex', re: /caltex/i, c: '#c0392b' },
+        { k: 'bhp', n: 'BHP', re: /\bbhp\b/i, c: '#2c6b3a' },
+        { k: 'plus', n: 'PLUS', re: /\bplus\b|r\s?&\s?r|\brnr\b|north-south|lebuhraya utara/i, c: '#b8420a' }
+      ];
+      function brandsOf(act) {
+        var a = String(act || '');
+        return BRANDS.filter(function (b) { return b.re.test(a); });
+      }
+      function brandChip(b) {
+        return '<span class="brandchip" style="--bc:' + b.c + '">' + esc(b.n) + '</span>';
+      }
+      function brandBadges(act) {
+        var l = brandsOf(act);
+        if (!l.length) return '';
+        return '<span class="brands">' + l.map(function (b) {
+          return '<img class="brandlogo" src="logos/' + b.k + '.png" alt="' + esc(b.n) + '" title="' + esc(b.n) + '" data-bk="' + b.k + '" loading="lazy">';
+        }).join('') + '</span>';
+      }
+      document.addEventListener('error', function (e) {
+        var im = e.target;
+        if (!im || !im.classList || !im.classList.contains('brandlogo')) return;
+        var b = BRANDS.filter(function (x) { return x.k === im.dataset.bk; })[0];
+        if (b) im.outerHTML = brandChip(b);
+      }, true);
       function locBtns(loc, act, gmapOverride, wazeOverride) {
         loc = (loc || '').trim() || guessPlace(act);
         if (!loc && !gmapOverride && !wazeOverride) return '';
@@ -1794,7 +1823,7 @@
           var ck = !!S.state[key('d', d.id, r.uid)];
           return '<li class="' + (ck ? 'done ' : '') + (i === cur ? 'now ' : '') + (isFuelStop(r) ? 'fuel' : '') + '"><div class="time num">' + esc(r.t || '—') + '</div>' +
             '<input class="tick" type="checkbox" data-done="' + d.id + '_' + r.uid + '" aria-label="Mark done" ' + (ck ? 'checked' : '') + '>' +
-            '<div><div class="act">' + (i === cur ? '<span class="pill sign">Now</span> ' : '') + esc(r.act) + ' <button class="pen" type="button" data-edopen="row:' + r.uid + '" aria-label="Edit activity">✎</button></div>' +
+            '<div><div class="act">' + (i === cur ? '<span class="pill sign">Now</span> ' : '') + brandBadges(r.act) + esc(r.act) + ' <button class="pen" type="button" data-edopen="row:' + r.uid + '" aria-label="Edit activity">✎</button></div>' +
             (r.alt ? '<div class="alt">Backup: ' + esc(r.alt) + '</div>' : '') + (r.note ? '<div class="note">' + linkify(r.note) + '</div>' : '') + locBtns(r.loc, r.act, r.gmap, r.waze) + '</div></li>';
         }).join('');
         return '<section class="panel">' + '<div class="dayhead"><div><h2>' + esc(d.title || d.label) + ' <button class="pen" type="button" data-edopen="day:' + d.id + '" aria-label="Edit day">✎</button></h2><div class="muted small">' + esc(d.stay) + '</div>' + fuelLine(t, d) + '</div><div class="links">' + links + '</div></div>' +
