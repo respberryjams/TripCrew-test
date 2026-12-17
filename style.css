@@ -767,57 +767,62 @@ main.fade > *:nth-child(3) { animation-delay: .08s; }
 .fin-sub { margin: 12px 0 6px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); font-weight: 600; }
 .fin-row .small.num { white-space: nowrap; }
 
-/* ---- kewangan redesign ---- */
+/* ---- kewangan: tidy layout ---- */
 .kw-wrap { display: grid; gap: 14px; }
-.kw-label { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
-.kw-hero { background: var(--bar-2); color: var(--on-bar); border-radius: 6px; padding: 18px; border-top: 3px solid var(--sign); box-shadow: 0 14px 24px -18px rgba(0,0,0,.6); }
-.kw-hero .kw-label { color: rgba(243,234,217,.65); }
-.kw-hero-top { display: flex; flex-wrap: wrap; gap: 14px 24px; justify-content: space-between; align-items: flex-end; }
-.kw-bal { display: block; font-family: var(--display); font-size: clamp(2.4rem, 9vw, 3.8rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--on-bar); }
+.kw-label { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); margin-bottom: 2px; }
+.kw-hero { background: var(--bar-2); color: var(--on-bar); border-radius: 6px; border-top: 3px solid var(--sign); padding: 16px 18px; }
+.kw-hero .kw-label { color: rgba(243,234,217,.6); }
+.kw-top { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; align-items: flex-end; }
+.kw-bal { display: block; font-family: var(--display); font-size: clamp(2.2rem, 8vw, 3.4rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
 .kw-bal.neg { color: #ff8a7e; }
-.kw-fund { display: grid; gap: 4px; min-width: 0; }
-.kw-fund input { width: 170px; max-width: 100%; font: inherit; padding: 8px 10px; border-radius: 4px; border: 1px solid rgba(243,234,217,.25); background: rgba(0,0,0,.25); color: var(--on-bar); }
-.kw-eq { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px dashed rgba(243,234,217,.2); }
-.kw-eq > div { min-width: 0; }
-.kw-eq span { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(243,234,217,.6); }
-.kw-eq b { display: block; font-family: var(--display); font-size: 1.35rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.kw-eq i { font-style: normal; font-family: var(--display); font-size: 1.5rem; color: var(--sign); }
-.kw-eq-side { margin-left: auto; text-align: right; }
+.kw-fund { display: grid; min-width: 0; }
+.kw-fund input { width: 160px; max-width: 100%; font: inherit; padding: 8px 10px; border-radius: 4px; border: 1px solid rgba(243,234,217,.25); background: rgba(0,0,0,.25); color: var(--on-bar); }
+.kw-eq { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(243,234,217,.14); }
+.kw-eq > div { padding: 0 12px 0 0; min-width: 0; }
+.kw-eq span { display: block; font-size: .66rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(243,234,217,.6); }
+.kw-eq b { display: block; font-family: var(--display); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.kw-eq small { display: block; font-size: .72rem; color: rgba(243,234,217,.55); }
+.kw-eq i { font-style: normal; font-family: var(--display); font-size: 1.3rem; color: var(--sign); padding: 0 12px 0 0; }
+.kw-eq-side { margin-left: auto; padding-left: 14px !important; border-left: 1px solid rgba(243,234,217,.14); }
 .kw-grid { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 760px) { .kw-grid { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; } }
-.kw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; min-width: 0; }
-.kw-card-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-.kw-card-h h2 { font-size: 1.45rem; }
+@media (min-width: 760px) { .kw-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; } }
+.kw-card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; min-width: 0; }
+.kw-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+.kw-head h2 { font-size: 1.35rem; }
+.kw-meta { font-size: .8rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.kw-sub { font-family: var(--body); font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 8px; }
 .kw-mem { padding: 12px 0; border-top: 1px solid var(--line); display: grid; gap: 8px; }
-.kw-card-h + .kw-mem { border-top: 0; padding-top: 4px; }
-.kw-mem-h { display: flex; align-items: center; gap: 10px; min-width: 0; flex-wrap: wrap; }
-.kw-av { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1.1rem; flex: 0 0 auto; }
-.kw-mem-name { flex: 1 1 140px; min-width: 0; }
-.kw-mem-name b { display: block; font-family: var(--display); font-size: 1.15rem; overflow-wrap: anywhere; }
-.kw-mem-name span { font-size: .8rem; color: var(--mute); font-variant-numeric: tabular-nums; }
-.kw-bar { height: 8px; background: var(--track); border-radius: 99px; overflow: hidden; }
+.kw-head + .kw-mem { border-top: 0; }
+.kw-mem-top { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.kw-av { width: 32px; height: 32px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: 1rem; flex: 0 0 auto; }
+.kw-mem-name { flex: 1; min-width: 0; }
+.kw-mem-name b { display: block; font-family: var(--display); font-size: 1.1rem; overflow-wrap: anywhere; line-height: 1.1; }
+.kw-mem-name small { font-size: .8rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.kw-bar { height: 6px; background: var(--track); border-radius: 99px; overflow: hidden; }
 .kw-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
 .kw-bar.ok i { background: var(--ok); }
-.kw-quick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kw-mem-act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .kw-custom { display: inline-flex; gap: 6px; align-items: center; margin-left: auto; }
-.kw-custom input { width: 100px; min-width: 0; font: inherit; padding: 5px 10px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); }
-.kw-tx { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
-.kw-card-h + .kw-tx { border-top: 0; }
-.kw-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); }
-.kw-tx.exp .kw-dot { background: var(--red); }
-.kw-tx-main b { display: block; overflow-wrap: anywhere; }
-.kw-tx-main span { font-size: .8rem; color: var(--mute); }
-.kw-tx-amt { font-family: var(--display); font-weight: 700; font-size: 1.25rem; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--ok); }
-.kw-tx.exp .kw-tx-amt { color: var(--red); }
-.kw-tx-meta { grid-column: 2 / 4; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.kw-tx-bal { font-size: .78rem; color: var(--mute); font-variant-numeric: tabular-nums; }
-.kw-tx-edit { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 6px; }
+.kw-custom input { width: 96px; min-width: 0; font: inherit; padding: 5px 10px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); }
+.kw-form { display: grid; grid-template-columns: minmax(0, 1fr) 104px; gap: 8px; }
+.kw-form input, .kw-form select { min-width: 0; font: inherit; padding: 9px 11px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); }
+.kw-form .wide { grid-column: 1 / -1; }
+/* bank-style statement */
+.kw-stmt { padding-top: 12px; }
+.kw-day { margin-top: 6px; }
+.kw-dayh { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); background: var(--bg); margin: 0 -16px; padding: 6px 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.kw-tx { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.kw-tx:last-child { border-bottom: 0; }
+.kw-ic { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 1rem; background: var(--ok-soft); color: var(--ok); }
+.kw-tx.exp .kw-ic { background: var(--red-soft); color: var(--red); }
+.kw-tx-main b { display: block; overflow-wrap: anywhere; font-weight: 600; }
+.kw-tx-main small { font-size: .8rem; color: var(--mute); }
+.kw-tx-num { text-align: right; white-space: nowrap; }
+.kw-tx-num b { display: block; font-family: var(--display); font-size: 1.15rem; font-variant-numeric: tabular-nums; color: var(--ok); }
+.kw-tx.exp .kw-tx-num b { color: var(--red); }
+.kw-tx-num small { font-size: .74rem; color: var(--mute); font-variant-numeric: tabular-nums; }
+.kw-tx.editing { display: block; }
+.kw-tx-edit { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 6px; }
 .kw-tx-edit .wide { grid-column: 1 / -1; }
 .kw-tx-edit .btn { grid-column: 1 / -1; justify-self: end; }
-.kw-form { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; margin-bottom: 4px; }
-.kw-form input, .kw-form select { min-width: 0; font: inherit; padding: 9px 11px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); }
-.kw-form .wide, .kw-form .btn { grid-column: 1 / -1; }
-.kw-form .btn { justify-self: stretch; }
-.kw-sec { font-family: var(--display); font-size: 1rem; text-transform: uppercase; letter-spacing: .06em; color: var(--mute); margin: 14px 0 8px; }
-.kw-card-h + .kw-sec { margin-top: 0; }
-@media (max-width: 420px) { .kw-eq-side { margin-left: 0; text-align: left; width: 100%; } }
+@media (max-width: 420px) { .kw-eq-side { margin-left: 0; padding-left: 0 !important; border-left: 0; width: 100%; } }
