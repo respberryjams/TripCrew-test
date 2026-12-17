@@ -1931,59 +1931,60 @@ var SAMPLE = {"name":"December 2026","limiterUid":null,"days":[{"id":"d1","name"
     var st = financeStats(t), fund = st.fund, collected = st.collected, spent = st.spent, bal = st.bal;
     var perHead = names.length ? spent / names.length : 0;
 
-    /* 1. Ringkasan */
-    var summary = '<section class="panel"><div class="fin-total"><div><span class="small muted">Trip fund balance</span>' +
-      '<b class="' + (bal < 0 ? 'red' : 'ok') + '">' + money(bal) + '</b>' +
-      '<span class="small muted">Initial fund + collected − spent</span></div>' +
-      '<div class="fin-pp"><span class="small muted">Initial fund (RM)</span>' +
-      '<input class="ed num" type="number" step="0.01" min="0" data-fin="fund" value="' + (fund || '') + '" placeholder="0.00" aria-label="Initial fund"></div></div>' +
-      '<div class="stats" style="margin-top:12px">' +
-      '<div class="stat"><b class="money">' + money(collected) + '</b><span>Collected (' + pays.length + ')</span></div>' +
-      '<div class="stat"><b class="money">' + money(spent) + '</b><span>Spent (' + exps.length + ')</span></div>' +
-      '<div class="stat"><b class="money">' + money(perHead) + '</b><span>Cost / person (' + names.length + ')</span></div>' +
+    /* 1. Hero: fund balance + equation */
+    var hero = '<section class="kw-hero">' +
+      '<div class="kw-hero-top"><div><span class="kw-label">Trip fund balance</span>' +
+      '<b class="kw-bal' + (bal < 0 ? ' neg' : '') + '">' + money(bal) + '</b></div>' +
+      '<label class="kw-fund"><span class="kw-label">Initial fund (RM)</span>' +
+      '<input class="ed num" type="number" step="0.01" min="0" data-fin="fund" value="' + (fund || '') + '" placeholder="0.00" aria-label="Initial fund"></label></div>' +
+      '<div class="kw-eq">' +
+      '<div><span>Initial</span><b>' + money(fund) + '</b></div><i>+</i>' +
+      '<div><span>Collected · ' + pays.length + '</span><b>' + money(collected) + '</b></div><i>−</i>' +
+      '<div><span>Spent · ' + exps.length + '</span><b>' + money(spent) + '</b></div>' +
+      '<div class="kw-eq-side"><span>Cost / person · ' + names.length + '</span><b>' + money(perHead) + '</b></div>' +
       '</div></section>';
 
-    /* 2. Per member: status + quick add */
-    var perMember = '';
+    /* 2. Members */
+    var members = '';
     if (names.length) {
-      var mRows = names.map(function (n) {
-        var paid = pays.filter(function (p) { return String(p.who).trim().toLowerCase() === n.toLowerCase(); })
-          .reduce(function (s, p) { return s + (+p.amount || 0); }, 0);
-        var diff = round2(paid - perHead);
-        var tag = diff > 0.009 ? '<span class="pill ok">Surplus ' + money(diff) + '</span>' :
-                  diff < -0.009 ? '<span class="pill red">Owes ' + money(-diff) + '</span>' :
-                  '<span class="pill ok">Settled</span>';
-        var pct = perHead > 0 ? Math.min(100, Math.round(paid / perHead * 100)) : 0;
-        return '<div class="fin-block"><div class="fin-head"><b>' + esc(n) + '</b>' + tag + '</div>' +
-          '<div class="meter"><i style="width:' + pct + '%"></i></div>' +
-          '<div class="num small">' + money(paid) + ' paid of ' + money(perHead) + ' share</div>' +
-          '<div class="fin-quick">' + [50, 100, 150, 200].map(function (v) {
-            return '<button class="btn sm" type="button" data-quickpay="' + esc(n) + ':' + v + '">+RM' + v + '</button>';
-          }).join('') +
-          '<span class="fin-custom"><input class="num" type="number" step="0.01" min="0.01" placeholder="Custom" aria-label="Custom RM for ' + esc(n) + '">' +
-          '<button class="btn sm sign" type="button" data-custompay="' + esc(n) + '">+Add</button></span></div></div>';
-      }).join('');
-      perMember = '<section class="panel"><div class="dayhead"><h2>Per member</h2><span class="small muted">Share ' + money(perHead) + ' each</span></div>' +
-        '<div class="fin-stack">' + mRows + '</div></section>';
+      members = '<div class="kw-card"><div class="kw-card-h"><h2>Members</h2><span class="small muted">Share ' + money(perHead) + ' each</span></div>' +
+        names.map(function (n) {
+          var paid = pays.filter(function (p) { return String(p.who).trim().toLowerCase() === n.toLowerCase(); })
+            .reduce(function (s, p) { return s + (+p.amount || 0); }, 0);
+          var diff = round2(paid - perHead);
+          var status = diff > 0.009 ? '<span class="pill ok">Surplus ' + money(diff) + '</span>' :
+                       diff < -0.009 ? '<span class="pill red">Owes ' + money(-diff) + '</span>' :
+                       '<span class="pill ok">Settled</span>';
+          var pct = perHead > 0 ? Math.min(100, Math.round(paid / perHead * 100)) : 0;
+          return '<div class="kw-mem">' +
+            '<div class="kw-mem-h"><span class="kw-av" aria-hidden="true">' + esc(String(n).charAt(0).toUpperCase()) + '</span>' +
+            '<div class="kw-mem-name"><b>' + esc(n) + '</b><span>' + money(paid) + ' paid of ' + money(perHead) + '</span></div>' + status + '</div>' +
+            '<div class="kw-bar' + (diff > -0.009 && perHead > 0 ? ' ok' : '') + '"><i style="width:' + pct + '%"></i></div>' +
+            '<div class="kw-quick">' + [50, 100, 150, 200].map(function (v) {
+              return '<button class="btn sm" type="button" data-quickpay="' + esc(n) + ':' + v + '">+RM' + v + '</button>';
+            }).join('') +
+            '<span class="kw-custom"><input class="num" type="number" step="0.01" min="0.01" placeholder="Custom" aria-label="Custom RM for ' + esc(n) + '">' +
+            '<button class="btn sm sign" type="button" data-custompay="' + esc(n) + '">Add</button></span></div></div>';
+        }).join('') + '</div>';
     }
 
-    /* 3. Add: collect payment + add expense (borang sama, field name sama) */
-    var colForm = '<form class="fin-form" data-finadd="pay">' +
+    /* 3. Add forms (field names and data-finadd kept so handlers still work) */
+    var colForm = '<form class="kw-form" data-finadd="pay">' +
       (names.length ? '<select name="who" aria-label="Member">' + names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</select>' :
         '<input type="text" name="who" placeholder="Member name" required aria-label="Member name">') +
       '<input class="num" type="number" step="0.01" min="0.01" name="amt" placeholder="RM" required aria-label="Amount">' +
-      '<input type="text" name="note" placeholder="Note (e.g. Homestay deposit)" aria-label="Note">' +
-      '<button class="btn sign" type="submit">+ Collect</button></form>';
-    var expForm = '<form class="fin-form" data-finadd="exp">' +
+      '<input class="wide" type="text" name="note" placeholder="Note (e.g. Homestay deposit)" aria-label="Note">' +
+      '<button class="btn sign" type="submit">Collect</button></form>';
+    var expForm = '<form class="kw-form" data-finadd="exp">' +
       '<input type="text" name="what" placeholder="What was paid (e.g. Homestay)" required aria-label="Expense description">' +
       '<input class="num" type="number" step="0.01" min="0.01" name="amt" placeholder="RM" required aria-label="Amount">' +
-      '<input type="text" name="by" placeholder="Paid by / note" aria-label="Paid by or note">' +
-      '<button class="btn sign" type="submit">+ Expense</button></form>';
-    var addBox = '<section class="panel"><div class="dayhead"><h2>Add</h2></div>' +
-      '<div class="fin-sub">Collect payment</div>' + colForm +
-      '<div class="fin-sub">Add expense</div>' + expForm + '</section>';
+      '<input class="wide" type="text" name="by" placeholder="Paid by / note" aria-label="Paid by or note">' +
+      '<button class="btn sign" type="submit">Add expense</button></form>';
+    var addCard = '<div class="kw-card"><div class="kw-card-h"><h2>Add</h2></div>' +
+      '<div class="kw-sec">Collect payment</div>' + colForm +
+      '<div class="kw-sec">Add expense</div>' + expForm + '</div>';
 
-    /* 4. Ledger: payment dan expense dalam satu senarai, dengan baki berjalan */
+    /* 4. Ledger */
     var list = [];
     pays.forEach(function (p) { list.push({ kind: 'pay', uid: p.uid, ts: +p.ts || 0, title: p.who, note: p.note, tk: 'who', nk: 'note', amt: +p.amount || 0 }); });
     exps.forEach(function (e) { list.push({ kind: 'exp', uid: e.uid, ts: +e.ts || 0, title: e.what, note: e.by, tk: 'what', nk: 'by', amt: -(+e.amount || 0) }); });
@@ -1992,25 +1993,24 @@ var SAMPLE = {"name":"December 2026","limiterUid":null,"days":[{"id":"d1","name"
     list.forEach(function (x) { run += x.amt; x.bal = run; });
     list.reverse();
 
-    var ledgerRows = list.map(function (x) {
+    var rows = list.map(function (x) {
       var isPay = x.kind === 'pay', pre = isPay ? 'pay:' : 'exp:';
       if (S.edit) {
-        return '<div class="fin-row"><div class="fin-edit">' +
+        return '<div class="kw-tx ' + x.kind + '"><div class="kw-tx-edit">' +
           '<input class="ed" data-fine="' + pre + x.uid + ':' + x.tk + '" value="' + esc(x.title || '') + '" placeholder="' + (isPay ? 'Name' : 'Description') + '">' +
           '<input class="ed num" type="number" step="0.01" data-fine="' + pre + x.uid + ':amount" value="' + Math.abs(x.amt) + '">' +
           '<input class="ed wide" data-fine="' + pre + x.uid + ':' + x.nk + '" value="' + esc(x.note || '') + '" placeholder="Note">' +
           '<button class="btn sm danger" type="button" data-finrm="' + pre + x.uid + '">Delete</button></div></div>';
       }
-      var kind = '<span class="pill ' + (isPay ? 'ok' : 'red') + '">' + (isPay ? 'Payment' : 'Expense') + '</span>';
-      return '<div class="fin-row"><div class="grow"><b>' + esc(x.title || 'Untitled') + '</b>' +
-        (x.note ? ' <span class="muted small">· ' + esc(x.note) + '</span>' : '') +
-        '<div class="small">' + kind + '</div></div>' +
-        '<span class="amt">' + (isPay ? '+' : '−') + money(Math.abs(x.amt)) + '</span>' +
-        '<span class="small muted num">bal ' + money(x.bal) + '</span>' +
-        '<button class="btn sm danger" type="button" data-finrm="' + pre + x.uid + '" aria-label="Delete">×</button></div>';
+      return '<div class="kw-tx ' + x.kind + '"><span class="kw-dot" aria-hidden="true"></span>' +
+        '<div class="kw-tx-main"><b>' + esc(x.title || 'Untitled') + '</b>' +
+        '<span>' + (isPay ? 'Payment' : 'Expense') + (x.note ? ' · ' + esc(x.note) : '') + '</span></div>' +
+        '<div class="kw-tx-amt">' + (isPay ? '+' : '−') + money(Math.abs(x.amt)) + '</div>' +
+        '<div class="kw-tx-meta"><span class="kw-tx-bal">Balance ' + money(x.bal) + '</span>' +
+        '<button class="btn sm danger" type="button" data-finrm="' + pre + x.uid + '" aria-label="Delete">Delete</button></div></div>';
     }).join('');
-    var ledgerBox = '<section class="panel"><div class="dayhead"><h2>Ledger</h2><span class="small muted">' + list.length + ' entries</span></div>' +
-      (list.length ? ledgerRows : '<p class="empty">No transactions yet.</p>') + '</section>';
+    var ledger = '<div class="kw-card"><div class="kw-card-h"><h2>Ledger</h2><span class="small muted">' + list.length + ' entries</span></div>' +
+      (list.length ? rows : '<p class="empty">No transactions yet.</p>') + '</div>';
 
     var price = ridePrice(), km = tripKm(t), tot = 0;
     var fRows = t.members.map(function (m) {
@@ -2027,7 +2027,7 @@ var SAMPLE = {"name":"December 2026","limiterUid":null,"days":[{"id":"d1","name"
         '<p class="muted small" style="margin:8px 0 0">Route distance: <b>' + (km ? Math.round(km) + ' km' : 'not set') + '</b>' + (tot ? ' · Total crew fuel: <b>' + money(tot) + '</b>' : '') + '. Set each rider\'s tank size in Members.</p>' : '<p class="empty">No riders yet.</p>') +
       '</section>';
 
-    return summary + addBox + perMember + ledgerBox + fuelBox;
+    return '<div class="kw-wrap">' + hero + '<div class="kw-grid">' + members + addCard + '</div>' + ledger + fuelBox + '</div>';
   }
 
   function viewFail() {
