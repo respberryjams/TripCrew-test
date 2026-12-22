@@ -695,15 +695,15 @@
         var sh = $('btnShareLink'); if (sh) sh.title = 'Copy room link (' + roomId + ')';
         $('tripSel').innerHTML = trips().map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.tripId ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
         var IC = {
-          ride: '<path d="M12 21s-6-5.500-6-11a6 6 0 0 1 12 0c0 5.500-6 11-6 11z"/><circle cx="12" cy="10" r="2.200"/>',
-          chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
-          summary: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
-          schedule: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
-          members: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6"/><circle cx="17" cy="9" r="2.500"/><path d="M17 14c2.500 0 4 2 4 5"/>',
-          packing: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
-          fuel: '<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M4 20h11M14 9h2.500a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-2.500-2.500"/><path d="M7.500 8h4"/>',
-          finance: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/>',
-          files: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'
+          ride: '<use href="#i3d-ride"/>',
+          chat: '<use href="#i3d-chat"/>',
+          summary: '<use href="#i3d-summary"/>',
+          schedule: '<use href="#i3d-schedule"/>',
+          members: '<use href="#i3d-members"/>',
+          packing: '<use href="#i3d-packing"/>',
+          fuel: '<use href="#i3d-fuel"/>',
+          finance: '<use href="#i3d-finance"/>',
+          files: '<use href="#i3d-files"/>'
         };
         $('bnav').innerHTML = TABS.map(function (x) { return '<button type="button" data-tab="' + x[0] + '"' + (x[0] === S.tab ? ' aria-current="page"' : '') + '><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[x[0]] + '</svg>' + (x[0] === 'chat' ? chatBadge() : '') + '</span><span>' + x[1] + '</span></button>'; }).join('');
         $('tabs').innerHTML = TABS.map(function (x) { return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (x[0] === S.tab) + '">' + x[1] + '</button>'; }).join('');
@@ -843,7 +843,7 @@
       function chatMsgsHtml() {
         var list = chatList().slice(-200), me = String(S.who || '').toLowerCase(), meKey = S.who ? fbKey(S.who) : '';
         var trc = trip(), roleMap = memberRoleMap(trc && trc.data);
-        if (!list.length) return '<div class="chat-empty"><div class="big">🏍️</div><b>No messages yet</b><span class="muted small">Start the convoy chat!</span></div>';
+        if (!list.length) return '<div class="chat-empty"><div class="big"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-ride"/></svg></div><b>No messages yet</b><span class="muted small">Start the convoy chat!</span></div>';
         var out = '', prevDay = '', prevN = '', lastMine = '';
         list.forEach(function (m) { if (!m.s && m.n.toLowerCase() === me) lastMine = m.id; });
         var seenMap = (R && R.seen && typeof R.seen === 'object') ? R.seen : {};
@@ -879,7 +879,7 @@
               (mine || isAdmin() ? '<button class="mdel" type="button" data-delmsg="' + esc(m.id) + '">Delete</button>' : '') + '</div>';
           }
           var imgOnly = !!(img && !ct.html && !audH && !quote && !loc);
-          out += '<div class="mrow ' + (mine ? 'me' : 'them') + (first ? '' : ' cont') + '">' + av +
+          out += '<div class="mrow ' + (mine ? 'me' : 'them') + (first ? '' : ' cont') + '" style="--c:' + avColor(m.n) + '">' + av +
             '<div class="msg ' + (mine ? 'me' : 'them') + (big ? ' big' : '') + (sel ? ' sel' : '') + (ct.me ? ' mentioned' : '') + (imgOnly ? ' imgonly' : '') + '" data-msg="' + esc(m.id) + '">' +
             (!mine && first ? '<div class="mn" style="color:' + avColor(m.n) + '">' + esc(m.n) + (roleMap[m.n.toLowerCase()] ? ' <span class="mnrole">(' + esc(roleMap[m.n.toLowerCase()]) + ')</span>' : '') + '</div>' : '') + quote + img + audH +
             (ct.html ? '<div class="mt">' + ct.html + '</div>' : '') + loc +
@@ -913,11 +913,11 @@
           '<div class="editbar" id="chatEditBar"' + (S.chatEdit ? '' : ' hidden') + '><span>✎ Editing message</span><button type="button" class="linkbtn" data-editcancel="1">Cancel</button></div>' +
           '<div class="editbar" id="chatReplyBar" hidden></div>' +
           '<form class="chat-form" id="chatForm" autocomplete="off">' +
-          '<button class="composer-icon" type="button" data-chatimg="1" aria-label="Send photo">🖼️</button>' +
-          '<button class="composer-icon" type="button" data-chatloc="1" aria-label="Share location">📍</button>' +
-          '<button class="composer-icon" type="button" data-emojitoggle="1" aria-label="Emoji and mentions">😊</button>' +
+          '<button class="composer-icon" type="button" data-chatimg="1" aria-label="Send photo"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-image"/></svg></button>' +
+          '<button class="composer-icon" type="button" data-chatloc="1" aria-label="Share location"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-location"/></svg></button>' +
+          '<button class="composer-icon" type="button" data-emojitoggle="1" aria-label="Emoji and mentions"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-emoji"/></svg></button>' +
           '<textarea id="chatIn" rows="1" maxlength="1000" placeholder="Message convoy…" aria-label="Message"></textarea>' +
-          '<button class="chat-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.500L21 4l-7.500 17-2.500-7z"/><path d="M11 14l4-4"/></svg></button></form>' +
+          '<button class="chat-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true" class="i3d"><use href="#i3d-send"/></svg></button></form>' +
           '<input type="file" id="chatImgIn" accept="image/*" hidden></section>';
       }
       function pinHtml() {
