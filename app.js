@@ -1431,6 +1431,11 @@
           '</div></div>';
       }
       function dayHeadEditor(t, d) {
+        return '<div class="radio editmodal"><div class="rcard" role="dialog" aria-modal="true" aria-label="Edit day">' +
+          '<div class="rhead"><b>✎ Edit Day</b><button class="linkbtn" type="button" data-edclose="day:' + d.id + '" aria-label="Close">✕</button></div>' +
+          dayHeadFields(t, d) + '</div></div>';
+      }
+      function dayHeadFields(t, d) {
         return '<div class="erow" style="display:block;margin:14px 0"><div class="fgrid">' +
           fld('Label (e.g. Day 1)', inp('day', d.id, 'label', d.label, 'Label')) + fld('Weekday', inp('day', d.id, 'sub', d.sub, 'Weekday')) +
           fld('Date', '<input type="date" class="ed" data-ed="day" data-id="' + d.id + '" data-f="date" value="' + esc(d.date) + '">') + fld('Title', inp('day', d.id, 'title', d.title, 'Title')) +
@@ -1770,22 +1775,6 @@
         if (!S.day || !t.days.some(function (d) { return d.id === S.day; })) S.day = (live.mode === 'live' ? live.day.id : t.days[0].id);
         var d = t.days.filter(function (x) { return x.id === S.day; })[0];
         var chips = '<div class="daytabs">' + t.days.map(function (x) { return '<button class="chip" data-day="' + x.id + '" aria-pressed="' + (x.id === S.day) + '">' + esc(x.label) + (x.sub ? ' · ' + esc(x.sub) : '') + '</button>'; }).join('') + '<button class="chip" data-add="day">+ Day</button>' + '</div>';
-        if (S.edit) {
-          var did = ' data-did="' + d.id + '"';
-          var head = '<div class="fgrid">' + fld('Label (e.g. Day 1)', inp('day', d.id, 'label', d.label, 'Label')) + fld('Weekday', inp('day', d.id, 'sub', d.sub, 'Weekday')) +
-            fld('Date', '<input type="date" class="ed" data-ed="day" data-id="' + d.id + '" data-f="date" value="' + esc(d.date) + '">') + fld('Title', inp('day', d.id, 'title', d.title, 'Title')) +
-            fld('Stay / Accommodation', inp('day', d.id, 'stay', d.stay, 'Stay')) + fld('Google Maps link', inp('day', d.id, 'gmap', d.gmap, 'https://')) + fld('Waze link', inp('day', d.id, 'waze', d.waze, 'https://')) + fld('Weather location', inp('day', d.id, 'wloc', d.wloc || '', dayPlace(t, d) || 'Town or city')) + '</div>';
-          var erows = d.rows.map(function (r) {
-            return '<li class="erow">' + fld('Time', '<input type="time" class="ed" data-ed="row" data-id="' + r.uid + '"' + did + ' data-f="t" value="' + esc(r.t) + '">') +
-              fld('Activity', inp('row', r.uid, 'act', r.act, 'Activity', did)) +
-              rowLocFields(r, did) +
-              '<div class="full">' + fld('Backup activity', inp('row', r.uid, 'alt', r.alt, 'Backup', did)) + '</div>' +
-              '<div class="full">' + fld('Comment / Distance (e.g. ~50 km)', '<textarea class="ed" data-ed="row" data-id="' + r.uid + '"' + did + ' data-f="note">' + esc(r.note) + '</textarea>') + '</div>' +
-              '<div class="rowact"><button class="btn sm danger" data-rm="row" data-id="' + r.uid + '"' + did + '>Delete activity</button></div></li>';
-          }).join('');
-          return '<section class="panel"><h2>Edit schedule</h2>' + chips + '<div style="height:14px"></div>' + head + '<ul class="elist">' + erows + '</ul>' +
-            '<div class="addbar"><button class="btn sm sign" data-add="row"' + did + '>+ Add activity</button><button class="btn sm danger" data-rm="day" data-id="' + d.id + '">Delete this day</button></div></section>';
-        }
         var done = 0; d.rows.forEach(function (r) { if (S.state[key('d', d.id, r.uid)]) done++; });
         var links = (d.gmap ? '<a class="btn sm" href="' + esc(d.gmap) + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '') + (d.waze ? '<a class="btn sm" href="' + esc(d.waze) + '" target="_blank" rel="noopener">Waze ↗</a>' : '') + weatherLinks(dayPlace(t, d));
         var cur = (live.mode === 'live' && live.day.id === d.id) ? live.cur : -1;
@@ -1798,10 +1787,10 @@
             (r.alt ? '<div class="alt">Backup: ' + esc(r.alt) + '</div>' : '') + (r.note ? '<div class="note">' + linkify(r.note) + '</div>' : '') + locBtns(r.loc, r.act, r.gmap, r.waze) + '</div></li>';
         }).join('');
         return '<section class="panel">' + '<div class="dayhead"><div><h2>' + esc(d.title || d.label) + ' <button class="pen" type="button" data-edopen="day:' + d.id + '" aria-label="Edit day">✎</button></h2><div class="muted small">' + esc(d.stay) + '</div>' + fuelLine(t, d) + '</div><div class="links">' + links + '</div></div>' +
-          chips + (S.editKeys['day:' + d.id] ? dayHeadEditor(t, d) : '') + '<div style="margin:14px 0 4px" class="small muted">' + done + ' / ' + d.rows.length + ' activities done</div><div class="meter"><i style="width:' + (d.rows.length ? done / d.rows.length * 100 : 0) + '%"></i></div>' +
+          chips + dayNav + '<div style="margin:14px 0 4px" class="small muted">' + done + ' / ' + d.rows.length + ' activities done</div><div class="meter"><i style="width:' + (d.rows.length ? done / d.rows.length * 100 : 0) + '%"></i></div>' +
           (rows ? '<ul class="tl">' + rows + '</ul>' : '<p class="empty">No activities yet. Tap <b>+ Add activity</b> to add the first stop.</p>') +
           '<div class="addbar"><button class="btn sm sign" type="button" data-add="row" data-did="' + d.id + '">+ Add activity</button></div></section>' +
-          (editingRow ? rowEditModalHtml(editingRow, d) : '');
+          (editingRow ? rowEditModalHtml(editingRow, d) : '') + (S.editKeys['day:' + d.id] ? dayHeadEditor(t, d) : '');
       }
 
       function limiterSelectorHtml(t, lim) {
@@ -2074,6 +2063,11 @@
         }, true);
       }
       function finHidden() { try { return JSON.parse(store.get('konvoi.finHide') || '{}') || {}; } catch (e) { return {}; } }
+      function finModal(key, title, body) {
+        return '<div class="radio editmodal"><div class="rcard" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
+          '<div class="rhead"><b>' + esc(title) + '</b><button class="linkbtn" type="button" data-edclose="' + key + '" aria-label="Close">✕</button></div>' +
+          '<div style="margin-top:14px">' + body + '</div></div></div>';
+      }
       function viewFinance(t) {
         var f = finData(t), editing = S.edit, ex = t.expenses || [], entries = t.payments || [];
         var stat = function (v, l, money) { return '<div class="stat"><b class="num' + (money ? ' money' : '') + '">' + v + '</b><span>' + l + '</span></div>'; };
@@ -2119,13 +2113,14 @@
         var legacyN = f.rows.filter(function (r) { return r.legacy; }).length;
         var log = (entries.length ? '<ul class="list">' + entries.slice().reverse().map(function (p) {
             return '<li><span class="grow"><b>' + esc(p.who) + '</b>' + (p.note ? ' <span class="muted small">· ' + esc(p.note) + '</span>' : '') + '</span>' +
-              '<span class="num">' + fmtRM(p.amount) + '</span>' +
+              '<span class="num pay-in">+' + fmtRM(p.amount) + '</span>' +
               '<button class="pen" type="button" data-rm="pay" data-id="' + p.uid + '" aria-label="Delete payment">✕</button>' + '</li>';
           }).join('') + '</ul>' : '<p class="empty">No payments logged yet.</p>') +
           (legacyN ? '<p class="muted small">' + legacyN + ' member(s) have an old tick-box payment. It moves into this log when you add a new payment.</p>' : '');
         var fh = finHidden();
         var togg = function (k) { return '<button class="btn sm" type="button" data-fintoggle="' + k + '" aria-expanded="' + (fh[k] ? 'false' : 'true') + '">' + (fh[k] ? 'Show' : 'Hide') + '</button>'; };
-        var pay_panel = '<section class="panel"><div class="fin-sec-head"><h2>Payment log</h2>' + togg('pay') + '</div>' + form +
+        var addPayBtn = f.names.length ? '<button class="btn sm sign" type="button" data-edopen="newpay">+ Bayaran</button>' : '';
+        var pay_panel = '<section class="panel"><div class="fin-sec-head"><h2>Payment log</h2><span class="links">' + addPayBtn + togg('pay') + '</span></div>' +
           (fh.pay ? '<p class="muted small fin-collapsed">Log hidden. Tap Show to see ' + entries.length + ' payment(s).</p>' : log) + '</section>';
 
         var presets = ['Makan', 'Homestay', 'Minyak', 'Tol', 'Lain-lain'];
@@ -2137,15 +2132,15 @@
           '<input id="finExNote" type="text" placeholder="Note (optional)" aria-label="Note">' +
           '<button class="btn sm sign" type="button" data-addexp="1">+ Add expense</button></div>';
         var exHtml = ex.map(function (e) {
-          if (editing || S.editKeys['exp:' + e.uid]) return '<div class="fin-row"><div class="fin-edit">' +
+          if (S.editKeys['exp:' + e.uid]) return '<div class="fin-row"><div class="fin-edit">' +
             inp('exp', e.uid, 'item', e.item, 'Item') +
             '<input type="number" min="0" step="0.01" class="ed" data-ed="exp" data-id="' + e.uid + '" data-f="amount" value="' + (e.amount || '') + '" placeholder="RM" aria-label="Amount">' +
             inp('exp', e.uid, 'note', e.note, 'Note (optional)', ' style="grid-column:1/-1"') +
             '<button class="btn sm danger" type="button" data-rm="exp" data-id="' + e.uid + '">Delete</button>' + (editing ? '' : '<button class="btn sm sign" type="button" data-edclose="exp:' + e.uid + '">Done</button>') + '</div></div>';
           return '<div class="fin-row"><span class="grow"><b>' + esc(e.item || 'Untitled') + '</b>' +
-            (e.note ? '<div class="small muted">' + linkify(e.note) + '</div>' : '') + '</span><span class="amt">-' + fmtRM(e.amount) + '</span><button class="pen" type="button" data-edopen="exp:' + e.uid + '" aria-label="Edit expense">✎</button></div>';
+            (e.note ? '<div class="small muted">' + linkify(e.note) + '</div>' : '') + '</span><span class="amt exp-out">-' + fmtRM(e.amount) + '</span><button class="pen" type="button" data-edopen="exp:' + e.uid + '" aria-label="Edit expense">✎</button></div>';
         }).join('');
-        var spend = '<section class="panel"><h2>Expenses</h2>' + expForm +
+        var spend = '<section class="panel"><div class="fin-sec-head"><h2>Expenses</h2><button class="btn sm sign" type="button" data-edopen="newexp">+ Tambah</button></div>' +
           (exHtml || '<p class="empty">No expenses yet.</p>') + '</section>';
 
         var tx = transactions(t).slice().reverse();
@@ -2160,7 +2155,9 @@
           (fh.tx ? '<p class="muted small fin-collapsed">Hidden. Tap Show to see the latest payments and expenses.</p>' :
           '<p class="muted small" style="margin-top:0">Every payment and expense, newest first, with the running cash balance after it.</p>' + txHtml) + '</section>';
 
-        return top + members_panel + pay_panel + spend + txPanel;
+        var payModal = S.editKeys['newpay'] ? finModal('newpay', 'Tambah bayaran', form || '<p class="empty">Add members on the Members tab first.</p>') : '';
+        var expModal = S.editKeys['newexp'] ? finModal('newexp', 'Tambah perbelanjaan', expForm) : '';
+        return top + members_panel + pay_panel + spend + txPanel + payModal + expModal;
       }
 
       function blankTrip() {
@@ -2440,7 +2437,7 @@
         if (d.addexp) {
           var ei = (($('finItem') || {}).value || '').trim(), ea = parseFloat(($('finExAmt') || {}).value) || 0, en = (($('finExNote') || {}).value || '').trim();
           if (!ei || ea <= 0) { toast('Enter an item and an amount.'); return; }
-          addExpense(ei, ea, en); return;
+          addExpense(ei, ea, en); delete S.editKeys['newexp']; render(); return;
         }
         if (d.paycustom != null) {
           var ci = $('cust-' + b.dataset.idx), ca = parseFloat(ci ? ci.value : '') || 0;
@@ -2450,7 +2447,7 @@
         if (d.addpay) {
           var pw = ($('finWho') || {}).value || '', pa = parseFloat(($('finAmt') || {}).value) || 0, pn = (($('finNote') || {}).value || '').trim();
           if (!pw || pa <= 0) { toast('Pick a member and enter an amount.'); return; }
-          addPayment(pw, pa, pn); return;
+          addPayment(pw, pa, pn); delete S.editKeys['newpay']; render(); return;
         }
         if (d.add) {
           mutate(function (x) {

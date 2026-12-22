@@ -235,7 +235,7 @@
       .btn, .chip { min-height: 44px; }
       .btn.sm { min-height: 38px; padding: 6px 12px; }
       .chip { padding: 8px 16px; }
-      .daytabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -15px; padding-inline: 15px; -webkit-overflow-scrolling: touch; }
+      .daytabs { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; }
       .daytabs::-webkit-scrollbar { display: none; }
       .chip { white-space: nowrap; flex: none; }
       .tick { width: 28px; height: 28px; }
@@ -775,3 +775,7 @@
 .fin-block { padding: 10px; gap: 6px; }
 .fin-quick .btn.sm { padding: 4px 10px; }
 @media (min-width: 720px) { .fin-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+
+    .pay-in { color: var(--ok); font-weight: 600; }
+    .exp-out { color: var(--red); font-weight: 600; }
+.daynav { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0 0; }
