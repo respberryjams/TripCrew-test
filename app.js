@@ -122,6 +122,462 @@
       var TABS = [['summary', 'Summary'], ['schedule', 'Schedule'], ['chat', 'Chat'], ['members', 'Members'], ['packing', 'Packing'], ['ride', 'Ride'], ['finance', 'Finance']];
       var $ = function (id) { return document.getElementById(id); };
       var esc = function (x) { return String(x == null ? '' : x).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      /* ---------- crisp SVG line icon library (no 2D cartoon emojis) ---------- */
+      var ICONS = {
+        mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3M8 22h8"/>',
+        bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+        bellOff: '<path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.33-5M1 1l22 22"/>',
+        image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/>',
+        pin: '<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>',
+        pushpin: '<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+        smile: '<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',
+        send: '<path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/>',
+        reply: '<polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/>',
+        edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+        trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        checkDouble: '<path d="M18 6L7 17l-5-5"/><path d="M22 10l-7.5 7.5L13 16"/>',
+        x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+        fuel: '<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M4 20h11M14 9h2.5a1.5 1.5 0 0 1 1.5 1.5V16a1.5 1.5 0 0 0 3 0V9l-2.5-2.5M7.5 8h4"/>',
+        alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+        tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+        user: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+        users: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+        bed: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+        sun: '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>',
+        cloud: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+        cloudSun: '<path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.947 12.65a4 4 0 0 0-5.925-4.128M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6z"/>',
+        cloudRain: '<path d="M16 13v8M8 13v8M12 15v8M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/>',
+        zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+        wind: '<path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>',
+        droplet: '<path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>',
+        thermometer: '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>',
+        fog: '<path d="M4 14h16M4 18h12M6 10a6 6 0 0 1 12 0"/>',
+        snow: '<path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25"/><line x1="8" y1="16" x2="8.01" y2="16"/><line x1="12" y1="20" x2="12.01" y2="20"/><line x1="16" y1="16" x2="16.01" y2="16"/>',
+        camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+        download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+        share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+        refresh: '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/>',
+        radio: '<circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/>',
+        play: '<polygon points="6 4 20 12 6 20 6 4"/>',
+        pause: '<rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>',
+        stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+        volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+        calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+        list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+        message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+        flag: '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+        compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+        arrowDown: '<polyline points="6 9 12 15 18 9"/>',
+        arrowUpRight: '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>',
+        coffee: '<path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/>',
+        wallet: '<path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/>',
+        note: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+        bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+        shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+        phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>'
+      };
+      function ic(name, cls) {
+        return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+      }
+
+      /* ---------- unified modal popup system ---------- */
+      var M_HANDLER = null;
+      function closeModal() {
+        var m = $('appModal'), c = $('appModalCard');
+        if (m) m.hidden = true;
+        if (c) c.innerHTML = '';
+        M_HANDLER = null;
+      }
+      function openModal(cfg) {
+        var m = $('appModal'), c = $('appModalCard');
+        if (!m || !c) return;
+        M_HANDLER = cfg;
+        var delBtn = cfg.onDelete ? '<button class="btn sm danger" type="button" data-modaldel="1">' + ic('trash', 'sm') + ' ' + esc(cfg.delLabel || 'Delete') + '</button>' : '';
+        c.innerHTML =
+          '<form id="appModalForm" autocomplete="off">' +
+          '<div class="modal-head">' +
+            '<span class="modal-head-ico">' + ic(cfg.icon || 'plus') + '</span>' +
+            '<h3>' + esc(cfg.title || 'Add') + '</h3>' +
+            '<button class="modal-close" type="button" data-modalclose="1" aria-label="Close">' + ic('x', 'sm') + '</button>' +
+          '</div>' +
+          '<div class="modal-body">' + cfg.body + '</div>' +
+          '<div class="modal-foot">' + delBtn + '<span class="spacer"></span>' +
+            '<button class="btn sm" type="button" data-modalclose="1">Cancel</button>' +
+            '<button class="btn sm sign" type="submit">' + esc(cfg.saveLabel || 'Save') + '</button>' +
+          '</div></form>';
+        m.hidden = false;
+        setTimeout(function () {
+          var f = c.querySelector('input:not([type=checkbox]):not([type=hidden]), select, textarea');
+          if (f && f.focus) f.focus();
+        }, 40);
+      }
+      document.addEventListener('click', function (e) {
+        if (e.target && e.target.id === 'appModal') { closeModal(); return; }
+        if (e.target.closest && e.target.closest('[data-modalclose]')) { closeModal(); return; }
+        if (e.target.closest && e.target.closest('[data-modaldel]')) {
+          if (M_HANDLER && M_HANDLER.onDelete) { var fn = M_HANDLER.onDelete; closeModal(); fn(); }
+          return;
+        }
+        var mp = e.target.closest && e.target.closest('[data-mchip]');
+        if (mp) {
+          var target = $(mp.dataset.mtarget);
+          if (target) target.value = mp.dataset.mchip;
+          return;
+        }
+      });
+      document.addEventListener('submit', function (e) {
+        if (e.target.id !== 'appModalForm') return;
+        e.preventDefault();
+        if (!M_HANDLER || !M_HANDLER.onSave) return;
+        var res = M_HANDLER.onSave(e.target);
+        if (res !== false) closeModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && $('appModal') && !$('appModal').hidden) closeModal();
+      });
+
+      function openNewTripModal() {
+        var defDate = isoToday();
+        openModal({
+          title: 'New Trip',
+          icon: 'route',
+          saveLabel: 'Create Trip',
+          body:
+            fld('Trip Name', '<input class="ed" name="name" type="text" placeholder="e.g. Cameron Highlands Ride" required>') +
+            '<div class="modal-grid">' +
+              fld('Start Date', '<input class="ed" name="date" type="date" value="' + esc(defDate) + '">') +
+              fld('Duration (Days)', '<input class="ed" name="days" type="number" min="1" max="14" value="2">') +
+            '</div>' +
+            fld('Main Stay / Destination (optional)', '<input class="ed" name="stay" type="text" placeholder="e.g. Brinchang Homestay">'),
+          onSave: function (form) {
+            var name = (form.name.value || '').trim();
+            if (!name) { toast('Enter a trip name.'); return false; }
+            var startDate = (form.date.value || '').trim();
+            var numDays = Math.max(1, Math.min(14, parseInt(form.days.value, 10) || 1));
+            var stay = (form.stay.value || '').trim();
+            var wk = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            var days = [];
+            for (var i = 0; i < numDays; i++) {
+              var iso = '', sub = '';
+              if (startDate) {
+                var p = startDate.split('-');
+                var dt = new Date(+p[0], +p[1] - 1, +p[2] + i);
+                iso = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+                sub = wk[dt.getDay()];
+              }
+              days.push({ id: 'd' + (i + 1), name: 'Day ' + (i + 1), label: 'Day ' + (i + 1), sub: sub, date: iso, title: iso ? 'Day ' + fmtDate(iso) : 'Day ' + (i + 1), stay: stay, gmap: '', waze: '', wloc: '', rows: [] });
+            }
+            var nb = blankTrip();
+            nb.name = name;
+            nb.days = days;
+            var nid = 't' + Date.now().toString(36);
+            ensureIds(nb);
+            S.imported.push({ id: nid, name: nb.name, data: nb });
+            saveTrips();
+            S.tripId = nid; S.day = 'd1'; store.set('konvoi.trip', nid);
+            S.tab = 'schedule'; ensureRoomInUrl(roomId);
+            writeTripSections(nid, null, nb);
+            render();
+            toast('Created "' + name + '" (' + numDays + ' day' + (numDays > 1 ? 's' : '') + ').');
+          }
+        });
+      }
+
+      function openDayModal(existingId) {
+        var tr = trip(); if (!tr) return;
+        var d = existingId ? findDay(tr.data, existingId) : null;
+        var nextN = tr.data.days.reduce(function (m, y) { return Math.max(m, +String(y.id).slice(1) || 0); }, 0) + 1;
+        openModal({
+          title: d ? 'Edit ' + (d.label || 'Day') : 'Add Day',
+          icon: 'calendar',
+          saveLabel: d ? 'Save Day' : 'Add Day',
+          body:
+            '<div class="modal-grid">' +
+              fld('Label', '<input class="ed" name="label" type="text" value="' + esc(d ? d.label : 'Day ' + nextN) + '" placeholder="e.g. Day ' + nextN + '" required>') +
+              fld('Weekday', '<input class="ed" name="sub" type="text" value="' + esc(d ? d.sub : '') + '" placeholder="e.g. Sat">') +
+              fld('Date', '<input class="ed" name="date" type="date" value="' + esc(d ? d.date : '') + '">') +
+              fld('Weather Location', '<input class="ed" name="wloc" type="text" value="' + esc(d ? (d.wloc || '') : '') + '" placeholder="e.g. Taiping">') +
+              '<div class="full">' + fld('Title', '<input class="ed" name="title" type="text" value="' + esc(d ? d.title : '') + '" placeholder="e.g. Penang Island Ride">') + '</div>' +
+              '<div class="full">' + fld('Stay / Accommodation', '<input class="ed" name="stay" type="text" value="' + esc(d ? d.stay : '') + '" placeholder="e.g. Homestay / Hotel">') + '</div>' +
+              fld('Google Maps link', '<input class="ed" name="gmap" type="url" value="' + esc(d ? d.gmap : '') + '" placeholder="https://maps.app.goo.gl/...">') +
+              fld('Waze link', '<input class="ed" name="waze" type="url" value="' + esc(d ? d.waze : '') + '" placeholder="https://waze.com/ul/...">') +
+            '</div>',
+          onDelete: d ? function () {
+            mutate(function (x) { x.days = x.days.filter(function (y) { return y.id !== d.id; }); S.day = null; }, true, 'Day deleted.');
+          } : null,
+          onSave: function (form) {
+            var label = (form.label.value || '').trim();
+            if (!label) { toast('Enter a day label.'); return false; }
+            mutate(function (x) {
+              var target = d ? findDay(x, d.id) : null;
+              if (!target) {
+                var n = x.days.reduce(function (m, y) { return Math.max(m, +String(y.id).slice(1) || 0); }, 0) + 1;
+                target = { id: 'd' + n, name: label, rows: [] };
+                x.days.push(target);
+                S.day = target.id;
+              }
+              target.label = label;
+              target.sub = (form.sub.value || '').trim();
+              target.date = (form.date.value || '').trim();
+              target.title = (form.title.value || '').trim();
+              target.stay = (form.stay.value || '').trim();
+              target.gmap = (form.gmap.value || '').trim();
+              target.waze = (form.waze.value || '').trim();
+              target.wloc = (form.wloc.value || '').trim();
+            }, true);
+            toast(d ? 'Day updated.' : label + ' added.');
+          }
+        });
+      }
+
+      function openRowModal(dayId, rowUid) {
+        var tr = trip(); if (!tr) return;
+        var d = findDay(tr.data, dayId); if (!d) return;
+        var r = rowUid != null ? byUid(d.rows, rowUid) : null;
+        openModal({
+          title: r ? 'Edit Checkpoint' : 'Add Checkpoint',
+          icon: 'pin',
+          saveLabel: r ? 'Update' : 'Add Stop',
+          body:
+            '<div class="modal-grid">' +
+              fld('Time', '<input class="ed" name="t" type="time" value="' + esc(r ? r.t : '') + '">') +
+              fld('Location (Weather / Maps)', '<input class="ed" name="loc" type="text" value="' + esc(r ? (r.loc || '') : '') + '" placeholder="e.g. R&R Tapah">') +
+              '<div class="full">' + fld('Activity', '<input class="ed" name="act" type="text" value="' + esc(r ? r.act : '') + '" placeholder="e.g. Refuel & brunch at R&R Tapah" required>') + '</div>' +
+              fld('Google Maps link', '<input class="ed" name="gmap" type="url" value="' + esc(r ? (r.gmap || '') : '') + '" placeholder="https://maps.app.goo.gl/...">') +
+              fld('Waze link', '<input class="ed" name="waze" type="url" value="' + esc(r ? (r.waze || '') : '') + '" placeholder="https://waze.com/ul/...">') +
+              '<div class="full">' + fld('Backup activity', '<input class="ed" name="alt" type="text" value="' + esc(r ? r.alt : '') + '" placeholder="Optional backup plan">') + '</div>' +
+              '<div class="full">' + fld('Comment / Distance (e.g. ~50 km)', '<textarea class="ed" name="note" placeholder="Notes or distance like ~65 km">' + esc(r ? r.note : '') + '</textarea>') + '</div>' +
+            '</div>',
+          onDelete: r ? function () {
+            mutate(function (x) {
+              var dy = findDay(x, dayId);
+              if (dy) dy.rows = dy.rows.filter(function (y) { return String(y.uid) !== String(r.uid); });
+            }, true, 'Checkpoint deleted.');
+          } : null,
+          onSave: function (form) {
+            var act = (form.act.value || '').trim();
+            if (!act) { toast('Enter an activity.'); return false; }
+            mutate(function (x) {
+              var dy = findDay(x, dayId); if (!dy) return;
+              var item = r ? byUid(dy.rows, r.uid) : null;
+              if (!item) { item = { uid: nextUid(dy.rows) }; dy.rows.push(item); }
+              item.t = (form.t.value || '').trim();
+              item.act = act;
+              item.loc = (form.loc.value || '').trim();
+              item.gmap = (form.gmap.value || '').trim();
+              item.waze = (form.waze.value || '').trim();
+              item.alt = (form.alt.value || '').trim();
+              item.note = form.note.value || '';
+              sortDayRows(dy);
+            }, true);
+            toast(r ? 'Checkpoint updated.' : 'Checkpoint added.');
+          }
+        });
+      }
+
+      function openMemberModal(memUid) {
+        var tr = trip(); if (!tr) return;
+        var m = memUid != null ? byUid(tr.data.members, memUid) : null;
+        var roleOpts = MEM_ROLES.map(function (role) {
+          return '<option value="' + esc(role) + '"' + (m && String(m.role || '') === role ? ' selected' : '') + '>' + (role || 'Rider (default)') + '</option>';
+        }).join('');
+        openModal({
+          title: m ? 'Edit Member' : 'Add Member',
+          icon: 'user',
+          saveLabel: m ? 'Save Member' : 'Add Member',
+          body:
+            '<div class="modal-grid">' +
+              fld('Name', '<input class="ed" name="name" type="text" value="' + esc(m ? m.name : '') + '" placeholder="e.g. Kamal" required>') +
+              fld('Role / Duty', '<select class="ed" name="role">' + roleOpts + '</select>') +
+              fld('Vehicle / Bike', '<input class="ed" name="bike" type="text" value="' + esc(m ? m.bike : '') + '" placeholder="e.g. Honda ADV160">') +
+              fld('Passenger / Pillion', '<input class="ed" name="pillion" type="text" value="' + esc(m ? m.pillion : '') + '" placeholder="Optional">') +
+              fld('Full Tank Range (km)', '<input class="ed" name="range" type="number" min="0" value="' + esc(m && m.range ? m.range : '') + '" placeholder="e.g. 260">') +
+              fld('Tank Size (L)', '<input class="ed" name="tank" type="number" min="0" step="0.1" value="' + esc(m && m.tank ? m.tank : '') + '" placeholder="e.g. 8.1">') +
+              '<div class="full">' + fld('Fuel Note', '<input class="ed" name="fuel" type="text" value="' + esc(m ? m.fuel : '') + '" placeholder="e.g. 2 bars left after 200km">') + '</div>' +
+            '</div>',
+          onDelete: m ? function () {
+            mutate(function (x) {
+              x.members = x.members.filter(function (y) { return String(y.uid) !== String(m.uid); });
+              if (String(x.limiterUid) === String(m.uid)) x.limiterUid = null;
+              if (String(S.state[key('lim', 'uid')]) === String(m.uid)) setState(key('lim', 'uid'), '');
+            }, true, 'Member deleted.');
+          } : null,
+          onSave: function (form) {
+            var name = (form.name.value || '').trim();
+            if (!name) { toast('Enter member name.'); return false; }
+            mutate(function (x) {
+              var target = m ? byUid(x.members, m.uid) : null;
+              if (!target) { target = { uid: nextUid(x.members) }; x.members.push(target); }
+              target.name = name;
+              target.role = (form.role.value || '').trim();
+              target.bike = (form.bike.value || '').trim();
+              target.pillion = (form.pillion.value || '').trim();
+              target.range = Math.max(0, parseInt(form.range.value, 10) || 0);
+              target.tank = Math.max(0, parseFloat(form.tank.value) || 0);
+              target.fuel = (form.fuel.value || '').trim();
+              if (!target.range && String(x.limiterUid) === String(target.uid)) x.limiterUid = null;
+              if (!target.range && String(S.state[key('lim', 'uid')]) === String(target.uid)) setState(key('lim', 'uid'), '');
+            }, true);
+            toast(m ? 'Member updated.' : name + ' added.');
+          }
+        });
+      }
+
+      function openPackModal(packUid) {
+        var tr = trip(); if (!tr) return;
+        var p = packUid != null ? byUid(tr.data.pack, packUid) : null;
+        var curWho = p ? (S.state[key('w', p.uid)] != null ? S.state[key('w', p.uid)] : p.who) : '';
+        var must = p ? (isMust(p.note) || isMust(p.who)) : false;
+        var names = memberNames(tr.data);
+        var whoChips = '<div class="modal-chips"><button class="chip" type="button" data-mchip="All" data-mtarget="mPackWho">All</button>' +
+          names.map(function (n) { return '<button class="chip" type="button" data-mchip="' + esc(n) + '" data-mtarget="mPackWho">' + esc(n) + '</button>'; }).join('') + '</div>';
+        openModal({
+          title: p ? 'Edit Packing Item' : 'Add Packing Item',
+          icon: 'bag',
+          saveLabel: p ? 'Save Item' : 'Add Item',
+          body:
+            fld('Item Name', '<input class="ed" name="item" type="text" value="' + esc(p ? p.item : '') + '" placeholder="e.g. Raincoat, Powerbank" required>') +
+            fld('Carrier (optional)', '<input class="ed" id="mPackWho" name="who" type="text" value="' + esc(curWho) + '" placeholder="e.g. All or Epul">') +
+            whoChips +
+            fld('Comment / Note', '<input class="ed" name="note" type="text" value="' + esc(p ? p.note : '') + '" placeholder="Optional note">') +
+            '<label class="modal-check"><input type="checkbox" name="must"' + (must ? ' checked' : '') + '><span>Mark as Must Bring</span></label>',
+          onDelete: p ? function () {
+            mutate(function (x) { x.pack = x.pack.filter(function (y) { return String(y.uid) !== String(p.uid); }); }, true, 'Item deleted.');
+          } : null,
+          onSave: function (form) {
+            var item = (form.item.value || '').trim();
+            if (!item) { toast('Enter an item name.'); return false; }
+            var who = (form.who.value || '').trim();
+            var note = (form.note.value || '').trim();
+            if (form.must.checked && !isMust(note)) note = note ? note + ' · must' : 'must';
+            else if (!form.must.checked) note = note.replace(/\s*·?\s*(must|wajib|mandatory)/gi, '').trim();
+            mutate(function (x) {
+              var target = p ? byUid(x.pack, p.uid) : null;
+              if (!target) { target = { uid: nextUid(x.pack) }; x.pack.push(target); }
+              target.item = item;
+              target.who = who;
+              target.note = note;
+              if (p) setState(key('w', p.uid), '');
+            }, true);
+            toast(p ? 'Item updated.' : 'Item added.');
+          }
+        });
+      }
+
+      function openNoteModal(noteIdx) {
+        var tr = trip(); if (!tr) return;
+        var all = tr.data.notes.concat(tr.data.packNotes);
+        var isEdit = noteIdx != null && all[noteIdx] != null;
+        openModal({
+          title: isEdit ? 'Edit Note' : 'Add Note',
+          icon: 'note',
+          saveLabel: isEdit ? 'Save Note' : 'Add Note',
+          body: fld('Note', '<textarea class="ed" name="text" rows="4" placeholder="Write a trip note or reminder..." required>' + esc(isEdit ? all[noteIdx] : '') + '</textarea>'),
+          onDelete: isEdit ? function () {
+            mutate(function (x) { x.notes = x.notes.concat(x.packNotes); x.packNotes = []; x.notes.splice(+noteIdx, 1); }, true, 'Note deleted.');
+          } : null,
+          onSave: function (form) {
+            var txt = (form.text.value || '').trim();
+            if (!txt) { toast('Enter a note.'); return false; }
+            mutate(function (x) {
+              x.notes = x.notes.concat(x.packNotes); x.packNotes = [];
+              if (isEdit) x.notes[+noteIdx] = txt; else x.notes.push(txt);
+            }, true);
+            toast(isEdit ? 'Note updated.' : 'Note added.');
+          }
+        });
+      }
+
+      function openPaymentModal(presetWho) {
+        var tr = trip(); if (!tr) return;
+        var names = memberNames(tr.data);
+        if (!names.length) { toast('Add members on the Members tab first.'); return; }
+        var opts = names.map(function (nm) {
+          return '<option value="' + esc(nm) + '"' + (presetWho && presetWho.toLowerCase() === nm.toLowerCase() ? ' selected' : '') + '>' + esc(nm) + '</option>';
+        }).join('');
+        var chips = [10, 20, 50, 100].map(function (a) {
+          return '<button class="chip" type="button" data-mchip="' + a + '" data-mtarget="mPayAmt">RM ' + a + '</button>';
+        }).join('');
+        openModal({
+          title: 'Add Payment',
+          icon: 'wallet',
+          saveLabel: 'Log Payment',
+          body:
+            fld('Member', '<select class="ed" name="who">' + opts + '</select>') +
+            fld('Amount (RM)', '<input class="ed" id="mPayAmt" name="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required>') +
+            '<div class="modal-chips">' + chips + '</div>' +
+            fld('Note (optional)', '<input class="ed" name="note" type="text" placeholder="e.g. Deposit / Transfer">'),
+          onSave: function (form) {
+            var who = form.who.value || '';
+            var amt = parseFloat(form.amount.value) || 0;
+            var note = (form.note.value || '').trim();
+            if (!who || amt <= 0) { toast('Pick a member and enter an amount.'); return false; }
+            addPayment(who, amt, note);
+            toast('Payment logged for ' + who + '.');
+          }
+        });
+      }
+
+      function openExpenseModal(expUid) {
+        var tr = trip(); if (!tr) return;
+        var ex = expUid != null ? byUid(tr.data.expenses || [], expUid) : null;
+        var presets = ['Makan', 'Homestay', 'Minyak', 'Tol', 'Lain-lain'];
+        var chips = presets.map(function (p) {
+          return '<button class="chip" type="button" data-mchip="' + esc(p) + '" data-mtarget="mExpItem">' + esc(p) + '</button>';
+        }).join('');
+        openModal({
+          title: ex ? 'Edit Expense' : 'Add Expense',
+          icon: 'wallet',
+          saveLabel: ex ? 'Save Expense' : 'Log Expense',
+          body:
+            '<div class="modal-chips">' + chips + '</div>' +
+            fld('Item', '<input class="ed" id="mExpItem" name="item" type="text" value="' + esc(ex ? ex.item : '') + '" placeholder="e.g. Makan, Homestay" required>') +
+            fld('Amount (RM)', '<input class="ed" name="amount" type="number" min="0.01" step="0.01" value="' + esc(ex && ex.amount ? ex.amount : '') + '" placeholder="0.00" required>') +
+            fld('Note (optional)', '<input class="ed" name="note" type="text" value="' + esc(ex ? (ex.note || '') : '') + '" placeholder="Optional note">'),
+          onDelete: ex ? function () {
+            mutate(function (x) { x.expenses = x.expenses.filter(function (y) { return String(y.uid) !== String(ex.uid); }); }, true, 'Expense deleted.');
+          } : null,
+          onSave: function (form) {
+            var item = (form.item.value || '').trim();
+            var amt = parseFloat(form.amount.value) || 0;
+            var note = (form.note.value || '').trim();
+            if (!item || amt <= 0) { toast('Enter an item and amount.'); return false; }
+            if (ex) {
+              mutate(function (x) {
+                var target = byUid(x.expenses, ex.uid);
+                if (target) { target.item = item; target.amount = amt; target.note = note; }
+              }, true);
+              toast('Expense updated.');
+            } else {
+              addExpense(item, amt, note);
+              toast('Expense logged.');
+            }
+          }
+        });
+      }
+
+      function openFmAddModal() {
+        openModal({
+          title: 'Add Radio Station',
+          icon: 'radio',
+          saveLabel: 'Add Station',
+          body:
+            fld('Station Name', '<input class="ed" name="name" type="text" maxlength="30" placeholder="e.g. Kool 101" required>') +
+            fld('Stream URL (.mp3 / .aac / .m3u8)', '<input class="ed" name="url" type="url" maxlength="300" placeholder="https://..." required>'),
+          onSave: function (form) {
+            var nm = (form.name.value || '').trim();
+            var url = (form.url.value || '').trim();
+            if (!/^https:\/\//.test(url)) { toast('Stream link must start with https://'); return false; }
+            fmAdd(nm, url);
+            toast('Station added.');
+          }
+        });
+      }
+
       var store = {
         get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
         set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -695,15 +1151,15 @@
         var sh = $('btnShareLink'); if (sh) sh.title = 'Copy room link (' + roomId + ')';
         $('tripSel').innerHTML = trips().map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === S.tripId ? ' selected' : '') + '>' + esc(x.name) + '</option>'; }).join('');
         var IC = {
-          ride: '<use href="#i3d-ride"/>',
-          chat: '<use href="#i3d-chat"/>',
-          summary: '<use href="#i3d-summary"/>',
-          schedule: '<use href="#i3d-schedule"/>',
-          members: '<use href="#i3d-members"/>',
-          packing: '<use href="#i3d-packing"/>',
-          fuel: '<use href="#i3d-fuel"/>',
-          finance: '<use href="#i3d-finance"/>',
-          files: '<use href="#i3d-files"/>'
+          ride: '<path d="M12 21s-6-5.500-6-11a6 6 0 0 1 12 0c0 5.500-6 11-6 11z"/><circle cx="12" cy="10" r="2.200"/>',
+          chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+          summary: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+          schedule: '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+          members: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.500 2.700-6 6-6s6 2.500 6 6"/><circle cx="17" cy="9" r="2.500"/><path d="M17 14c2.500 0 4 2 4 5"/>',
+          packing: '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+          fuel: '<path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15"/><path d="M4 20h11M14 9h2.500a1.500 1.500 0 0 1 1.500 1.500V16a1.500 1.500 0 0 0 3 0V9l-2.500-2.500"/><path d="M7.500 8h4"/>',
+          finance: '<path d="M3 7h15a3 3 0 0 1 3 3v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="16.5" cy="13.5" r="1.2"/>',
+          files: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'
         };
         $('bnav').innerHTML = TABS.map(function (x) { return '<button type="button" data-tab="' + x[0] + '"' + (x[0] === S.tab ? ' aria-current="page"' : '') + '><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + IC[x[0]] + '</svg>' + (x[0] === 'chat' ? chatBadge() : '') + '</span><span>' + x[1] + '</span></button>'; }).join('');
         $('tabs').innerHTML = TABS.map(function (x) { return '<button class="tab" role="tab" data-tab="' + x[0] + '" aria-selected="' + (x[0] === S.tab) + '">' + x[1] + '</button>'; }).join('');
@@ -719,7 +1175,7 @@
       }
       /* ---------- live weather (Open-Meteo, no key) ---------- */
       var WX = {};
-      var WX_ICON = function (c) { return c === 0 ? '☀️' : c <= 2 ? '🌤️' : c === 3 ? '☁️' : c <= 48 ? '🌫️' : c <= 57 ? '🌦️' : c <= 67 ? '🌧️' : c <= 77 ? '🌨️' : c <= 82 ? '🌧️' : c >= 95 ? '⛈️' : '🌦️'; };
+      var WX_ICON = function (c) { return c === 0 ? ic('sun') : c <= 2 ? ic('cloudSun') : c === 3 ? ic('cloud') : c <= 48 ? ic('fog') : c <= 57 ? ic('cloudRain') : c <= 67 ? ic('cloudRain') : c <= 77 ? ic('snow') : c <= 82 ? ic('cloudRain') : c >= 95 ? ic('zap') : ic('cloudRain'); };
       function wxLoad(place) {
         if (!place || WX[place]) return;
         WX[place] = { st: 'loading' };
@@ -750,31 +1206,31 @@
         t.days.forEach(function (d) {
           var pl = dayPlace(t, d), w = wxDay(pl, d.date); if (!w) return;
           if (w.pop >= 60 || w.mm >= 8) {
-            rain = true; out.push('🌧️ ' + d.label + ' (' + pl.split(',').pop().trim() + '): ' + w.pop + '% chance of rain. Bring a raincoat.');
+            rain = true; out.push(d.label + ' (' + pl.split(',').pop().trim() + '): ' + w.pop + '% chance of rain. Bring a raincoat.');
             var r0 = d.rows[0], m0 = r0 ? hhmmToMin(r0.t) : null;
             if (r0 && m0 != null && m0 >= 420 && m0 <= 660 && !S.state[key('shiftsk', d.id, r0.uid)]) {
               shifts.push({ dayId: d.id, rowUid: r0.uid, label: d.label, act: shortAct(r0.act), from: r0.t, to: minToHhmm(m0 - 60) });
             }
           }
-          if (w.hi >= 34) out.push('🥵 ' + d.label + ': hot, up to ' + w.hi + '°C. Carry extra water.');
-          if (w.wind >= 40) out.push('💨 ' + d.label + ': strong wind up to ' + w.wind + ' km/h.');
+          if (w.hi >= 34) out.push(d.label + ': hot, up to ' + w.hi + '°C. Carry extra water.');
+          if (w.wind >= 40) out.push(d.label + ': strong wind up to ' + w.wind + ' km/h.');
         });
         return { list: out, rain: rain, shifts: shifts };
       }
       function wxLinks(place) {
         var w = WX[place], q = encodeURIComponent(place), has = w && w.lat != null;
         var windy = has ? 'https://www.windy.com/' + w.lat + '/' + w.lng + '?rain,' + w.lat + ',' + w.lng + ',9' : 'https://www.windy.com/';
-        return '<a class="wl" href="' + windy + '" target="_blank" rel="noopener" title="Windy radar">🌬 Windy</a>' +
-          '<a class="wl" href="https://www.google.com/search?q=weather+' + q + '" target="_blank" rel="noopener" title="Google weather">G Google</a>' +
+        return '<a class="wl" href="' + windy + '" target="_blank" rel="noopener" title="Windy radar">' + ic('wind', 'sm') + ' Windy</a>' +
+          '<a class="wl" href="https://www.google.com/search?q=weather+' + q + '" target="_blank" rel="noopener" title="Google weather">Google</a>' +
           '<a class="wl" href="https://www.yr.no/en/search?q=' + q + '" target="_blank" rel="noopener" title="Yr.no">Yr</a>' +
-          '<a class="wl" href="https://www.accuweather.com/en/search-locations?query=' + q + '" target="_blank" rel="noopener" title="AccuWeather">⛅ Accu</a>' +
-          '<a class="wl" href="https://www.met.gov.my/en/forecast/weather/" target="_blank" rel="noopener" title="MET Malaysia">🇲🇾 MET</a>';
+          '<a class="wl" href="https://www.accuweather.com/en/search-locations?query=' + q + '" target="_blank" rel="noopener" title="AccuWeather">' + ic('cloudSun', 'sm') + ' Accu</a>' +
+          '<a class="wl" href="https://www.met.gov.my/en/forecast/weather/" target="_blank" rel="noopener" title="MET Malaysia">MET MY</a>';
       }
       function weatherLinks(place) {
         if (!place) return '';
         var q = encodeURIComponent(place);
-        return '<a class="btn sm icon-only" title="AccuWeather" href="https://www.accuweather.com/en/search-locations?query=' + q + '" target="_blank" rel="noopener">⛅</a>' +
-          '<a class="btn sm icon-only" title="Rain radar" href="https://www.google.com/search?q=rain+radar+' + q + '" target="_blank" rel="noopener">🌧</a>';
+        return '<a class="btn sm icon-only" title="AccuWeather" href="https://www.accuweather.com/en/search-locations?query=' + q + '" target="_blank" rel="noopener">' + ic('cloudSun', 'sm') + '</a>' +
+          '<a class="btn sm icon-only" title="Rain radar" href="https://www.google.com/search?q=rain+radar+' + q + '" target="_blank" rel="noopener">' + ic('cloudRain', 'sm') + '</a>';
       }
       function guessPlace(act) {
         var m = String(act || '').replace(/\s*\([^)]*\)/g, ' ').match(/\s(?:di|at)\s(.+)$/i);
@@ -787,8 +1243,8 @@
         var map = gmapOverride || (url && !/waze\.com/i.test(loc) ? loc : (loc ? 'https://www.google.com/maps/search/?api=1&query=' + q : ''));
         var waze = wazeOverride || (/waze\.com/i.test(loc) ? loc : ((url || !loc) ? '' : 'https://waze.com/ul?q=' + q + '&navigate=yes'));
         if (!map && !waze) return '';
-        var wx = (!gmapOverride && !wazeOverride && !url && loc) ? '<a class="btn sm" href="https://www.accuweather.com/en/search-locations?query=' + q + '" target="_blank" rel="noopener" aria-label="AccuWeather" title="AccuWeather">⛅</a>' : '';
-        return '<div class="links shortcuts">' + (map ? '<a class="btn sm" href="' + esc(map) + '" target="_blank" rel="noopener">📍 Maps</a>' : '') + (waze ? '<a class="btn sm" href="' + esc(waze) + '" target="_blank" rel="noopener">Waze</a>' : '') + wx + '</div>';
+        var wx = (!gmapOverride && !wazeOverride && !url && loc) ? '<a class="btn sm" href="https://www.accuweather.com/en/search-locations?query=' + q + '" target="_blank" rel="noopener" aria-label="AccuWeather" title="AccuWeather">' + ic('cloudSun', 'sm') + '</a>' : '';
+        return '<div class="links shortcuts">' + (map ? '<a class="btn sm" href="' + esc(map) + '" target="_blank" rel="noopener">' + ic('pin', 'sm') + ' Maps</a>' : '') + (waze ? '<a class="btn sm" href="' + esc(waze) + '" target="_blank" rel="noopener">' + ic('compass', 'sm') + ' Waze</a>' : '') + wx + '</div>';
       }
       function rowLocFields(r, did) {
         return '<div class="full">' + fld('Location (place name, untuk cuaca)', inp('row', r.uid, 'loc', r.loc || '', 'cth: R&R Tapah', did)) + '</div>' +
@@ -830,7 +1286,7 @@
         if (dayDiff(iso) === -1) return 'Yesterday';
         return fmtDate(iso);
       }
-      function previewOf(m) { return (m.t || (m.img ? '📷 Photo' : m.loc ? '📍 Location' : m.aud ? '🎙 Voice clip' : '')).slice(0, 60); }
+      function previewOf(m) { return (m.t || (m.img ? 'Photo' : m.loc ? 'Location' : m.aud ? 'Voice clip' : '')).slice(0, 60); }
       function chatText(t) {
         var h = linkify(t), tr = trip(), me = String(S.who || '').toLowerCase(), hit = false;
         var names = tr ? memberNames(tr.data).slice().sort(function (a, b) { return b.length - a.length; }) : [];
@@ -840,27 +1296,35 @@
         });
         return { html: h, me: hit };
       }
+      var CHAT_QUICK = [
+        { label: 'On the way', text: 'On the way now', icon: 'flag', cls: '' },
+        { label: 'Fuel stop', text: 'Stopping for fuel ahead', icon: 'fuel', cls: 'tag-fuel' },
+        { label: 'Regroup', text: 'Wait up / regroup ahead', icon: 'users', cls: 'tag-alert' },
+        { label: 'Rain ahead', text: 'Rain ahead, gear up', icon: 'cloudRain', cls: 'tag-rain' },
+        { label: 'Break / Eat', text: 'Stopping for a quick break', icon: 'coffee', cls: '' },
+        { label: 'Arrived', text: 'Arrived safely', icon: 'check', cls: 'tag-ok' }
+      ];
       function chatMsgsHtml() {
         var list = chatList().slice(-200), me = String(S.who || '').toLowerCase(), meKey = S.who ? fbKey(S.who) : '';
         var trc = trip(), roleMap = memberRoleMap(trc && trc.data);
-        if (!list.length) return '<div class="chat-empty"><div class="big"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-ride"/></svg></div><b>No messages yet</b><span class="muted small">Start the convoy chat!</span></div>';
+        if (!list.length) return '<div class="chat-empty"><div class="chat-empty-ico">' + ic('message') + '</div><b>No messages yet</b><span class="muted small">Start the convoy chat or tap a quick status below.</span></div>';
         var out = '', prevDay = '', prevN = '', lastMine = '';
         list.forEach(function (m) { if (!m.s && m.n.toLowerCase() === me) lastMine = m.id; });
         var seenMap = (R && R.seen && typeof R.seen === 'object') ? R.seen : {};
         list.forEach(function (m, i) {
           var day = m.ts ? chatDayLabel(m.ts) : '';
           if (day && day !== prevDay) { out += '<div class="dsep">' + esc(day) + '</div>'; prevDay = day; prevN = ''; }
-          if (m.s) { out += '<div class="dsep sys">' + esc(m.t) + '</div>'; prevN = ''; return; }
+          if (m.s) { out += '<div class="dsep sys">' + ic('info', 'sm') + ' ' + esc(String(m.t).replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\s]+/u, '')) + '</div>'; prevN = ''; return; }
           var mine = m.n.toLowerCase() === me, sel = S.chatSel === m.id, nx = list[i + 1];
           var last = !nx || nx.s || nx.n !== m.n, first = m.n !== prevN;
           var tm = m.ts ? fmtClock(m.ts).slice(0, 5) : '';
-          var big = m.t && !m.img && /^\p{Extended_Pictographic}[\p{Extended_Pictographic}‍️\s]{0,7}$/u.test(m.t.trim());
+          var big = m.t && !m.img && /^\p{Extended_Pictographic}[\p{Extended_Pictographic}\uFE0F\u200D\s]{0,7}$/u.test(m.t.trim());
           var av = mine ? '' : (last ? '<i class="mav" style="background:' + avColor(m.n) + '">' + esc(m.n.charAt(0).toUpperCase()) + '</i>' : '<i class="mav sp"></i>');
           var ct = m.t ? chatText(m.t) : { html: '', me: false };
           var quote = m.r ? '<div class="mq"><b>' + esc(m.r.n || '') + '</b><span>' + esc(String(m.r.t || '').slice(0, 80)) + '</span></div>' : '';
           var img = m.img && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(m.img) ? '<img class="mimg" data-zoom="1" src="' + m.img + '" alt="Photo">' : '';
-          var audOk = m.aud && AUD_RE.test(m.aud), audH = audOk ? '<div class="vlab">🎙 Voice clip</div><audio class="maud" controls preload="none" src="' + m.aud + '"></audio>' : '';
-          var loc = m.loc && isFinite(m.loc.lat) && isFinite(m.loc.lng) ? '<a class="mloc" href="https://www.google.com/maps?q=' + (+m.loc.lat) + ',' + (+m.loc.lng) + '" target="_blank" rel="noopener">📍 Open location ↗</a>' : '';
+          var audOk = m.aud && AUD_RE.test(m.aud), audH = audOk ? '<div class="vclip-card"><div class="vlab">' + ic('mic', 'sm') + ' Voice clip</div><audio class="maud" controls preload="none" src="' + m.aud + '"></audio></div>' : '';
+          var loc = m.loc && isFinite(m.loc.lat) && isFinite(m.loc.lng) ? '<a class="mloc-card" href="https://www.google.com/maps?q=' + (+m.loc.lat) + ',' + (+m.loc.lng) + '" target="_blank" rel="noopener"><span class="mloc-ico">' + ic('pin') + '</span><span class="mloc-txt"><b>Live Pin</b><small>' + (+m.loc.lat).toFixed(4) + ', ' + (+m.loc.lng).toFixed(4) + '</small></span><span class="mloc-arr">' + ic('arrowUpRight', 'sm') + '</span></a>' : '';
           var rx = REACTS.map(function (em, ri) {
             var o = m.x['k' + ri], names = o && typeof o === 'object' ? Object.keys(o).filter(function (k) { return o[k]; }) : [];
             return names.length ? '<button type="button" class="rx' + (meKey && names.indexOf(meKey) >= 0 ? ' mine' : '') + '" data-react="' + esc(m.id) + '|' + ri + '">' + em + ' ' + names.length + '</button>' : '';
@@ -868,20 +1332,22 @@
           var ticks = '';
           if (mine && m.id === lastMine) {
             var sn = Object.keys(seenMap).filter(function (k) { return k !== meKey && +seenMap[k] >= m.ts; }).length;
-            ticks = sn ? ' ✓✓ ' + sn : ' ✓';
+            ticks = sn ? ' ' + ic('checkDouble', 'sm') + ' ' + sn : ' ' + ic('check', 'sm');
           }
           var acts = '';
           if (sel) {
-            acts = '<div class="rxpick">' + REACTS.map(function (em, ri) { return '<button type="button" data-react="' + esc(m.id) + '|' + ri + '">' + em + '</button>'; }).join('') + '</div><div class="macts">' +
-              '<button class="mdel" type="button" data-replymsg="' + esc(m.id) + '">Reply</button>' +
-              (mine && m.t && !m.img && !m.loc ? '<button class="mdel" type="button" data-editmsg="' + esc(m.id) + '">Edit</button>' : '') +
-              (isAdmin() ? '<button class="mdel" type="button" data-pin="' + esc(m.id) + '">Pin</button>' : '') +
-              (mine || isAdmin() ? '<button class="mdel" type="button" data-delmsg="' + esc(m.id) + '">Delete</button>' : '') + '</div>';
+            acts = '<div class="chat-rx-bar"><div class="rxpick">' + REACTS.map(function (em, ri) { return '<button type="button" data-react="' + esc(m.id) + '|' + ri + '">' + em + '</button>'; }).join('') + '</div></div>' +
+              '<div class="macts">' +
+                '<button class="mdel" type="button" data-replymsg="' + esc(m.id) + '">' + ic('reply', 'sm') + ' Reply</button>' +
+                (mine && m.t && !m.img && !m.loc ? '<button class="mdel" type="button" data-editmsg="' + esc(m.id) + '">' + ic('edit', 'sm') + ' Edit</button>' : '') +
+                (isAdmin() ? '<button class="mdel" type="button" data-pin="' + esc(m.id) + '">' + ic('pushpin', 'sm') + ' Pin</button>' : '') +
+                (mine || isAdmin() ? '<button class="mdel" type="button" data-delmsg="' + esc(m.id) + '">' + ic('trash', 'sm') + ' Delete</button>' : '') +
+              '</div>';
           }
           var imgOnly = !!(img && !ct.html && !audH && !quote && !loc);
-          out += '<div class="mrow ' + (mine ? 'me' : 'them') + (first ? '' : ' cont') + '" style="--c:' + avColor(m.n) + '">' + av +
+          out += '<div class="mrow ' + (mine ? 'me' : 'them') + (first ? '' : ' cont') + '">' + av +
             '<div class="msg ' + (mine ? 'me' : 'them') + (big ? ' big' : '') + (sel ? ' sel' : '') + (ct.me ? ' mentioned' : '') + (imgOnly ? ' imgonly' : '') + '" data-msg="' + esc(m.id) + '">' +
-            (!mine && first ? '<div class="mn" style="color:' + avColor(m.n) + '">' + esc(m.n) + (roleMap[m.n.toLowerCase()] ? ' <span class="mnrole">(' + esc(roleMap[m.n.toLowerCase()]) + ')</span>' : '') + '</div>' : '') + quote + img + audH +
+            (!mine && first ? '<div class="mn" style="color:' + avColor(m.n) + '">' + esc(m.n) + (roleMap[m.n.toLowerCase()] ? ' <span class="mnrole">' + esc(roleMap[m.n.toLowerCase()]) + '</span>' : '') + '</div>' : '') + quote + img + audH +
             (ct.html ? '<div class="mt">' + ct.html + '</div>' : '') + loc +
             '<div class="mm">' + (m.e ? 'edited · ' : '') + esc(tm) + ticks + '</div>' + (rx ? '<div class="rxs">' + rx + '</div>' : '') + acts + '</div></div>';
           prevN = m.n;
@@ -903,26 +1369,47 @@
             (names.length ? '<div class="links">' + names.map(function (nm) { return '<button class="chip" type="button" data-iam="' + esc(nm) + '">' + esc(nm) + '</button>'; }).join('') + '</div>' : '') +
             '<div class="chat-name"><input class="ed" id="chatName" type="text" maxlength="24" placeholder="' + (names.length ? 'Or type another name' : 'Your name') + '" aria-label="Your name"><button class="btn sm sign" type="button" data-chatname="1">Join</button></div></div></section>';
         }
-        var bell = store.get('konvoi.notif') === '1' ? '🔔' : '🔕';
-        return '<section class="panel chatp"><div class="chat-top"><div class="avs">' + names.slice(0, 5).map(function (n) { return '<i class="mav" style="background:' + avColor(n) + '">' + esc(n.charAt(0).toUpperCase()) + '</i>'; }).join('') + '</div>' +
-          '<div style="min-width:0"><b class="ct">Convoy chat</b><div class="muted small">' + names.length + ' riders · you are <b>' + esc(S.who) + '</b> · <button class="linkbtn" type="button" data-switchme="1">not you?</button>' + (isAdmin() ? ' · <button class="linkbtn" type="button" data-clearchat="1">clear chat</button>' : '') + '</div></div>' +
-          '<button class="bellbtn" type="button" data-radio="1" title="Voice messages" aria-label="Voice messages">🎙️</button>' + '<button class="bellbtn" type="button" data-chatbell="1" title="Message alerts" aria-label="Message alerts">' + bell + '</button></div>' +
+        var notifOn = store.get('konvoi.notif') === '1';
+        var activeCount = names.filter(function (n) { var ts = lastSeenAgo(n); return ts && (Date.now() - ts) < 10 * 60000; }).length;
+        var quickHtml = CHAT_QUICK.map(function (q) {
+          return '<button type="button" class="qchip ' + q.cls + '" data-quick="' + esc(q.text) + '">' + ic(q.icon, 'sm') + '<span>' + esc(q.label) + '</span></button>';
+        }).join('');
+        return '<section class="panel chatp">' +
+          '<div class="chat-head-bar">' +
+            '<div class="avs">' + names.slice(0, 4).map(function (n) { return '<i class="mav" style="background:' + avColor(n) + '">' + esc(n.charAt(0).toUpperCase()) + '</i>'; }).join('') + '</div>' +
+            '<div class="chat-head-meta">' +
+              '<div class="chat-head-title"><span>Convoy Chat</span>' + (S.online ? '<span class="chat-live-pill"><i></i>' + (activeCount > 0 ? activeCount + ' Active' : 'Live') + '</span>' : '') + '</div>' +
+              '<div class="chat-head-sub">' + names.length + ' riders · ' + esc(S.who) + ' · <button class="linkbtn" type="button" data-switchme="1">Switch</button>' + (isAdmin() ? ' · <button class="linkbtn" type="button" data-clearchat="1">Clear</button>' : '') + '</div>' +
+            '</div>' +
+            '<div class="chat-head-btns">' +
+              '<button class="chat-hbtn" type="button" data-radio="1" title="Convoy Radio (Voice)" aria-label="Convoy Radio">' + ic('mic') + '</button>' +
+              '<button class="chat-hbtn' + (notifOn ? ' on' : '') + '" type="button" data-chatbell="1" title="Message alerts" aria-label="Message alerts">' + ic(notifOn ? 'bell' : 'bellOff') + '</button>' +
+            '</div>' +
+          '</div>' +
           '<div id="chatPin">' + pinHtml() + '</div>' +
-          '<div class="chat-log" id="chatLog">' + chatMsgsHtml() + '</div><div class="typing" id="chatTyping">' + esc(typingText()) + '</div>' +
+          '<div class="chat-log-wrap">' +
+            '<div class="chat-log" id="chatLog">' + chatMsgsHtml() + '</div>' +
+            '<button class="chat-scroll-btn" id="chatScrollBtn" type="button" hidden aria-label="Scroll to latest">' + ic('arrowDown', 'sm') + '</button>' +
+          '</div>' +
+          '<div class="typing" id="chatTyping">' + esc(typingText()) + '</div>' +
+          '<div class="chat-quick-strip">' + quickHtml + '</div>' +
           '<div class="emo" id="emoPanel" hidden>' + names.map(function (n) { return '<button type="button" class="mchip" data-emoji="@' + esc(n) + ' ">@' + esc(n) + '</button>'; }).join('') + EMOJIS.map(function (x) { return '<button type="button" data-emoji="' + x + '">' + x + '</button>'; }).join('') + '</div>' +
-          '<div class="editbar" id="chatEditBar"' + (S.chatEdit ? '' : ' hidden') + '><span>✎ Editing message</span><button type="button" class="linkbtn" data-editcancel="1">Cancel</button></div>' +
+          '<div class="editbar" id="chatEditBar"' + (S.chatEdit ? '' : ' hidden') + '><span>' + ic('edit', 'sm') + ' Editing message</span><button type="button" class="linkbtn" data-editcancel="1">Cancel</button></div>' +
           '<div class="editbar" id="chatReplyBar" hidden></div>' +
           '<form class="chat-form" id="chatForm" autocomplete="off">' +
-          '<button class="composer-icon" type="button" data-chatimg="1" aria-label="Send photo"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-image"/></svg></button>' +
-          '<button class="composer-icon" type="button" data-chatloc="1" aria-label="Share location"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-location"/></svg></button>' +
-          '<button class="composer-icon" type="button" data-emojitoggle="1" aria-label="Emoji and mentions"><svg class="i3d" viewBox="0 0 24 24" aria-hidden="true"><use href="#i3d-emoji"/></svg></button>' +
-          '<textarea id="chatIn" rows="1" maxlength="1000" placeholder="Message convoy…" aria-label="Message"></textarea>' +
-          '<button class="chat-send" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true" class="i3d"><use href="#i3d-send"/></svg></button></form>' +
+            '<div class="chat-composer-pill">' +
+              '<button class="composer-icon" type="button" data-chatimg="1" aria-label="Send photo" title="Photo">' + ic('image') + '</button>' +
+              '<button class="composer-icon" type="button" data-chatloc="1" aria-label="Share location" title="Location">' + ic('pin') + '</button>' +
+              '<textarea id="chatIn" rows="1" maxlength="1000" placeholder="Message convoy…" aria-label="Message"></textarea>' +
+              '<button class="composer-icon" type="button" data-emojitoggle="1" aria-label="Emoji and mentions" title="Emoji / @">' + ic('smile') + '</button>' +
+            '</div>' +
+            '<button class="chat-send" type="submit" aria-label="Send">' + ic('send') + '</button>' +
+          '</form>' +
           '<input type="file" id="chatImgIn" accept="image/*" hidden></section>';
       }
       function pinHtml() {
         var p = R && R.pin; if (!p || typeof p !== 'object' || !p.t) return '';
-        return '<div class="pinbar"><span>📌 <b>' + esc(p.n || '') + ':</b> ' + esc(p.t) + '</span>' + (isAdmin() ? '<button type="button" class="linkbtn" data-unpin="1" aria-label="Unpin">✕</button>' : '') + '</div>';
+        return '<div class="pinbar"><span>' + ic('pushpin', 'sm') + ' <b>' + esc(p.n || '') + ':</b> ' + esc(p.t) + '</span>' + (isAdmin() ? '<button type="button" class="linkbtn" data-unpin="1" aria-label="Unpin">' + ic('x', 'sm') + '</button>' : '') + '</div>';
       }
       function typingText() {
         var ty = (R && R.typing && typeof R.typing === 'object') ? R.typing : {}, me = String(S.who || '').toLowerCase(), now = Date.now();
@@ -939,7 +1426,7 @@
         var rb = $('chatReplyBar');
         if (rb) {
           var r = S.chatReply && chatList().filter(function (m) { return m.id === S.chatReply; })[0];
-          if (r) { rb.innerHTML = '<span>↩ <b>' + esc(r.n) + '</b>: ' + esc(previewOf(r)) + '</span><button class="linkbtn" type="button" data-replycancel="1">Cancel</button>'; rb.hidden = false; }
+          if (r) { rb.innerHTML = '<span>' + ic('reply', 'sm') + ' <b>' + esc(r.n) + '</b>: ' + esc(previewOf(r)) + '</span><button class="linkbtn" type="button" data-replycancel="1">Cancel</button>'; rb.hidden = false; }
           else { S.chatReply = ''; rb.hidden = true; }
         }
       }
@@ -958,7 +1445,15 @@
       }
       function afterChatRender() {
         fitChat(); updateBars();
-        var l = $('chatLog'); if (l) l.scrollTop = l.scrollHeight;
+        var l = $('chatLog'), sb = $('chatScrollBtn');
+        if (l) {
+          l.scrollTop = l.scrollHeight;
+          l.onscroll = function () {
+            if (!sb) return;
+            sb.hidden = (l.scrollHeight - l.scrollTop - l.clientHeight) < 120;
+          };
+        }
+        if (sb) sb.onclick = function () { if (l) l.scrollTo({ top: l.scrollHeight, behavior: 'smooth' }); };
         markChatSeen(); renderHeader();
       }
       function updateChat(force) {
@@ -1012,7 +1507,7 @@
         if (!navigator.geolocation) { toast('Location is not supported on this device.'); return; }
         toast('Getting your location…');
         navigator.geolocation.getCurrentPosition(function (p) {
-          sendChat('📍 My location', { loc: { lat: +p.coords.latitude.toFixed(5), lng: +p.coords.longitude.toFixed(5) } });
+          sendChat('Shared location', { loc: { lat: +p.coords.latitude.toFixed(5), lng: +p.coords.longitude.toFixed(5) } });
         }, function () { toast('Could not get your location.'); }, { enableHighAccuracy: true, timeout: 12000 });
       }
       function compressImg(file, cb) {
@@ -1107,9 +1602,9 @@
       function openRecap() {
         var tr = trip(); if (!tr) return;
         var o = $('recap'); o.hidden = false;
-        o.innerHTML = '<div class="rcard reccard"><div class="rhead"><b>📸 Trip Recap</b><button class="linkbtn" type="button" data-recapclose="1" aria-label="Close">✕</button></div>' +
+        o.innerHTML = '<div class="rcard reccard"><div class="rhead"><b>' + ic('camera') + ' Trip Recap</b><button class="linkbtn" type="button" data-recapclose="1" aria-label="Close">' + ic('x') + '</button></div>' +
           '<canvas id="recapCv" class="recapcv"></canvas>' +
-          '<div class="links" style="margin-top:12px;justify-content:center"><button class="btn sign" type="button" data-recapdl="1">⬇️ Download image</button><button class="btn" type="button" data-recapshare="1">📤 Share</button></div></div>';
+          '<div class="links" style="margin-top:12px;justify-content:center"><button class="btn sign" type="button" data-recapdl="1">' + ic('download', 'sm') + ' Download image</button><button class="btn" type="button" data-recapshare="1">' + ic('share', 'sm') + ' Share</button></div></div>';
         requestAnimationFrame(function () { drawRecap($('recapCv'), tr.data); });
       }
       function downloadRecap() {
@@ -1150,10 +1645,10 @@
       function fmStationRow(s, i, isCustom) {
         var cur = S.fmUrl || '', playing = s.u === cur && S.fmPlaying;
         return '<div class="fmrow2' + (playing ? ' act' : '') + '">' +
-          '<span class="fmicon" style="' + fmTileStyle(s.n) + '">' + (playing ? fmEq('fmeqtile') : '📻') + '</span>' +
-          '<div class="fmrowtxt"><b>' + esc(s.n) + '</b>' + (isCustom ? '<span class="fmrowsub">Stesen sendiri</span>' : '') + '</div>' +
-          '<button type="button" class="fmplaybtn' + (playing ? ' act' : '') + '" data-fmplay="' + esc(s.u) + '" data-fmname="' + esc(s.n) + '" aria-label="' + (playing ? 'Pause' : 'Play') + ' ' + esc(s.n) + '">' + (playing ? '⏸' : '▶') + '</button>' +
-          (isCustom ? '<button type="button" class="linkbtn fmdelbtn" data-fmdel="' + i + '" aria-label="Delete">✕</button>' : '') +
+          '<span class="fmicon" style="' + fmTileStyle(s.n) + '">' + (playing ? fmEq('fmeqtile') : ic('radio')) + '</span>' +
+          '<div class="fmrowtxt"><b>' + esc(s.n) + '</b>' + (isCustom ? '<span class="fmrowsub">Custom station</span>' : '') + '</div>' +
+          '<button type="button" class="fmplaybtn' + (playing ? ' act' : '') + '" data-fmplay="' + esc(s.u) + '" data-fmname="' + esc(s.n) + '" aria-label="' + (playing ? 'Pause' : 'Play') + ' ' + esc(s.n) + '">' + ic(playing ? 'pause' : 'play') + '</button>' +
+          (isCustom ? '<button type="button" class="linkbtn fmdelbtn" data-fmdel="' + i + '" aria-label="Delete">' + ic('x', 'sm') + '</button>' : '') +
           '</div>';
       }
       function fmGroupsHtml() {
@@ -1182,27 +1677,26 @@
         var vol = S.fmVol == null ? 100 : S.fmVol;
         var has = !!S.fmUrl;
         return '<div class="fmnowcard' + (has && S.fmPlaying ? ' live' : '') + '">' +
-          '<div class="fmnow2"><span class="fmbarart' + (has ? '' : ' off') + '" style="' + (has ? fmTileStyle(S.fmName || '') : '') + '">' + (has && S.fmPlaying ? fmEq('fmeq') : '📻') + '</span>' +
+          '<div class="fmnow2"><span class="fmbarart' + (has ? '' : ' off') + '" style="' + (has ? fmTileStyle(S.fmName || '') : '') + '">' + (has && S.fmPlaying ? fmEq('fmeq') : ic('radio')) + '</span>' +
           '<div class="grow fmbartxt"><b>' + (has ? esc(S.fmName || '') : 'Tiada stesen') + '</b><span class="fmnowstat">' + (has ? (S.fmPlaying ? '<i class="fmlivedot"></i> Sedang main' : 'Dijeda') : 'Pilih stesen di bawah untuk main') + '</span></div>' +
-          (has ? '<button class="fmplaybtn act" type="button" data-fmbartoggle="1" aria-label="' + (S.fmPlaying ? 'Pause' : 'Play') + '">' + (S.fmPlaying ? '⏸' : '▶') + '</button>' : '') + '</div>' +
-          '<div class="fmvolrow"><button type="button" class="linkbtn fmstopbtn" data-fmstop="1" ' + (has ? '' : 'disabled') + '>⏹ Stop</button><span aria-hidden="true">🔊</span><input type="range" id="fmVolIn" min="0" max="100" value="' + vol + '" aria-label="Volume" ' + (has ? '' : 'disabled') + '></div></div>';
+          (has ? '<button class="fmplaybtn act" type="button" data-fmbartoggle="1" aria-label="' + (S.fmPlaying ? 'Pause' : 'Play') + '">' + ic(S.fmPlaying ? 'pause' : 'play') + '</button>' : '') + '</div>' +
+          '<div class="fmvolrow"><button type="button" class="linkbtn fmstopbtn" data-fmstop="1" ' + (has ? '' : 'disabled') + '>' + ic('stop', 'sm') + ' Stop</button><span aria-hidden="true">' + ic('volume', 'sm') + '</span><input type="range" id="fmVolIn" min="0" max="100" value="' + vol + '" aria-label="Volume" ' + (has ? '' : 'disabled') + '></div></div>';
       }
       function fmPlayerHtml() {
-        return '<section class="panel"><h2>📻 Internet radio</h2>' +
+        return '<section class="panel"><div class="fin-sec-head"><h2>' + ic('radio') + ' Internet radio</h2><button class="btn sm sign" type="button" data-fmadd-modal="1">' + ic('plus', 'sm') + ' Add station</button></div>' +
           '<p class="muted small" style="margin-top:0">Streaming over mobile data, bukan radio FM sebenar. Sesetengah pautan disumbang pengguna dan belum disahkan dari sini — kalau satu stesen tak nak main, cuba yang lain.</p>' +
           '<div id="fmNow">' + fmNowHtml() + '</div>' +
-          '<input class="ed" id="fmSearchIn" type="text" placeholder="🔍 Cari stesen…" value="' + esc(S.fmSearch || '') + '" style="margin-bottom:8px">' +
+          '<input class="ed" id="fmSearchIn" type="text" placeholder="Cari stesen…" value="' + esc(S.fmSearch || '') + '" style="margin-bottom:8px">' +
           '<div id="fmGroups">' + fmGroupsHtml() + '</div>' +
-          '<div class="fmadd"><div class="fmgrouplabel">Tambah stesen sendiri</div><div class="chat-name"><input class="ed" id="fmNameIn" type="text" maxlength="30" placeholder="Nama stesen"><input class="ed" id="fmUrlIn" type="text" maxlength="300" placeholder="Pautan stream (.mp3 / .aac / .m3u8)"><button class="btn sm sign" type="button" data-fmadd="1">+ Add</button></div></div>' +
           '</section>';
       }
       function updateFmNow() { var n = $('fmNow'); if (n) n.innerHTML = fmNowHtml(); }
       function fmBarHtml() {
         if (!S.fmUrl) return '';
-        return '<div class="fmbarin"><span class="fmbarart" style="' + fmTileStyle(S.fmName || '') + '">' + (S.fmPlaying ? fmEq('fmeq') : '📻') + '</span>' +
+        return '<div class="fmbarin"><span class="fmbarart" style="' + fmTileStyle(S.fmName || '') + '">' + (S.fmPlaying ? fmEq('fmeq') : ic('radio')) + '</span>' +
           '<span class="grow fmbartxt"><b>' + esc(S.fmName || '') + '</b><br><span class="muted small">' + (S.fmPlaying ? 'Sedang main' : 'Dijeda') + '</span></span>' +
-          '<button class="fmplaybtn act" type="button" data-fmbartoggle="1" aria-label="' + (S.fmPlaying ? 'Pause' : 'Play') + '">' + (S.fmPlaying ? '⏸' : '▶') + '</button>' +
-          '<button class="linkbtn" type="button" data-fmstop="1" aria-label="Stop">✕</button></div>';
+          '<button class="fmplaybtn act" type="button" data-fmbartoggle="1" aria-label="' + (S.fmPlaying ? 'Pause' : 'Play') + '">' + ic(S.fmPlaying ? 'pause' : 'play') + '</button>' +
+          '<button class="linkbtn" type="button" data-fmstop="1" aria-label="Stop">' + ic('x', 'sm') + '</button></div>';
       }
       function renderFmBar() {
         var b = $('fmbar'); if (!b) return;
@@ -1269,9 +1763,9 @@
         if (!S.who) { toast('Pick your name first.'); return; }
         S.radioOpen = true;
         var o = $('radio'); o.hidden = false;
-        o.innerHTML = '<div class="rcard"><div class="rhead"><b>🎙️ Convoy Radio</b><button class="linkbtn" type="button" data-radioclose="1" aria-label="Close">✕</button></div>' +
+        o.innerHTML = '<div class="rcard"><div class="rhead"><b>' + ic('mic') + ' Convoy Radio</b><button class="linkbtn" type="button" data-radioclose="1" aria-label="Close">' + ic('x') + '</button></div>' +
           '<p class="muted small" style="margin:4px 0 0">Tekan dan tahan untuk bercakap. Lepaskan untuk hantar. Maksimum 15 saat.</p>' +
-          '<div class="rstage"><button type="button" class="ptt" id="pttBtn" data-ptt="1" aria-label="Hold to talk">🎙<span>Tahan untuk cakap</span></button></div>' +
+          '<div class="rstage"><button type="button" class="ptt" id="pttBtn" data-ptt="1" aria-label="Hold to talk">' + ic('mic') + '<span>Tahan untuk cakap</span></button></div>' +
           '<div class="rstat" id="radioSt">Sedia</div>' +
           '<label class="rauto"><input type="checkbox" data-radioauto="1"' + (store.get('konvoi.radioauto') !== '0' ? ' checked' : '') + '> Main automatik bila klip masuk</label>' +
           '<div class="small muted" style="margin:10px 0 4px">Klip terkini</div><div id="radioList"></div></div>';
@@ -1283,7 +1777,7 @@
       function bbPinIcon(o, fresh) {
         var bg = avColor(o.n);
         return window.L.divIcon({
-          className: '', html: '<div class="bbpin' + (fresh ? '' : ' stale') + '" style="background:' + bg + '">🏍️</div>',
+          className: '', html: '<div class="bbpin' + (fresh ? '' : ' stale') + '" style="background:' + bg + '">' + esc(String(o.n || '?').charAt(0).toUpperCase()) + '</div>',
           iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16]
         });
       }
@@ -1314,7 +1808,7 @@
         });
         Object.keys(bbMarkers).forEach(function (n) { if (!seen[n]) { bbMap.removeLayer(bbMarkers[n]); delete bbMarkers[n]; } });
         var st = $('rideMapStatus'); if (st) st.textContent = pts.length ? '' : 'No live rider pins yet. Tap "Share my location" to appear on the map.';
-        var ltb = $('liveTrackBtn'); if (ltb) { ltb.textContent = '📡 Live Track: ' + (S.liveTrack ? 'ON' : 'OFF'); ltb.className = 'btn sm' + (S.liveTrack ? ' on' : ''); }
+        var ltb = $('liveTrackBtn'); if (ltb) { ltb.innerHTML = ic('radio', 'sm') + ' <span>Live Track: ' + (S.liveTrack ? 'ON' : 'OFF') + '</span>'; ltb.className = 'btn sm' + (S.liveTrack ? ' on' : ''); }
         if (S.liveTrack && pts.length) { bbFitNow(); }
         else if (!bbFitDone && pts.length) { bbFitNow(); }
       }
@@ -1345,7 +1839,7 @@
       }
       function autoAud(m) {
         if (store.get('konvoi.radioauto') === '0' || !m.aud || !AUD_RE.test(m.aud)) return;
-        try { var a = new Audio(m.aud); a.play().catch(function () { toast('Tekan ikon 🎙️ untuk dengar klip suara.'); }); } catch (e) {}
+        try { var a = new Audio(m.aud); a.play().catch(function () { toast('Tekan ikon mikrofon untuk dengar klip suara.'); }); } catch (e) {}
       }
       function pttStart() {
         if (!S.who) { toast('Pick your name first.'); return; }
@@ -1405,7 +1899,7 @@
         if (va.length) { autoAud(va[va.length - 1]); if (S.radioOpen) paintRadioList(); }
         if (S.tab === 'chat' && !document.hidden) return;
         var m = fresh[fresh.length - 1], body = previewOf(m);
-        toast('💬 ' + m.n + ': ' + body);
+        toast(m.n + ': ' + body);
         try { if (navigator.vibrate) navigator.vibrate(120); } catch (e) {}
         beep();
         if (document.hidden && store.get('konvoi.notif') === '1' && window.Notification && Notification.permission === 'granted') {
@@ -1431,11 +1925,6 @@
           '</div></div>';
       }
       function dayHeadEditor(t, d) {
-        return '<div class="radio editmodal"><div class="rcard" role="dialog" aria-modal="true" aria-label="Edit day">' +
-          '<div class="rhead"><b>✎ Edit Day</b><button class="linkbtn" type="button" data-edclose="day:' + d.id + '" aria-label="Close">✕</button></div>' +
-          dayHeadFields(t, d) + '</div></div>';
-      }
-      function dayHeadFields(t, d) {
         return '<div class="erow" style="display:block;margin:14px 0"><div class="fgrid">' +
           fld('Label (e.g. Day 1)', inp('day', d.id, 'label', d.label, 'Label')) + fld('Weekday', inp('day', d.id, 'sub', d.sub, 'Weekday')) +
           fld('Date', '<input type="date" class="ed" data-ed="day" data-id="' + d.id + '" data-f="date" value="' + esc(d.date) + '">') + fld('Title', inp('day', d.id, 'title', d.title, 'Title')) +
@@ -1478,7 +1967,7 @@
         a.forEach(function (x) { km += x.km; if (x.cum > worst) worst = x.cum; });
         if (!km && !stops) return '';
         var warn = lim && lim.range && worst / lim.range >= .75 ? ' · <span class="pill ' + (worst >= lim.range ? 'red' : 'amber') + '">Longest leg ' + Math.round(worst) + ' km of ' + esc(lim.name) + "'s " + lim.range + ' km</span>' : '';
-        return '<div class="small muted" style="margin-top:4px">⛽ ~' + Math.round(km) + ' km · ' + stops + ' fuel stop' + (stops === 1 ? '' : 's') + warn + '</div>';
+        return '<div class="small muted" style="margin-top:4px">' + ic('fuel', 'sm') + ' ~' + Math.round(km) + ' km · ' + stops + ' fuel stop' + (stops === 1 ? '' : 's') + warn + '</div>';
       }
       function timeAgo(ts) {
         var m = Math.round((Date.now() - ts) / 60000);
@@ -1489,7 +1978,7 @@
         touchPresence();
         if (!navigator.geolocation) { toast('Location is not supported on this device.'); return; }
         S.lastLocSend = 0;
-        sendSys('📍 ' + S.who + ' started sharing live location');
+        sendSys(S.who + ' started sharing live location');
         S.watchId = navigator.geolocation.watchPosition(function (p) {
           var now = Date.now(); if (now - S.lastLocSend < 15000) return; S.lastLocSend = now;
           queueWrite('loc/' + fbKey(S.who), { n: S.who, lat: +p.coords.latitude.toFixed(5), lng: +p.coords.longitude.toFixed(5), ts: now });
@@ -1509,7 +1998,7 @@
       function sendSOS() {
         if (!S.who) { toast('Pick your name first.'); return; }
         if (!confirm('Send an SOS with your location to the group chat?')) return;
-        var go = function (link) { sendChat('🆘 SOS from ' + S.who + ' — need help.' + (link ? ' ' + link : '')); toast('SOS sent to chat.'); };
+        var go = function (link) { sendChat('SOS from ' + S.who + ' — need help.' + (link ? ' ' + link : '')); toast('SOS sent to chat.'); };
         if (!navigator.geolocation) { go(''); return; }
         navigator.geolocation.getCurrentPosition(function (p) {
           go('https://www.google.com/maps?q=' + p.coords.latitude.toFixed(5) + ',' + p.coords.longitude.toFixed(5));
@@ -1522,14 +2011,14 @@
         /* live location + live map (the actual Leaflet canvas is a persistent node moved into #rideMapSlot by mountRideMap()) */
         var sharing = S.watchId != null;
         var fm = fmPlayerHtml();
-        var live = '<section class="panel"><h2>📍 Live location</h2>' +
+        var live = '<section class="panel"><h2>' + ic('pin') + ' Live location</h2>' +
           (me ? '<div class="links"><button class="btn sign" type="button" ' + (sharing ? 'data-locstop="1">Stop sharing' : 'data-locstart="1">Share my location') + '</button><span class="muted small" style="align-self:center">as <b>' + esc(me) + '</b></span></div>' : picker) +
           '<div id="rideMapSlot"></div>' +
           '<p class="muted small" style="margin:8px 0 0">Updates about every 15 seconds while this page stays open on your screen. Sharing stops when you close it.</p></section>';
 
         /* safety — compact SOS hero button */
         var hero = '<div class="ridehero">' +
-          '<button class="btn sosbtn" type="button" data-sos="1">🆘 <span>Trigger SOS Alert</span></button>' +
+          '<button class="btn sosbtn" type="button" data-sos="1">' + ic('alert') + ' <span>Trigger SOS Alert</span></button>' +
           '</div>';
         var safety = '<section class="panel safetypanel">' + hero +
           '<div class="links" style="margin-top:4px"><a class="btn sm" href="tel:999">Call 999</a><a class="btn sm" href="tel:112">Call 112</a></div>' +
@@ -1545,7 +2034,7 @@
       function nextBlock(label, t, act, nx) {
         var h = heroAct(act);
         return '<div class="next"><span class="hk">' + esc(label) + '</span><div class="ht num">' + esc(t || '—') + '</div><div class="hm">' + esc(h.main) + '</div>' +
-          (h.sub ? '<div class="hs">📍 ' + esc(h.sub) + '</div>' : '') +
+          (h.sub ? '<div class="hs">' + ic('pin', 'sm') + ' ' + esc(h.sub) + '</div>' : '') +
           (nx ? '<div class="hthen"><span class="hpill num">' + esc(nx.t || '—') + '</span><span class="hthen-t"><small>Then</small><span>' + esc(heroAct(nx.act).main) + '</span></span></div>' : '') + '</div>';
       }
 
@@ -1604,7 +2093,7 @@
         if (noWho) att.push(['amber', 'Carrier', noWho + ' items have no carrier yet', 'packing', 'nocarrier']);
         days.forEach(function (d) { analyze(d, lim && lim.range).forEach(function (a) { var lv = level(a.ratio); if (lv) att.push([lv, 'Fuel', d.label + ': ' + a.cum + ' km before refuelling at ' + shortAct(a.act) + ' (' + Math.round(a.ratio * 100) + '% of ' + lim.name + "'s range)", 'schedule']); }); });
         t.members.filter(function (m) { return !m.range; }).forEach(function (m) { att.push(['amber', 'Member', m.name + ' has no tank range' + (m.bike ? '' : ' / no vehicle'), 'members']); });
-        var attIcon = { Must: '⚠️', Carrier: '🏷️', Fuel: '⛽', Member: '👤' };
+        var attIcon = { Must: ic('alert', 'sm'), Carrier: ic('tag', 'sm'), Fuel: ic('fuel', 'sm'), Member: ic('user', 'sm') };
         var hasMe = !!(memberNames(t).length && activeWho);
         var mine = [];
         if (hasMe) {
@@ -1622,7 +2111,7 @@
           attHtml = mine.length ? '<ul class="list">' + shownMine.map(function (m) {
             return '<li><span class="pill ' + (m.lv === 'red' ? 'red' : 'amber') + '">' + (attIcon[m.kind] || '') + ' ' + m.kind + '</span><span class="grow">' + esc(m.text) + '</span>' +
               (m.uid ? '<button class="btn sm sign" type="button" data-quickpack="' + esc(m.uid) + '">✓ Packed</button>' : '<button class="btn sm" type="button" data-tab="' + (m.tab || 'members') + '">Set</button>') + '</li>';
-          }).join('') + '</ul>' + (mine.length > 3 ? '<button class="linkbtn" type="button" data-attall="1" style="margin-top:8px">' + (S.attAll ? 'Show less' : 'Show all (' + mine.length + ')') + '</button>' : '') : '<p class="empty">All done on your side. 🎉</p>';
+          }).join('') + '</ul>' + (mine.length > 3 ? '<button class="linkbtn" type="button" data-attall="1" style="margin-top:8px">' + (S.attAll ? 'Show less' : 'Show all (' + mine.length + ')') + '</button>' : '') : '<p class="empty">All done on your side.</p>';
         } else {
           attCount = att.length;
           var groups = {}, order = [];
@@ -1633,7 +2122,7 @@
             var g = groups[k], red = g.some(function (a) { return a[0] === 'red'; }), tab = g[0][3] || (k === 'Must' || k === 'Carrier' ? 'packing' : 'members');
             var cnt = k === 'Carrier' ? (parseInt(g[0][2], 10) || g.length) : g.length;
             return '<li class="rowlink" data-tab="' + tab + '"' + (g[0][4] ? ' data-setfilter="' + g[0][4] + '"' : '') + '><span class="pill ' + (red ? 'red' : 'amber') + '">' + (attIcon[k] || '') + ' ' + cnt + '</span><span class="grow">' + esc(lbl[k] || k) + '</span><span class="muted small">›</span></li>';
-          }).join('') + '</ul>' : '<p class="empty">Nothing needs attention. 🎉</p>';
+          }).join('') + '</ul>' : '<p class="empty">Nothing needs attention.</p>';
         }
         var attTabs = hasMe ? '<div class="seg"><button type="button" data-attview="me" class="' + (attView === 'me' ? 'on' : '') + '">Me' + (mine.length ? ' · ' + mine.length : '') + '</button><button type="button" data-attview="all" class="' + (attView === 'all' ? 'on' : '') + '">Group' + (att.length ? ' · ' + att.length : '') + '</button></div>' : '';
         var dl = nowInfo.mode === 'before' && nowInfo.n != null && attCount ? ' <span class="muted small">H-' + nowInfo.n + '</span>' : '';
@@ -1647,13 +2136,13 @@
           if (w) {
             kind = w.code >= 95 ? 'storm' : (w.code >= 51 && w.code <= 82) || w.pop >= 60 ? 'rain' : w.code <= 2 ? 'sun' : 'cloud';
             body = '<div class="wx-main"><span class="wx-ic">' + WX_ICON(w.code) + '</span><span class="wx-t"><b>' + w.hi + '°</b><small>' + w.lo + '° low</small></span></div>' +
-              '<div class="wx-rain"><div class="wx-rb"><i style="width:' + Math.min(100, w.pop) + '%"></i></div><span>💧 ' + w.pop + '%' + (w.mm >= 1 ? ' · ' + Math.round(w.mm) + ' mm' : '') + '</span></div>' +
-              '<div class="wx-sub">' + (w.wind >= 1 ? '💨 ' + w.wind + ' km/h' : '') + '</div>';
+              '<div class="wx-rain"><div class="wx-rb"><i style="width:' + Math.min(100, w.pop) + '%"></i></div><span>' + ic('droplet', 'sm') + ' ' + w.pop + '%' + (w.mm >= 1 ? ' · ' + Math.round(w.mm) + ' mm' : '') + '</span></div>' +
+              '<div class="wx-sub">' + (w.wind >= 1 ? ic('wind', 'sm') + ' ' + w.wind + ' km/h' : '') + '</div>';
           } else {
             var msg = dd != null && dd > 15 ? 'Forecast opens in ' + (dd - 15) + ' d' : dd != null && dd < 0 ? 'Past' : st === 'loading' ? 'Loading…' : st === 'err' ? 'Unavailable. Use the links below.' : '—';
-            body = '<div class="wx-main"><span class="wx-ic">🌡️</span><span class="wx-t"><small>' + msg + '</small></span></div>';
+            body = '<div class="wx-main"><span class="wx-ic">' + ic('thermometer') + '</span><span class="wx-t"><small>' + msg + '</small></span></div>';
           }
-          return '<article class="wxc wx-' + kind + '"><div class="wx-h"><b>' + esc(d.label) + '</b><span>' + (d.date ? fmtDate(d.date) : '') + '</span></div><div class="wx-pl">📍 ' + esc(pl) + '</div>' + body + '<div class="wx-links">' + wxLinks(pl) + '</div></article>';
+          return '<article class="wxc wx-' + kind + '"><div class="wx-h"><b>' + esc(d.label) + '</b><span>' + (d.date ? fmtDate(d.date) : '') + '</span></div><div class="wx-pl">' + ic('pin', 'sm') + ' ' + esc(pl) + '</div>' + body + '<div class="wx-links">' + wxLinks(pl) + '</div></article>';
         }).join('');
         var wa = wxAlerts(t), hasRainMust = t.pack.some(function (p) { return /rain|hujan/i.test(p.item) && isMust(p.note); });
         var shiftHtml = wa.shifts.map(function (sh) {
@@ -1667,16 +2156,16 @@
           var pl = dayPlace(t, d); if (!pl) return '';
           var w = wxDay(pl, d.date);
           return '<tr><td>' + esc(d.label) + '</td><td class="muted small">' + (d.date ? fmtDate(d.date) : '') + '</td>' +
-            (w ? '<td>' + WX_ICON(w.code) + '</td><td class="num">' + w.hi + '°/' + w.lo + '°</td><td class="num">💧' + w.pop + '%</td>' : '<td colspan="3" class="muted small">—</td>') + '</tr>';
+            (w ? '<td>' + WX_ICON(w.code) + '</td><td class="num">' + w.hi + '°/' + w.lo + '°</td><td class="num">' + ic('droplet', 'sm') + ' ' + w.pop + '%</td>' : '<td colspan="3" class="muted small">—</td>') + '</tr>';
         }).join('') + '</tbody></table>';
-        var wxToggle = '<button class="btn sm" type="button" data-wxview="1" style="margin-left:auto">' + (S.wxCompact ? '🗓 Cards' : '📋 All days') + '</button>';
-        var weatherHtml = wrows ? '<section class="panel"><h2 style="display:flex;align-items:center;gap:8px">⛅ Weather' + wxToggle + '</h2>' + alertHtml +
+        var wxToggle = '<button class="btn sm" type="button" data-wxview="1" style="margin-left:auto">' + ic(S.wxCompact ? 'calendar' : 'list', 'sm') + ' ' + (S.wxCompact ? 'Cards' : 'All days') + '</button>';
+        var weatherHtml = wrows ? '<section class="panel"><h2 style="display:flex;align-items:center;gap:8px">' + ic('cloudSun') + ' Weather' + wxToggle + '</h2>' + alertHtml +
           (S.wxCompact ? wtable : '<div class="wxrow">' + wrows + '</div>') +
           '<p class="muted small" style="margin:8px 0 0">Forecast by Open-Meteo, up to 16 days ahead. Set each day\'s town under Edit, Schedule, Weather location.</p></section>' : '';
         var notesHtml = '';
         var noteRows = notes.map(function (n, i) {
-          if (S.editKeys['note:' + i] || S.edit) return '<li style="display:block"><div class="erow">' + inp('note', i, 'text', n, 'Note') + '<div class="rowact"><button class="btn sm danger" type="button" data-rm="note" data-id="' + i + '">Delete</button><button class="btn sm sign" type="button" data-edclose="note:' + i + '">Done</button></div></div></li>';
-          return '<li><span class="grow">' + linkify(n) + '</span><button class="pen" type="button" data-edopen="note:' + i + '" aria-label="Edit note">✎</button></li>';
+          if (S.edit) return '<li style="display:block"><div class="erow">' + inp('note', i, 'text', n, 'Note') + '<div class="rowact"><button class="btn sm danger" type="button" data-rm="note" data-id="' + i + '">Delete</button></div></div></li>';
+          return '<li><span class="grow">' + linkify(n) + '</span><button class="pen" type="button" data-edopen="note:' + i + '" aria-label="Edit note">' + ic('edit', 'sm') + '</button></li>';
         }).join('');
         notesHtml = '<section class="panel"><h2>' + (S.edit ? 'Notes' : 'Trip notes') + '</h2>' +
           (noteRows ? '<ul class="list">' + noteRows + '</ul>' : '<p class="empty">No notes yet.</p>') +
@@ -1684,7 +2173,7 @@
         var stayHtml;
         if (S.edit) {
           stayHtml = days.map(function (d) {
-            return '<li style="display:block"><div class="pill" style="margin-bottom:8px">📍 ' + esc(d.label) + (d.date ? ' · ' + fmtDate(d.date) : '') + '</div><div class="fgrid">' +
+            return '<li style="display:block"><div class="pill" style="margin-bottom:8px">' + ic('pin', 'sm') + ' ' + esc(d.label) + (d.date ? ' · ' + fmtDate(d.date) : '') + '</div><div class="fgrid">' +
               fld('Stay / Accommodation', inp('day', d.id, 'stay', d.stay, 'Stay name')) +
               fld('Google Maps link', inp('day', d.id, 'gmap', d.gmap, 'https://')) +
               fld('Waze link', inp('day', d.id, 'waze', d.waze, 'https://')) +
@@ -1694,7 +2183,7 @@
           stayHtml = days.map(function (d) {
             if (!d.stay) return '';
             var link = d.gmap || d.waze || '';
-            var pill = '<span class="pill">📍 ' + esc(d.label) + '</span><span class="grow">' + esc(d.stay) + '</span>' + (link ? '<span class="muted small">Open ↗</span>' : '');
+            var pill = '<span class="pill">' + ic('pin', 'sm') + ' ' + esc(d.label) + '</span><span class="grow">' + esc(d.stay) + '</span>' + (link ? '<span class="muted small">Open ' + ic('arrowUpRight', 'sm') + '</span>' : '');
             return link ? '<li class="rowlink"><a class="rowlink-a" href="' + esc(link) + '" target="_blank" rel="noopener">' + pill + '</a></li>' : '<li>' + pill + '</li>';
           }).join('');
         }
@@ -1709,37 +2198,37 @@
         var mustPct = mustTot ? mustDone / mustTot : 1;
         var readyPct = Math.round((packPct * 0.5 + setPct * 0.2 + mustPct * 0.3) * 100);
         var rcol = readyPct >= 80 ? 'ok' : readyPct >= 50 ? 'amber' : 'red';
-        var readyHtml = '<section class="panel"><h2>✅ Trip readiness <span class="pill ' + rcol + '">' + readyPct + '%</span></h2><div class="meter"><i style="width:' + readyPct + '%"></i></div>' +
+        var readyHtml = '<section class="panel"><h2>' + ic('shield') + ' Trip readiness <span class="pill ' + rcol + '">' + readyPct + '%</span></h2><div class="meter"><i style="width:' + readyPct + '%"></i></div>' +
           '<div class="rd-grid"><div><b>' + Math.round(packPct * 100) + '%</b><span>Packed</span></div><div><b>' + Math.round(mustPct * 100) + '%</b><span>Must items</span></div><div><b>' + Math.round(setPct * 100) + '%</b><span>Riders set up</span></div></div></section>';
 
         var locMap = (R && R.loc && typeof R.loc === 'object') ? R.loc : {};
         var liveNames = {};
         Object.keys(locMap).forEach(function (k) { var o = locMap[k]; if (o && o.n && Date.now() - (o.ts || 0) < 5 * 60000) liveNames[String(o.n).toLowerCase()] = 1; });
         var lastMsg = chatList().slice(-1)[0], liveCount = Object.keys(liveNames).length;
-        var crewHtml = '<section class="panel"><h2>👥 Crew' + (liveCount ? ' <span class="pill ok">' + liveCount + ' live</span>' : '') + '</h2><div class="crew">' + names2.map(function (n) {
+        var crewHtml = '<section class="panel"><h2>' + ic('users') + ' Crew' + (liveCount ? ' <span class="pill ok">' + liveCount + ' live</span>' : '') + '</h2><div class="crew">' + names2.map(function (n) {
           return '<div class="cm" data-tab="ride"><i class="mav" style="background:' + avColor(n) + '">' + esc(n.charAt(0).toUpperCase()) + (liveNames[n.toLowerCase()] ? '<u class="ldot"></u>' : '') + '</i><span>' + esc(n.split(' ')[0]) + '</span></div>';
         }).join('') + '</div>' +
-          '<div class="chat-peek" data-tab="chat"><span class="muted small">💬 ' + (lastMsg ? '<b>' + esc(lastMsg.n) + ':</b> ' + esc(lastMsg.t.length > 60 ? lastMsg.t.slice(0, 60) + '…' : lastMsg.t) : 'No messages yet. Open chat') + '</span><span class="muted small">›</span></div></section>';
+          '<div class="chat-peek" data-tab="chat"><span class="muted small">' + ic('message', 'sm') + ' ' + (lastMsg ? '<b>' + esc(lastMsg.n) + ':</b> ' + esc(previewOf(lastMsg).length > 52 ? previewOf(lastMsg).slice(0, 52) + '…' : previewOf(lastMsg)) : 'No messages yet. Open chat') + '</span><span class="muted small">›</span></div></section>';
 
         var todayHtml = '';
         if (nowInfo.mode === 'live') {
           var td = nowInfo.day, tdDone = td.rows.filter(function (r) { return !!S.state[key('d', td.id, r.uid)]; }).length;
           var tdKm = 0; analyze(td, lim && lim.range).forEach(function (a) { tdKm += a.km; });
           var tdLink = td.gmap || td.waze || '';
-          todayHtml = '<section class="panel today"><h2>📅 Today · ' + esc(td.title || td.label) + '</h2><div class="small muted">' + tdDone + ' of ' + td.rows.length + ' stops done' + (tdKm ? ' · ~' + Math.round(tdKm) + ' km' : '') + '</div>' +
+          todayHtml = '<section class="panel today"><h2>' + ic('calendar') + ' Today · ' + esc(td.title || td.label) + '</h2><div class="small muted">' + tdDone + ' of ' + td.rows.length + ' stops done' + (tdKm ? ' · ~' + Math.round(tdKm) + ' km' : '') + '</div>' +
             '<div class="meter" style="margin:8px 0"><i style="width:' + (td.rows.length ? tdDone / td.rows.length * 100 : 0) + '%"></i></div>' +
-            (td.stay ? '<div>🏨 ' + esc(td.stay) + '</div>' : '') +
-            '<div class="links" style="margin-top:10px"><button class="btn sm sign" type="button" data-tab="schedule">Open schedule</button>' + (tdLink ? '<a class="btn sm" href="' + esc(tdLink) + '" target="_blank" rel="noopener">📍 Stay on map</a>' : '') + '</div></section>';
+            (td.stay ? '<div>' + ic('bed', 'sm') + ' ' + esc(td.stay) + '</div>' : '') +
+            '<div class="links" style="margin-top:10px"><button class="btn sm sign" type="button" data-tab="schedule">Open schedule</button>' + (tdLink ? '<a class="btn sm" href="' + esc(tdLink) + '" target="_blank" rel="noopener">' + ic('pin', 'sm') + ' Stay on map</a>' : '') + '</div></section>';
         }
-        var quickShare = '<div class="links quick-actions" style="justify-content:flex-end"><button class="btn sm sign" type="button" data-recap="1">📸 Trip Recap</button><button class="btn sm" type="button" data-syncnow="1">🔄 Sync Now</button></div>';
+        var quickShare = '<div class="links quick-actions" style="justify-content:flex-end"><button class="btn sm sign" type="button" data-recap="1">' + ic('camera', 'sm') + ' Trip Recap</button><button class="btn sm" type="button" data-syncnow="1">' + ic('refresh', 'sm') + ' Sync Now</button></div>';
         return (S.edit ? '<section class="panel"><h2>Trip name</h2>' + inp('trip', 'x', 'name', t.name, 'Trip name') + '</section>' : '') +
           '<section class="hero">' + hero + '</section>' +
           quickShare +
           todayHtml +
           stats +
           '<div class="grid2">' + readyHtml + crewHtml + '</div>' +
-          '<div class="grid2"><section class="panel"><h2>⚠️ Needs attention' + (attCount ? ' <span class="pill' + (attView === 'me' ? (mine.some(function (m) { return m.lv === 'red'; }) ? ' red' : ' amber') : (att.some(function (a) { return a[0] === 'red'; }) ? ' red' : ' amber')) + '">' + attCount + '</span>' : '') + dl + '</h2>' + attTabs + attHtml + '</section>' +
-          '<section class="panel"><h2>🏨 Stay</h2><ul class="list">' + (stayHtml || '<li class="muted">No stay details yet.</li>') + '</ul></section></div>' + weatherHtml + notesHtml;
+          '<div class="grid2"><section class="panel"><h2>' + ic('alert') + ' Needs attention' + (attCount ? ' <span class="pill' + (attView === 'me' ? (mine.some(function (m) { return m.lv === 'red'; }) ? ' red' : ' amber') : (att.some(function (a) { return a[0] === 'red'; }) ? ' red' : ' amber')) + '">' + attCount + '</span>' : '') + dl + '</h2>' + attTabs + attHtml + '</section>' +
+          '<section class="panel"><h2>' + ic('bed') + ' Stay</h2><ul class="list">' + (stayHtml || '<li class="muted">No stay details yet.</li>') + '</ul></section></div>' + weatherHtml + notesHtml;
       }
 
       function nextPending(t) {
@@ -1775,6 +2264,22 @@
         if (!S.day || !t.days.some(function (d) { return d.id === S.day; })) S.day = (live.mode === 'live' ? live.day.id : t.days[0].id);
         var d = t.days.filter(function (x) { return x.id === S.day; })[0];
         var chips = '<div class="daytabs">' + t.days.map(function (x) { return '<button class="chip" data-day="' + x.id + '" aria-pressed="' + (x.id === S.day) + '">' + esc(x.label) + (x.sub ? ' · ' + esc(x.sub) : '') + '</button>'; }).join('') + '<button class="chip" data-add="day">+ Day</button>' + '</div>';
+        if (S.edit) {
+          var did = ' data-did="' + d.id + '"';
+          var head = '<div class="fgrid">' + fld('Label (e.g. Day 1)', inp('day', d.id, 'label', d.label, 'Label')) + fld('Weekday', inp('day', d.id, 'sub', d.sub, 'Weekday')) +
+            fld('Date', '<input type="date" class="ed" data-ed="day" data-id="' + d.id + '" data-f="date" value="' + esc(d.date) + '">') + fld('Title', inp('day', d.id, 'title', d.title, 'Title')) +
+            fld('Stay / Accommodation', inp('day', d.id, 'stay', d.stay, 'Stay')) + fld('Google Maps link', inp('day', d.id, 'gmap', d.gmap, 'https://')) + fld('Waze link', inp('day', d.id, 'waze', d.waze, 'https://')) + fld('Weather location', inp('day', d.id, 'wloc', d.wloc || '', dayPlace(t, d) || 'Town or city')) + '</div>';
+          var erows = d.rows.map(function (r) {
+            return '<li class="erow">' + fld('Time', '<input type="time" class="ed" data-ed="row" data-id="' + r.uid + '"' + did + ' data-f="t" value="' + esc(r.t) + '">') +
+              fld('Activity', inp('row', r.uid, 'act', r.act, 'Activity', did)) +
+              rowLocFields(r, did) +
+              '<div class="full">' + fld('Backup activity', inp('row', r.uid, 'alt', r.alt, 'Backup', did)) + '</div>' +
+              '<div class="full">' + fld('Comment / Distance (e.g. ~50 km)', '<textarea class="ed" data-ed="row" data-id="' + r.uid + '"' + did + ' data-f="note">' + esc(r.note) + '</textarea>') + '</div>' +
+              '<div class="rowact"><button class="btn sm danger" data-rm="row" data-id="' + r.uid + '"' + did + '>Delete activity</button></div></li>';
+          }).join('');
+          return '<section class="panel"><h2>Edit schedule</h2>' + chips + '<div style="height:14px"></div>' + head + '<ul class="elist">' + erows + '</ul>' +
+            '<div class="addbar"><button class="btn sm sign" data-add="row"' + did + '>+ Add activity</button><button class="btn sm danger" data-rm="day" data-id="' + d.id + '">Delete this day</button></div></section>';
+        }
         var done = 0; d.rows.forEach(function (r) { if (S.state[key('d', d.id, r.uid)]) done++; });
         var links = (d.gmap ? '<a class="btn sm" href="' + esc(d.gmap) + '" target="_blank" rel="noopener">Google Maps ↗</a>' : '') + (d.waze ? '<a class="btn sm" href="' + esc(d.waze) + '" target="_blank" rel="noopener">Waze ↗</a>' : '') + weatherLinks(dayPlace(t, d));
         var cur = (live.mode === 'live' && live.day.id === d.id) ? live.cur : -1;
@@ -1783,14 +2288,13 @@
           var ck = !!S.state[key('d', d.id, r.uid)];
           return '<li class="' + (ck ? 'done ' : '') + (i === cur ? 'now ' : '') + (isFuelStop(r) ? 'fuel' : '') + '"><div class="time num">' + esc(r.t || '—') + '</div>' +
             '<input class="tick" type="checkbox" data-done="' + d.id + '_' + r.uid + '" aria-label="Mark done" ' + (ck ? 'checked' : '') + '>' +
-            '<div><div class="act">' + (i === cur ? '<span class="pill sign">Now</span> ' : '') + esc(r.act) + ' <button class="pen" type="button" data-edopen="row:' + r.uid + '" aria-label="Edit activity">✎</button></div>' +
+            '<div><div class="act">' + (i === cur ? '<span class="pill sign">Now</span> ' : '') + esc(r.act) + ' <button class="pen" type="button" data-edopen="row:' + r.uid + '" aria-label="Edit activity">' + ic('edit', 'sm') + '</button></div>' +
             (r.alt ? '<div class="alt">Backup: ' + esc(r.alt) + '</div>' : '') + (r.note ? '<div class="note">' + linkify(r.note) + '</div>' : '') + locBtns(r.loc, r.act, r.gmap, r.waze) + '</div></li>';
         }).join('');
-        return '<section class="panel">' + '<div class="dayhead"><div><h2>' + esc(d.title || d.label) + ' <button class="pen" type="button" data-edopen="day:' + d.id + '" aria-label="Edit day">✎</button></h2><div class="muted small">' + esc(d.stay) + '</div>' + fuelLine(t, d) + '</div><div class="links">' + links + '</div></div>' +
-          chips + dayNav + '<div style="margin:14px 0 4px" class="small muted">' + done + ' / ' + d.rows.length + ' activities done</div><div class="meter"><i style="width:' + (d.rows.length ? done / d.rows.length * 100 : 0) + '%"></i></div>' +
+        return '<section class="panel">' + '<div class="dayhead"><div><h2>' + esc(d.title || d.label) + ' <button class="pen" type="button" data-edopen="day:' + d.id + '" aria-label="Edit day">' + ic('edit', 'sm') + '</button></h2><div class="muted small">' + esc(d.stay) + '</div>' + fuelLine(t, d) + '</div><div class="links">' + links + '</div></div>' +
+          chips + '<div style="margin:14px 0 4px" class="small muted">' + done + ' / ' + d.rows.length + ' activities done</div><div class="meter"><i style="width:' + (d.rows.length ? done / d.rows.length * 100 : 0) + '%"></i></div>' +
           (rows ? '<ul class="tl">' + rows + '</ul>' : '<p class="empty">No activities yet. Tap <b>+ Add activity</b> to add the first stop.</p>') +
-          '<div class="addbar"><button class="btn sm sign" type="button" data-add="row" data-did="' + d.id + '">+ Add activity</button></div></section>' +
-          (editingRow ? rowEditModalHtml(editingRow, d) : '') + (S.editKeys['day:' + d.id] ? dayHeadEditor(t, d) : '');
+          '<div class="addbar"><button class="btn sm sign" type="button" data-add="row" data-did="' + d.id + '">' + ic('plus', 'sm') + ' Add activity</button></div></section>';
       }
 
       function limiterSelectorHtml(t, lim) {
@@ -1802,7 +2306,7 @@
             return '<option value="' + esc(m.uid) + '"' + (curVal === String(m.uid) ? ' selected' : '') + '>' + esc(m.name) + ' (' + m.range + ' km)</option>';
           }).join('');
         return '<div class="lim-bar">' +
-          '<div style="flex:1;min-width:200px"><b>⛽ Fuel Range Reference: ' + esc(lim.name) + ' (' + lim.range + ' km)</b><div class="small">You can switch this to any rider to set the group\'s reference distance before refuelling.</div></div>' +
+          '<div style="flex:1;min-width:200px"><b>' + ic('fuel', 'sm') + ' Fuel Range Reference: ' + esc(lim.name) + ' (' + lim.range + ' km)</b><div class="small">You can switch this to any rider to set the group\'s reference distance before refuelling.</div></div>' +
           '<select data-setlimiter="1" aria-label="Select Fuel Range Reference">' + opts + '</select>' +
           '</div>';
       }
@@ -1819,13 +2323,12 @@
           '<p class="muted small" style="margin-top:0">The <b>Fuel Range Reference</b> sets the benchmark tank distance between fuel stops for the group. You can assign it to any rider below.</p>' +
           limiterSelectorHtml(t, lim) +
           '<div class="members">' + t.members.map(function (m, mi) {
-            if (S.editKeys['mem:' + m.uid]) return memEditor(m, true);
             var isLim = lim && String(m.uid) === String(lim.uid);
             var plate = 'MY-' + String(mi + 1).padStart(2, '0');
             var roleBadge = m.role ? '<span class="idrole">' + esc(m.role) + '</span>' : '';
-            var pill = isLim ? '<span class="pill amber">⛽ Fuel Reference</span>' : (m.pillion ? '<span class="pill">' + esc(m.pillion) + '</span>' : '');
+            var pill = isLim ? '<span class="pill amber">' + ic('fuel', 'sm') + ' Fuel Reference</span>' : (m.pillion ? '<span class="pill">' + esc(m.pillion) + '</span>' : '');
             var setBtn = (!isLim && m.range > 0) ? '<button class="btn sm" type="button" data-picklim="' + esc(m.uid) + '" style="margin-top:4px">Set as Fuel Reference</button>' : '';
-            return '<article class="member idcard"><button class="pen idpen" type="button" data-edopen="mem:' + m.uid + '" aria-label="Edit member">✎</button><div class="idtop"><i class="av" style="background:' + avColor(m.name) + '">' + esc(String(m.name || '?').trim().charAt(0).toUpperCase()) + '</i>' +
+            return '<article class="member idcard"><button class="pen idpen" type="button" data-edopen="mem:' + m.uid + '" aria-label="Edit member">' + ic('edit', 'sm') + '</button><div class="idtop"><i class="av" style="background:' + avColor(m.name) + '">' + esc(String(m.name || '?').trim().charAt(0).toUpperCase()) + '</i>' +
               '<div class="idwho"><b>' + esc(m.name) + '</b><span class="idbike">' + esc(m.bike || 'No vehicle set') + '</span></div>' +
               '<div class="idplate">' + plate + '</div></div>' +
               '<div class="idmid">' + roleBadge + pill + '</div>' +
@@ -1965,13 +2468,13 @@
             ? '<div class="who-tags">' + carrierBadges + checkedBadges + '</div>'
             : '';
 
-          if (S.edit || S.editKeys['pack:' + x.i]) {
+          if (S.edit) {
             return '<li class="editrow' + (x.ck ? ' done' : '') + '"><input class="tick" type="checkbox" data-pack="' + x.i + '" aria-label="Mark done for ' + esc(activeWho) + '" ' + (x.ck ? 'checked' : '') + (names.length && !activeWho ? ' disabled' : '') + '>' +
-              '<div class="it">' + inp('pack', x.i, 'item', x.p.item, 'Item name') + inp('pack', x.i, 'note', x.p.note, 'Comment (write "must" or "wajib" if essential)') + (S.edit ? '' : '<div><button class="btn sm sign" type="button" data-edclose="pack:' + x.i + '">Done</button></div>') + '</div>' + whoIn +
+              '<div class="it">' + inp('pack', x.i, 'item', x.p.item, 'Item name') + inp('pack', x.i, 'note', x.p.note, 'Comment (write "must" or "wajib" if essential)') + '</div>' + whoIn +
               '<button class="btn sm danger" data-rm="pack" data-id="' + x.i + '">Delete</button></li>';
           }
           return '<li class="' + (x.ck ? 'done' : '') + '"><input class="tick" type="checkbox" data-pack="' + x.i + '" aria-label="Mark packed (' + esc(activeWho) + '): ' + esc(x.p.item) + '" ' + (x.ck ? 'checked' : '') + (names.length && !activeWho ? ' disabled' : '') + '>' +
-            '<div class="it"><span>' + esc(x.p.item) + '</span> <button class="pen" type="button" data-edopen="pack:' + x.i + '" aria-label="Edit item">✎</button>' + (isMust(x.p.note) || isMust(x.p.who) ? ' <span class="pill red">Must bring</span>' : '') +
+            '<div class="it"><span>' + esc(x.p.item) + '</span> <button class="pen" type="button" data-edopen="pack:' + x.i + '" aria-label="Edit item">' + ic('edit', 'sm') + '</button>' + (isMust(x.p.note) || isMust(x.p.who) ? ' <span class="pill red">Must bring</span>' : '') +
             (x.p.note && !isMust(x.p.note) ? '<div class="muted small">' + esc(x.p.note) + '</div>' : '') +
             tagsHtml + '</div>' + whoIn + '</li>';
         }).join('');
@@ -1999,7 +2502,7 @@
         }).join('');
         return '<section class="panel"><h2>Fuel monitor</h2>' +
           limiterSelectorHtml(t, lim) +
-          '<p class="muted small" style="margin:0">Each row shows cumulative distance since the last fill-up; ⛽ indicates a refuel stop. Distances are read from "~N km" in schedule comments, assuming a full tank at the start of each day.</p></section>' +
+          '<p class="muted small" style="margin:0">Each row shows cumulative distance since the last fill-up; the fuel icon indicates a refuel stop. Distances are read from "~N km" in schedule comments, assuming a full tank at the start of each day.</p></section>' +
           (any ? blocks : '<section class="panel"><p class="empty">No distance estimates ("~N km") found in schedule comments.</p></section>');
       }
 
@@ -2063,11 +2566,6 @@
         }, true);
       }
       function finHidden() { try { return JSON.parse(store.get('konvoi.finHide') || '{}') || {}; } catch (e) { return {}; } }
-      function finModal(key, title, body) {
-        return '<div class="radio editmodal"><div class="rcard" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">' +
-          '<div class="rhead"><b>' + esc(title) + '</b><button class="linkbtn" type="button" data-edclose="' + key + '" aria-label="Close">✕</button></div>' +
-          '<div style="margin-top:14px">' + body + '</div></div></div>';
-      }
       function viewFinance(t) {
         var f = finData(t), editing = S.edit, ex = t.expenses || [], entries = t.payments || [];
         var stat = function (v, l, money) { return '<div class="stat"><b class="num' + (money ? ' money' : '') + '">' + v + '</b><span>' + l + '</span></div>'; };
@@ -2105,11 +2603,7 @@
           }).join('') + '</div>';
         var members_panel = '<section class="panel"><h2>Per member</h2>' + members + '</section>';
 
-        var form = !f.names.length ? '' :
-          '<div class="fin-form"><select id="finWho" aria-label="Member">' + opts(null, true) + '</select>' +
-          '<input id="finAmt" type="number" min="0" step="0.01" placeholder="RM" aria-label="Amount">' +
-          '<input id="finNote" type="text" placeholder="Note (optional)" aria-label="Note">' +
-          '<button class="btn sm sign" type="button" data-addpay="1">+ Add payment</button></div>';
+        var form = !f.names.length ? '' : '<div style="margin-bottom:10px"><button class="btn sm sign" type="button" data-addpay-modal="1">' + ic('plus', 'sm') + ' Add payment</button></div>';
         var legacyN = f.rows.filter(function (r) { return r.legacy; }).length;
         var log = (entries.length ? '<ul class="list">' + entries.slice().reverse().map(function (p) {
             return '<li><span class="grow"><b>' + esc(p.who) + '</b>' + (p.note ? ' <span class="muted small">· ' + esc(p.note) + '</span>' : '') + '</span>' +
@@ -2119,28 +2613,20 @@
           (legacyN ? '<p class="muted small">' + legacyN + ' member(s) have an old tick-box payment. It moves into this log when you add a new payment.</p>' : '');
         var fh = finHidden();
         var togg = function (k) { return '<button class="btn sm" type="button" data-fintoggle="' + k + '" aria-expanded="' + (fh[k] ? 'false' : 'true') + '">' + (fh[k] ? 'Show' : 'Hide') + '</button>'; };
-        var addPayBtn = f.names.length ? '<button class="btn sm sign" type="button" data-edopen="newpay">+ Bayaran</button>' : '';
-        var pay_panel = '<section class="panel"><div class="fin-sec-head"><h2>Payment log</h2><span class="links">' + addPayBtn + togg('pay') + '</span></div>' +
+        var pay_panel = '<section class="panel"><div class="fin-sec-head"><h2>Payment log</h2>' + togg('pay') + '</div>' + form +
           (fh.pay ? '<p class="muted small fin-collapsed">Log hidden. Tap Show to see ' + entries.length + ' payment(s).</p>' : log) + '</section>';
 
-        var presets = ['Makan', 'Homestay', 'Minyak', 'Tol', 'Lain-lain'];
-        var expForm = '<div class="fin-chips">' + presets.map(function (p) {
-          return '<button class="chip" type="button" data-preset="' + esc(p) + '">' + esc(p) + '</button>';
-        }).join('') + '</div>' +
-          '<div class="fin-form"><input id="finItem" type="text" placeholder="Item, e.g. Makan" aria-label="Item">' +
-          '<input id="finExAmt" type="number" min="0" step="0.01" placeholder="RM" aria-label="Amount">' +
-          '<input id="finExNote" type="text" placeholder="Note (optional)" aria-label="Note">' +
-          '<button class="btn sm sign" type="button" data-addexp="1">+ Add expense</button></div>';
+        var expForm = '<div style="margin-bottom:10px"><button class="btn sm sign" type="button" data-addexp-modal="1">' + ic('plus', 'sm') + ' Add expense</button></div>';
         var exHtml = ex.map(function (e) {
-          if (S.editKeys['exp:' + e.uid]) return '<div class="fin-row"><div class="fin-edit">' +
+          if (editing) return '<div class="fin-row"><div class="fin-edit">' +
             inp('exp', e.uid, 'item', e.item, 'Item') +
             '<input type="number" min="0" step="0.01" class="ed" data-ed="exp" data-id="' + e.uid + '" data-f="amount" value="' + (e.amount || '') + '" placeholder="RM" aria-label="Amount">' +
             inp('exp', e.uid, 'note', e.note, 'Note (optional)', ' style="grid-column:1/-1"') +
-            '<button class="btn sm danger" type="button" data-rm="exp" data-id="' + e.uid + '">Delete</button>' + (editing ? '' : '<button class="btn sm sign" type="button" data-edclose="exp:' + e.uid + '">Done</button>') + '</div></div>';
+            '<button class="btn sm danger" type="button" data-rm="exp" data-id="' + e.uid + '">Delete</button></div></div>';
           return '<div class="fin-row"><span class="grow"><b>' + esc(e.item || 'Untitled') + '</b>' +
-            (e.note ? '<div class="small muted">' + linkify(e.note) + '</div>' : '') + '</span><span class="amt exp-out">-' + fmtRM(e.amount) + '</span><button class="pen" type="button" data-edopen="exp:' + e.uid + '" aria-label="Edit expense">✎</button></div>';
+            (e.note ? '<div class="small muted">' + linkify(e.note) + '</div>' : '') + '</span><span class="amt exp-out">-' + fmtRM(e.amount) + '</span><button class="pen" type="button" data-edopen="exp:' + e.uid + '" aria-label="Edit expense">' + ic('edit', 'sm') + '</button></div>';
         }).join('');
-        var spend = '<section class="panel"><div class="fin-sec-head"><h2>Expenses</h2><button class="btn sm sign" type="button" data-edopen="newexp">+ Tambah</button></div>' +
+        var spend = '<section class="panel"><h2>Expenses</h2>' + expForm +
           (exHtml || '<p class="empty">No expenses yet.</p>') + '</section>';
 
         var tx = transactions(t).slice().reverse();
@@ -2155,9 +2641,7 @@
           (fh.tx ? '<p class="muted small fin-collapsed">Hidden. Tap Show to see the latest payments and expenses.</p>' :
           '<p class="muted small" style="margin-top:0">Every payment and expense, newest first, with the running cash balance after it.</p>' + txHtml) + '</section>';
 
-        var payModal = S.editKeys['newpay'] ? finModal('newpay', 'Tambah bayaran', form || '<p class="empty">Add members on the Members tab first.</p>') : '';
-        var expModal = S.editKeys['newexp'] ? finModal('newexp', 'Tambah perbelanjaan', expForm) : '';
-        return top + members_panel + pay_panel + spend + txPanel + payModal + expModal;
+        return top + members_panel + pay_panel + spend + txPanel;
       }
 
       function blankTrip() {
@@ -2238,7 +2722,7 @@
           store.set(rk, '1');
           toastAsk('Dah lepas ' + (r.t || '') + ' — ' + shortAct(r.act) + '. Tandakan siap?', 'Ya', 'Belum lagi', function () {
             setState(key('d', d.id, r.uid), true);
-            if (S.who) sendSys('✅ ' + S.who + ' ticked: ' + shortAct(r.act));
+            if (S.who) sendSys(S.who + ' completed: ' + shortAct(r.act));
             render();
           });
           break;
@@ -2282,7 +2766,7 @@
           S.openCarrierMenu = null;
           document.querySelectorAll('.c-menu.open').forEach(function (m) { m.classList.remove('open'); });
         }
-        var b = e.target.closest('[data-tab],[data-day],[data-filter],[data-pick],[data-open],[data-del],[data-delyes],[data-delno],[data-add],[data-pay],[data-paycustom],[data-addpay],[data-preset],[data-addexp],[data-rm],[data-resetedit],[data-new],[data-loadsample],[data-picklim],[data-iam],[data-switchme],[data-setfilter],[data-export],[data-copylink],[data-syncnow],[data-cmenu],[data-cclose],[data-recap],[data-recapclose],[data-recapdl],[data-recapshare],[data-shiftyes],[data-shiftno],[data-wxview],[data-fmplay],[data-fmdel],[data-fmstop],[data-fmbartoggle],[data-fmadd],[data-radio],[data-radioclose],[data-radioauto],[data-fitall],[data-livetrack],[data-zoom],[data-closezoom],[data-react],[data-replymsg],[data-replycancel],[data-pin],[data-unpin],[data-chatbell],[data-chatloc],[data-chatimg],[data-rainmust],[data-attview],[data-attall],[data-quickpack],[data-clearchat],[data-emojitoggle],[data-emoji],[data-editmsg],[data-editcancel],[data-quick],[data-modalname],[data-locstart],[data-locstop],[data-sos],[data-addfuel],[data-msg],[data-delmsg],[data-chatname],[data-edopen],[data-edclose],[data-fintoggle],#btnEdit,#btnImport,#btnShareLink,#btnSyncNow');
+        var b = e.target.closest('[data-tab],[data-day],[data-filter],[data-pick],[data-open],[data-del],[data-delyes],[data-delno],[data-add],[data-pay],[data-paycustom],[data-addpay],[data-addpay-modal],[data-preset],[data-addexp],[data-addexp-modal],[data-fmadd-modal],[data-rm],[data-resetedit],[data-new],[data-loadsample],[data-picklim],[data-iam],[data-switchme],[data-setfilter],[data-export],[data-copylink],[data-syncnow],[data-cmenu],[data-cclose],[data-recap],[data-recapclose],[data-recapdl],[data-recapshare],[data-shiftyes],[data-shiftno],[data-wxview],[data-fmplay],[data-fmdel],[data-fmstop],[data-fmbartoggle],[data-fmadd],[data-radio],[data-radioclose],[data-radioauto],[data-fitall],[data-livetrack],[data-zoom],[data-closezoom],[data-react],[data-replymsg],[data-replycancel],[data-pin],[data-unpin],[data-chatbell],[data-chatloc],[data-chatimg],[data-rainmust],[data-attview],[data-attall],[data-quickpack],[data-clearchat],[data-emojitoggle],[data-emoji],[data-editmsg],[data-editcancel],[data-quick],[data-modalname],[data-locstart],[data-locstop],[data-sos],[data-addfuel],[data-msg],[data-delmsg],[data-chatname],[data-edopen],[data-edclose],[data-fintoggle],#btnEdit,#btnImport,#btnShareLink,#btnSyncNow');
         if (!b) return;
         var d = b.dataset;
         if (d.cmenu != null) {
@@ -2295,7 +2779,19 @@
           render();
           return;
         }
-        if (d.edopen) { S.editKeys[d.edopen] = 1; render(); return; }
+        if (d.edopen) {
+          var epParts = d.edopen.split(':'), ekType = epParts[0], ekId = epParts.slice(1).join(':');
+          if (ekType === 'day') { openDayModal(ekId); return; }
+          if (ekType === 'row') { openRowModal(S.day, ekId); return; }
+          if (ekType === 'mem') { openMemberModal(ekId); return; }
+          if (ekType === 'pack') { openPackModal(ekId); return; }
+          if (ekType === 'note') { openNoteModal(+ekId); return; }
+          if (ekType === 'exp') { openExpenseModal(ekId); return; }
+          S.editKeys[d.edopen] = 1; render(); return;
+        }
+        if (d.addpayModal) { openPaymentModal(); return; }
+        if (d.addexpModal) { openExpenseModal(); return; }
+        if (d.fmaddModal) { openFmAddModal(); return; }
         if (d.edclose) { delete S.editKeys[d.edclose]; render(); return; }
         if (d.chatname) {
           var nv = (($('chatName') || {}).value || '').trim();
@@ -2420,15 +2916,7 @@
           toast('Fuel Range Reference updated.');
           return;
         }
-        if (d.new) {
-          var nb = blankTrip(), nid = 't' + Date.now().toString(36); ensureIds(nb);
-          S.imported.push({ id: nid, name: nb.name, data: nb }); saveTrips();
-          S.tripId = nid; S.day = null; store.set('konvoi.trip', nid); S.tab = 'summary'; ensureRoomInUrl(roomId); S.edit = true;
-          writeTripSections(nid, null, nb);
-          render();
-          toast('Created a blank new trip.');
-          return;
-        }
+        if (d.new) { openNewTripModal(); return; }
         if (d.loadsample) { S.hideSample = false; store.set('konvoi.hideSample', '0'); S.tripId = 'dec2026'; queueWrite('meta/hideSample', null); render(); return; }
         if (d.resetedit) { delete S.edits.dec2026; store.set('konvoi.edits', JSON.stringify(S.edits)); queueWrite('trips/dec2026', null); render(); toast('Restored to the original trip.'); return; }
         if (d.fintoggle) { var fhs = finHidden(); fhs[d.fintoggle] = !fhs[d.fintoggle]; store.set('konvoi.finHide', JSON.stringify(fhs)); render(); return; }
@@ -2437,7 +2925,7 @@
         if (d.addexp) {
           var ei = (($('finItem') || {}).value || '').trim(), ea = parseFloat(($('finExAmt') || {}).value) || 0, en = (($('finExNote') || {}).value || '').trim();
           if (!ei || ea <= 0) { toast('Enter an item and an amount.'); return; }
-          addExpense(ei, ea, en); delete S.editKeys['newexp']; render(); return;
+          addExpense(ei, ea, en); return;
         }
         if (d.paycustom != null) {
           var ci = $('cust-' + b.dataset.idx), ca = parseFloat(ci ? ci.value : '') || 0;
@@ -2447,17 +2935,15 @@
         if (d.addpay) {
           var pw = ($('finWho') || {}).value || '', pa = parseFloat(($('finAmt') || {}).value) || 0, pn = (($('finNote') || {}).value || '').trim();
           if (!pw || pa <= 0) { toast('Pick a member and enter an amount.'); return; }
-          addPayment(pw, pa, pn); delete S.editKeys['newpay']; render(); return;
+          addPayment(pw, pa, pn); return;
         }
         if (d.add) {
-          mutate(function (x) {
-            if (d.add === 'pack') { var np = nextUid(x.pack); x.pack.push({ uid: np, item: '', who: '', note: '' }); S.editKeys['pack:' + np] = 1; }
-            else if (d.add === 'mem') { var nm2 = nextUid(x.members); x.members.push({ uid: nm2, name: '', bike: '', pillion: '', fuel: '', range: 0, tank: 0 }); S.editKeys['mem:' + nm2] = 1; }
-            else if (d.add === 'exp') x.expenses.push({ uid: nextUid(x.expenses), item: '', amount: 0, who: '', note: '' });
-            else if (d.add === 'note') { x.notes = x.notes.concat(x.packNotes); x.packNotes = []; x.notes.push(''); S.editKeys['note:' + (x.notes.length - 1)] = 1; }
-            else if (d.add === 'row') { var dy = findDay(x, d.did); if (dy) { var nu = nextUid(dy.rows); dy.rows.push({ uid: nu, t: '', act: '', alt: '', note: '', loc: '' }); S.editKeys['row:' + nu] = 1; } }
-            else if (d.add === 'day') { var n = x.days.reduce(function (m, y) { return Math.max(m, +y.id.slice(1)); }, 0) + 1; x.days.push({ id: 'd' + n, name: '', label: 'Day ' + n, sub: '', date: '', title: '', stay: '', gmap: '', waze: '', rows: [] }); S.day = 'd' + n; S.editKeys['day:d' + n] = 1; }
-          }, true);
+          if (d.add === 'pack') { openPackModal(); return; }
+          if (d.add === 'mem') { openMemberModal(); return; }
+          if (d.add === 'exp') { openExpenseModal(); return; }
+          if (d.add === 'note') { openNoteModal(); return; }
+          if (d.add === 'row') { openRowModal(d.did || S.day); return; }
+          if (d.add === 'day') { openDayModal(); return; }
           return;
         }
         if (d.rm) {
@@ -2565,7 +3051,7 @@
           setState(key('d', p[0], p[1]), el.checked);
           if (el.checked && S.who) {
             var tt = trip(), dd0 = tt && tt.data.days.filter(function (x) { return x.id === p[0]; })[0], rr0 = dd0 && byUid(dd0.rows, p[1]);
-            if (rr0) sendSys('✅ ' + S.who + ' ticked: ' + shortAct(rr0.act));
+            if (rr0) sendSys(S.who + ' completed: ' + shortAct(rr0.act));
           }
           render();
         } else if (el.dataset.pack != null && el.dataset.pack !== '') {
