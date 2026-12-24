@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d3e">
+  <title>Tripcrew Fresh · Preview</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="fresh.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <div class="hdr">
+        <div class="brand">
+          <svg class="shield" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 2l14 5v12c0 8-6 13-14 16C10 32 4 27 4 19V7z" fill="#0f3d3e" stroke="#f5b82e" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M10 15l8-4 8 4" fill="none" stroke="#d4470f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 21l8-4 8 4" fill="none" stroke="#fbf6ea" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 27l8-4 8 4" fill="none" stroke="#9fb5b0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div><h1>Tripcrew</h1><small>Kembara Pantai Timur · 3 hari · 6 penunggang</small></div>
+        </div>
+        <div class="hdr-act">
+          <button class="ib" type="button" aria-label="Sync">⟳</button>
+          <button class="ib" type="button" aria-label="Pautan">🔗</button>
+          <button class="ib" type="button" aria-label="Lagi">⋯</button>
+        </div>
+      </div>
+      <div class="hdr-trip"><select class="trip-select" aria-label="Pilih trip"><option>Kembara Pantai Timur</option><option>Gunung Ledang Ride</option></select></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main>
+      <section class="hero">
+        <div>
+          <div class="count">42</div>
+          <div class="count-label">hari lagi ke Kuantan</div>
+        </div>
+        <div class="next">
+          <span class="hk">Seterusnya</span>
+          <div class="ht">Sarapan Kuala Kubu</div>
+          <div class="hm">08:30 · Kedai Kopi Jawa</div>
+          <div class="hs">Berhenti isi minyak di Bentong 09:45</div>
+          <div class="hthen"><span class="hpill">09:45</span><div class="hthen-t"><small>Lepas tu</small><span>Isi minyak · Bentong</span></div></div>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat"><b>6</b><span>Penunggang</span></div>
+        <div class="stat"><b>312</b><span>KM jarak</span></div>
+        <div class="stat"><b>3</b><span>Hari</span></div>
+        <div class="stat"><b>RM 1,240</b><span>Belanjawan</span></div>
+      </section>
+
+      <section class="panel today">
+        <div class="dayhead"><h2>Hari 1 · Sabtu</h2><span class="pill">Hari ini</span></div>
+        <ol class="tl">
+          <li class="done"><span class="time">07:30</span><span class="tick-slot"></span><div><div class="act">Kumpul di stesen minyak Shah Alam</div></div></li>
+          <li class="now"><span class="time">08:30</span><span class="tick-slot"></span><div><div class="act">Sarapan Kuala Kubu Bharu</div><div class="note">Kongsi meja besar, pesan awal</div></div></li>
+          <li class="fuel"><span class="time">09:45</span><span class="tick-slot"></span><div><div class="act">Isi minyak Bentong</div><div class="alt">Backup: Petronas Karak</div></div></li>
+        </ol>
+      </section>
+
+      <section class="panel">
+        <h2>Tangki minyak</h2>
+        <div class="member"><h3>Amir <span class="pill ok">Cukup</span></h3><div class="meter"><i style="width:72%"></i></div><div class="fuelnote">Baki ±210 km</div></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bnav" aria-label="Menu utama">
+    <button aria-current="page"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span>Jadual</span></button>
+    <button><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/></svg></span><span>Ahli</span></button>
+    <button><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/></svg></span><span>Bekal</span></button>
+    <button><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18"/></svg></span><span>Minyak</span></button>
+    <button><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v12H4z"/></svg></span><span>Sembang</span></button>
+    <button><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></svg></span><span>Radio</span></button>
+    <button><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12h18"/></svg></span><span>Kewangan</span></button>
+  </nav>
+  <script src="enhance.js"></script>
+</body>
+</html>
