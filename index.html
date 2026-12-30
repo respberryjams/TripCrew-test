@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -62,9 +63,23 @@
   <div class="lightbox" id="lightbox" hidden data-closezoom="1"><img id="lbImg" alt=""></div>
   <div class="radio" id="radio" hidden></div>
   <div class="radio" id="recap" hidden></div>
+  <div id="rideMapHost" hidden>
+    <div class="ridemapwrap">
+      <div class="bbmap" id="rideCanvas"></div>
+      <div class="maptools">
+        <button type="button" class="btn sm" data-fitall="1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg> Fit All</button>
+        <button type="button" class="btn sm" id="liveTrackBtn" data-livetrack="1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19.1 4.9a10 10 0 0 1 0 14.2M4.9 19.1a10 10 0 0 1 0-14.2"/></svg> <span>Live Track: OFF</span></button>
+      </div>
+    </div>
+    <p class="muted small" id="rideMapStatus" style="margin:8px 0 0"></p>
+  </div>
+  <div class="fmbar" id="fmbar" hidden></div>
   <div class="who-modal" id="whoModal" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle"><div class="who-card" id="whoCard"></div></div>
+  <div class="app-modal" id="appModal" hidden role="dialog" aria-modal="true"><div class="app-modal-card" id="appModalCard"></div></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
