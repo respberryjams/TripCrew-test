@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#0c3640">
+  <meta name="theme-color" content="#0e0b09">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Tripcrew">
@@ -14,8 +14,7 @@
   <title>Tripcrew</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -24,10 +23,10 @@
       <div class="hdr">
         <div class="brand">
           <svg class="shield" viewBox="0 0 36 36" aria-hidden="true">
-            <path d="M18 2l14 5v12c0 8-6 13-14 16C10 32 4 27 4 19V7z" fill="#0e0b09" stroke="#ff5a36" stroke-width="2" stroke-linejoin="round"/>
-            <path d="M10 15l8-4 8 4" fill="none" stroke="#ff5a36" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10 21l8-4 8 4" fill="none" stroke="#f6fbfa" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M10 27l8-4 8 4" fill="none" stroke="#9fb5b0" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M18 2l14 5v12c0 8-6 13-14 16C10 32 4 27 4 19V7z" fill="#0e0b09" stroke="#ff6a13" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M10 15l8-4 8 4" fill="none" stroke="#ff6a13" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 21l8-4 8 4" fill="none" stroke="#f3ead9" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 27l8-4 8 4" fill="none" stroke="#9a9ea3" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
           <div>
             <h1>Tripcrew <span id="syncBadge" class="sync-badge local"><i class="sync-dot"></i><span id="syncBadgeTxt">Local</span></span></h1>
@@ -63,23 +62,9 @@
   <div class="lightbox" id="lightbox" hidden data-closezoom="1"><img id="lbImg" alt=""></div>
   <div class="radio" id="radio" hidden></div>
   <div class="radio" id="recap" hidden></div>
-  <div id="rideMapHost" hidden>
-    <div class="ridemapwrap">
-      <div class="bbmap" id="rideCanvas"></div>
-      <div class="maptools">
-        <button type="button" class="btn sm" data-fitall="1">↗ Fit All</button>
-        <button type="button" class="btn sm" id="liveTrackBtn" data-livetrack="1">📡 Live Track: OFF</button>
-      </div>
-    </div>
-    <p class="muted small" id="rideMapStatus" style="margin:8px 0 0"></p>
-  </div>
-  <div class="fmbar" id="fmbar" hidden></div>
   <div class="who-modal" id="whoModal" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle"><div class="who-card" id="whoCard"></div></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
   <script src="app.js"></script>
-  <script src="enhance.js"></script>
 </body>
 </html>
