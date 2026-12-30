@@ -1430,24 +1430,6 @@
     return nearby + safety;
   }
 
-        /* live location + live map (the actual Leaflet canvas is a persistent node moved into #rideMapSlot by mountRideMap()) */
-        var sharing = S.watchId != null;
-        var fm = fmPlayerHtml();
-        var live = '<section class="panel"><h2>📍 Live location</h2>' +
-          (me ? '<div class="links"><button class="btn sign" type="button" ' + (sharing ? 'data-locstop="1">Stop sharing' : 'data-locstart="1">Share my location') + '</button><span class="muted small" style="align-self:center">as <b>' + esc(me) + '</b></span></div>' : picker) +
-          '<div id="rideMapSlot"></div>' +
-          '<p class="muted small" style="margin:8px 0 0">Updates about every 15 seconds while this page stays open on your screen. Sharing stops when you close it.</p></section>';
-
-        /* safety — compact SOS hero button */
-        var hero = '<div class="ridehero">' +
-          '<button class="btn sosbtn" type="button" data-sos="1">🆘 <span>Trigger SOS Alert</span></button>' +
-          '</div>';
-        var safety = '<section class="panel safetypanel">' + hero +
-          '<div class="links" style="margin-top:4px"><a class="btn sm" href="tel:999">Call 999</a><a class="btn sm" href="tel:112">Call 112</a></div>' +
-          '<p class="muted small" style="margin:8px 0 0">SOS posts your location link in the group chat so everyone sees it.</p></section>';
-        return live + safety + fm;
-      }
-
       function heroAct(a) {
         a = String(a || ''); var i = a.search(/[(,]/);
         if (i < 0) return { main: a.trim(), sub: '' };
