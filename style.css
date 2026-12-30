@@ -775,3 +775,25 @@
 .fin-block { padding: 10px; gap: 6px; }
 .fin-quick .btn.sm { padding: 4px 10px; }
 @media (min-width: 720px) { .fin-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+/* ---------- Nearby Places grid ---------- */
+.nearby-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.nearby-card {
+  border: 1px solid var(--line-strong);
+  border-top: 3px solid var(--sign);
+  border-radius: 6px;
+  background: var(--bg);
+  padding: 14px 12px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  text-align: center;
+}
+.nearby-ic { font-size: 2rem; line-height: 1; }
+.nearby-card b { font-family: var(--display); font-size: 1.2rem; letter-spacing: .02em; }
+.nearby-acts { display: flex; gap: 6px; width: 100%; }
+.nearby-acts .btn { flex: 1; padding: 6px 8px; font-size: .82rem; }
