@@ -843,9 +843,49 @@ var SAMPLE = {"name":"December 2026","limiterUid":null,"days":[{"id":"d1","name"
     else if (nowInfo.mode === 'before') {
       var pend = nextPending(t);
       hero = '<div><div class="count">' + nowInfo.n + '</div><div class="count-label">days to go</div></div>' + (pend ? nextBlock((pend.first ? 'Departs ' : 'Next · ') + fmtDate(pend.day.date), pend.row.t, pend.row.act, pend.next && pend.next.r) : '<div class="next"><div class="hm">All activities done</div></div>');
-    } else hero = '<div><div class="count">' + days.length + '</div><div class="count-label">days</div></div><div class="next"><div class="hm">' + esc(t.name) + '</div></div>';
+    } else if (nowInfo.mode === 'live') {
+      var r = nowInfo.day.rows[nowInfo.cur];
+      hero = '<div><div class="count">' + esc(nowInfo.day.label.replace('Day ', 'D')) + '</div><div class="count-label">' + fmtDate(nowInfo.day.date) + '</div></div>' + (r ? nextBlock('Now · ' + nowInfo.day.label, r.t, r.act, nowInfo.day.rows[nowInfo.cur + 1]) : '<div class="next"><div class="hm">' + esc(nowInfo.day.label) + '</div></div>');
+    } else {
+      hero = '<div><div class="count">' + days.length + '</div><div class="count-label">days</div></div><div class="next"><div class="hm">' + esc(t.name) + '</div></div>';
+    }
+
     var fuelStops = 0; days.forEach(function (d) { d.rows.forEach(function (r) { if (isFuelStop(r)) fuelStops++; }); });
     var stats = '<div class="stats"><div class="stat"><b>' + days.length + '</b><span>Days</span></div><div class="stat"><b>' + t.members.length + '</b><span>Members</span></div><div class="stat"><b>' + fuelStops + '</b><span>Fuel stops</span></div><div class="stat"><b>' + ps.done + '/' + ps.total + '</b><span>Packed</span></div></div>';
+
+    // 1. Weather cards (Open-Meteo)
+    var wxCards = days.map(function (d) {
+      var pl = dayPlace(t, d); if (!pl || !d.date) return '';
+      wxLoad(pl);
+      var wd = wxDay(pl, d.date);
+      if (!wd) return '<div class="wxc"><div class="wx-h"><span>' + esc(d.label) + '</span><span class="muted small">' + esc(pl) + '</span></div><div class="muted small">Memuatkan cuaca...</div><div class="wx-links">' + wxLinks(pl) + '</div></div>';
+      var cls = wd.code >= 95 ? 'wx-storm' : (wd.pop >= 40 || wd.code >= 51) ? 'wx-rain' : 'wx-sun';
+      return '<div class="wxc ' + cls + '"><div class="wx-h"><span>' + esc(d.label) + '</span><span class="muted small">' + fmtDate(d.date) + '</span></div>' +
+        '<div class="wx-main"><span class="wx-ic">' + WX_ICON(wd.code) + '</span><div class="wx-t"><b>' + wd.hi + '° / ' + wd.lo + '°</b><span class="muted small">' + esc(pl) + '</span></div></div>' +
+        '<div class="small">💧 Hujan ' + wd.pop + '% · 💨 ' + wd.wind + ' km/j</div>' +
+        '<div class="wx-rb"><i style="width:' + Math.min(100, wd.pop) + '%"></i></div>' +
+        '<div class="wx-links">' + wxLinks(pl) + '</div></div>';
+    }).filter(Boolean).join('');
+    var wxPanel = wxCards ? '<section class="panel"><h2>🌤️ Weather Forecast</h2><div class="wxrow">' + wxCards + '</div></section>' : '';
+
+    // 2. Crew / Live Presence + Chat Peek
+    var names = memberNames(t), pres = (R && R.presence) || {};
+    var crewHtml = names.map(function (nm) {
+      var ts = +pres[fbKey(nm)] || 0, active = ts && (Date.now() - ts < 5 * 60000);
+      return '<div class="cm" data-tab="members"><i class="mav" style="background:' + avColor(nm) + '">' + esc(nm.charAt(0).toUpperCase()) + (active ? '<span class="ldot"></span>' : '') + '</i><span>' + esc(nm) + '</span></div>';
+    }).join('');
+    var cList = chatList(), lastMsg = cList.length ? cList[cList.length - 1] : null;
+    var chatPeek = '<div class="chat-peek" data-tab="chat"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+      (lastMsg ? '💬 <b>' + esc(lastMsg.n || 'Sistem') + ':</b> ' + esc(previewOf(lastMsg)) : '💬 Belum ada mesej convoy. Tekan untuk sembang.') + '</span><span class="muted small">Buka ↗</span></div>';
+    var crewPanel = '<section class="panel"><h2>🏍️ Convoy Crew</h2><div class="crew">' + (crewHtml || '<span class="muted small">Tiada ahli lagi.</span>') + '</div>' + chatPeek + '</section>';
+
+    // 3. Finance Quick Snapshot
+    var f = finData(t);
+    var finPanel = '<section class="panel"><h2>💰 Fund Snapshot</h2>' +
+      '<div class="rd-grid" style="margin-top:0"><div><b>' + fmtRM(f.cash) + '</b><span>Cash on hand</span></div><div><b>' + fmtRM(f.collected) + '</b><span>Collected</span></div><div><b>' + f.lunasN + '/' + f.names.length + '</b><span>Settled</span></div></div>' +
+      '<div class="links" style="margin-top:12px"><button class="btn sm sign" type="button" data-tab="finance">Buka Finance ↗</button>' + (lim ? '<span class="pill amber" style="align-self:center">⛽ Fuel Ref: ' + esc(lim.name) + ' (' + lim.range + ' km)</span>' : '') + '</div></section>';
+
+    // 4. Stay & Trip Notes
     var stayHtml = days.map(function (d) {
       if (!d.stay) return ''; var link = d.gmap || d.waze || '';
       var pill = '<span class="pill">📍 ' + esc(d.label) + '</span><span class="grow">' + esc(d.stay) + '</span>' + (link ? '<span class="muted small">Open ↗</span>' : '');
@@ -853,7 +893,8 @@ var SAMPLE = {"name":"December 2026","limiterUid":null,"days":[{"id":"d1","name"
     }).join('');
     var notes = t.notes.concat(t.packNotes);
     var noteRows = notes.map(function (n, i) { return '<li><span class="grow">' + linkify(n) + '</span><button class="pen" type="button" data-edopen="note:' + i + '">✎</button></li>'; }).join('');
-    return '<section class="hero">' + hero + '</section>' + stats +
+
+    return '<section class="hero">' + hero + '</section>' + stats + wxPanel + crewPanel + finPanel +
       '<div class="grid2"><section class="panel"><h2>🏨 Stay</h2><ul class="list">' + (stayHtml || '<li class="muted">No stay details yet.</li>') + '</ul></section>' +
       '<section class="panel"><h2>📝 Trip Notes</h2>' + (noteRows ? '<ul class="list">' + noteRows + '</ul>' : '<p class="empty">No notes yet.</p>') + '<div class="addbar"><button class="btn sm sign" type="button" data-add="note">+ Add note</button></div></section></div>';
   }
