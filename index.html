@@ -63,7 +63,14 @@
   <div class="lightbox" id="lightbox" hidden data-closezoom="1"><img id="lbImg" alt=""></div>
   <div class="radio" id="radio" hidden></div>
   <div class="radio" id="recap" hidden></div>
+  <div class="radio editmodal" id="finModal" hidden></div>
   <div id="rideMapHost" hidden>
+    <div class="poi-bar">
+      <button type="button" class="chip poi-btn" data-poi="fuel">⛽ Petrol Pam</button>
+      <button type="button" class="chip poi-btn" data-poi="food">🍜 Tempat Makan</button>
+      <button type="button" class="chip poi-btn" data-poi="homestay">🏠 Homestay</button>
+      <button type="button" class="chip poi-btn" data-poi="hotel">🏨 Hotel</button>
+    </div>
     <div class="ridemapwrap">
       <div class="bbmap" id="rideCanvas"></div>
       <div class="maptools">
@@ -73,12 +80,10 @@
     </div>
     <p class="muted small" id="rideMapStatus" style="margin:8px 0 0"></p>
   </div>
-  <div class="fmbar" id="fmbar" hidden></div>
   <div class="who-modal" id="whoModal" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle"><div class="who-card" id="whoCard"></div></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
