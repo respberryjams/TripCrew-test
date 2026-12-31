@@ -1,6 +1,6 @@
 /* Tripcrew service worker: app shell cache, network-first for the page */
-var CACHE = 'tripcrew-v5';
-var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+var CACHE = 'tripcrew-v6';
+var SHELL = ['./', './index.html', './style.css', './app.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
@@ -13,7 +13,6 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
-  /* never touch live sync (Firebase) traffic */
   if (url.hostname.indexOf('firebasedatabase.app') > -1) return;
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (r) {
