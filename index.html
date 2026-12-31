@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0b09">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Tripcrew">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <title>Tripcrew</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Big+Shoulders+Display:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap">
+      <div class="hdr">
+        <div class="brand">
+          <svg class="shield" viewBox="0 0 36 36" aria-hidden="true">
+            <path d="M18 2l14 5v12c0 8-6 13-14 16C10 32 4 27 4 19V7z" fill="#0e0b09" stroke="#ff6a13" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M10 15l8-4 8 4" fill="none" stroke="#ff6a13" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 21l8-4 8 4" fill="none" stroke="#f3ead9" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 27l8-4 8 4" fill="none" stroke="#9a9ea3" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <h1>Tripcrew <span id="syncBadge" class="sync-badge local"><i class="sync-dot"></i><span id="syncBadgeTxt">Local</span></span></h1>
+            <small id="subtitle"></small>
+          </div>
+        </div>
+        <div class="hdr-act">
+          <button class="ib" id="btnSyncNow" type="button" title="Sync now" aria-label="Sync now"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg></button>
+          <button class="ib" id="btnShareLink" type="button" title="Copy room link" aria-label="Copy room link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>
+          <button class="ib" id="btnEdit" type="button" aria-pressed="false" title="Edit everything" aria-label="Edit everything"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9a2.800 2.800 0 0 0-4-4L4 16z"/><path d="M13.500 6.500l4 4"/></svg><span class="ib-t" id="btnEditTxt">Edit all</span></button>
+          <div class="menu-wrap">
+            <button class="ib" id="btnMenu" type="button" aria-haspopup="true" aria-expanded="false" title="More" aria-label="More"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.300"/><circle cx="12" cy="12" r="1.300"/><circle cx="19" cy="12" r="1.300"/></svg></button>
+            <div class="menu" id="menu" hidden>
+              <button class="mi primary" id="btnNewTop" type="button" data-new="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New trip</button>
+              <button class="mi" id="btnImport" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 19h14"/></svg>Import .xlsx</button>
+              <button class="mi" type="button" data-export="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M5 19h14"/></svg>Export .xlsx</button>
+              <button class="mi" id="btnInstall" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Install app</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hdr-trip">
+        <label class="small" for="tripSel" style="position:absolute;left:-9999px">Choose trip</label>
+        <select id="tripSel" class="trip-select"></select>
+      </div>
+      <input id="fileIn" type="file" accept=".xlsx,.xlsm,.xls" hidden>
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+    </div>
+  </header>
+  <div class="wrap"><main id="main" aria-live="polite"></main></div>
+  <nav class="bnav" id="bnav" aria-label="Main menu"></nav>
+  <div class="toast" id="toast" hidden role="status"></div>
+  <div class="lightbox" id="lightbox" hidden data-closezoom="1"><img id="lbImg" alt=""></div>
+  <div class="radio" id="radio" hidden></div>
+  <div class="radio" id="recap" hidden></div>
+  <div id="rideMapHost" hidden>
+    <div class="ridemapwrap">
+      <div class="bbmap" id="rideCanvas"></div>
+      <div class="maptools">
+        <button type="button" class="btn sm" data-fitall="1">↗ Fit All</button>
+        <button type="button" class="btn sm" id="liveTrackBtn" data-livetrack="1">📡 Live Track: OFF</button>
+      </div>
+    </div>
+    <p class="muted small" id="rideMapStatus" style="margin:8px 0 0"></p>
+  </div>
+  <div class="fmbar" id="fmbar" hidden></div>
+  <div class="who-modal" id="whoModal" hidden role="dialog" aria-modal="true" aria-labelledby="whoTitle"><div class="who-card" id="whoCard"></div></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.17/hls.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
